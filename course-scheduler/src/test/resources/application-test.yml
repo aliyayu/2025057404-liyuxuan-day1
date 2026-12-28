@@ -1,0 +1,8 @@
+# 测试环境：只引用环境变量，不使用开发库兜底。
+# TEST_DB_URL 缺失时测试直接报错，防止误连开发库。
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${TEST_DB_URL}
+    username: ${TEST_DB_USER}
+    password: ${TEST_DB_PASSWORD}
