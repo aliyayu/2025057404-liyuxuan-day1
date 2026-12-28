@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: course-scheduler
+  profiles:
+    # 默认环境为 dev；测试使用 @ActiveProfiles("test")，启动服务可用 -Dspring-boot.run.profiles 覆盖
+    default: dev
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+app:
+  security:
+    # 三个本地测试账号，密码只从环境变量读取；缺失时启动失败
+    admin-username: admin
+    admin-password: ${ADMIN_PASSWORD}
+    teacher-username: T09
+    teacher-password: ${TEACHER_PASSWORD}
+    student-username: S001
+    student-password: ${STUDENT_PASSWORD}
+
+logging:
+  level:
+    root: INFO
+    com.example.scheduler: INFO

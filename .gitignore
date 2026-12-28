@@ -1,0 +1,18 @@
+# ===== Maven 构建产物 =====
+course-scheduler/target/
+
+# ===== 运行期日志与进程文件（evidence/day01 下的证据日志不忽略） =====
+course-scheduler/logs/
+*.pid
+
+# ===== 本机私有环境文件与临时文件（真实凭据只保存在本机） =====
+**/env.local.ps1
+**/*.local.ps1
+**/*.tmp
+
+# ===== IDE / 编辑器 / 操作系统 =====
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
