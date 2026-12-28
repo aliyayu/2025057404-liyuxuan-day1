@@ -1,0 +1,16 @@
+ERROR 1062 (23000) at line 8: Duplicate entry '2-E01' for key 'section.uk_section_term_code'
+ERROR 1062 (23000) at line 19: Duplicate entry '16-6' for key 'section_slot.uk_section_slot'
++--------------+-----------+
+| table_name   | row_count |
++--------------+-----------+
+| section      |        12 |
+| section_slot |        13 |
++--------------+-----------+
+ERROR 3819 (HY000) at line 35: Check constraint 'chk_ss_penalty' is violated.
+ERROR 3819 (HY000) at line 46: Check constraint 'chk_prereq_not_self' is violated.
++--------------+-----------+
+| table_name   | row_count |
++--------------+-----------+
+| section      |        12 |
+| section_slot |        13 |
++--------------+-----------+

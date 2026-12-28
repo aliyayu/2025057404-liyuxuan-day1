@@ -1,0 +1,30 @@
+2026-12-28 13:30:59.196 INFO  [no-req] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.scheduler.section.SectionConcurrencyTest]: SectionConcurrencyTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-28 13:30:59.230 INFO  [no-req] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.scheduler.SchedulerApplication for test class com.example.scheduler.section.SectionConcurrencyTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-28 13:30:59.255 INFO  [no-req] c.e.s.section.SectionConcurrencyTest - Starting SectionConcurrencyTest using Java 21.0.2 with PID 17392 (started by 32703 in D:\Project\02-后端开发\实训作业\2025057404-李雨轩-day1\course-scheduler)
+2026-12-28 13:30:59.256 INFO  [no-req] c.e.s.section.SectionConcurrencyTest - The following 1 profile is active: "test"
+2026-12-28 13:30:59.749 INFO  [no-req] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-28 13:30:59.775 INFO  [no-req] c.b.m.s.MybatisPlusApplicationContextAware - Register ApplicationContext instances org.springframework.web.context.support.GenericWebApplicationContext@5671078e
+2026-12-28 13:30:59.813 INFO  [no-req] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-28 13:30:59.814 INFO  [no-req] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-28 13:30:59.815 INFO  [no-req] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-28 13:30:59.825 INFO  [no-req] c.e.s.section.SectionConcurrencyTest - Started SectionConcurrencyTest in 0.591 seconds (process running for 5.502)
+2026-12-28 13:30:59.832 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Starting...
+2026-12-28 13:30:59.838 INFO  [no-req] com.zaxxer.hikari.pool.HikariPool - HikariPool-3 - Added connection com.mysql.cj.jdbc.ConnectionImpl@669e730d
+2026-12-28 13:30:59.838 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Start completed.
+2026-12-28 13:31:00.610 INFO  [req-dff85982-0002] c.e.scheduler.section.SectionService - section created term=T26F sectionId=20 code=E05 candidates=2
+2026-12-28 13:31:00.623 WARN  [req-c727ea15-0001] c.e.s.common.GlobalExceptionHandler - business error requestId=req-c727ea15-0001 code=DUPLICATE_SECTION_CODE status=409 message=学期 T26F 已存在编码为 E05 的教学班 field=null
+2026-12-28 13:31:00.639 INFO  [req-c727ea15-0001] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=409 costMs=386
+2026-12-28 13:31:00.643 INFO  [req-dff85982-0002] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=201 costMs=390
+[D1-02] concurrent response status=201 requestId(header)=req-dff85982-0002 requestId(body)=(success body has no error requestId) code=CREATED id=20
+[D1-02] concurrent response status=409 requestId(header)=req-c727ea15-0001 requestId(body)=req-c727ea15-0001 code=DUPLICATE_SECTION_CODE
+[D1-02] net increase section=1 section_slot=2 e05Rows=1 e05Candidates=2

@@ -1,0 +1,342 @@
+2026-12-28 13:30:20.755 INFO  [no-req] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-12-28 13:30:20.783 INFO  [no-req] c.e.scheduler.DatabaseConnectionTest - Starting DatabaseConnectionTest using Java 21.0.2 with PID 31236 (started by 32703 in D:\Project\02-后端开发\实训作业\2025057404-李雨轩-day1\course-scheduler)
+2026-12-28 13:30:20.784 INFO  [no-req] c.e.scheduler.DatabaseConnectionTest - The following 1 profile is active: "test"
+2026-12-28 13:30:22.717 INFO  [no-req] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-28 13:30:23.047 INFO  [no-req] c.b.m.s.MybatisPlusApplicationContextAware - Register ApplicationContext instances org.springframework.web.context.support.GenericWebApplicationContext@9fec931
+2026-12-28 13:30:23.134 INFO  [no-req] c.e.scheduler.DatabaseConnectionTest - Started DatabaseConnectionTest in 2.749 seconds (process running for 3.563)
+2026-12-28 13:30:23.677 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-28 13:30:23.813 INFO  [no-req] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@144dc2f7
+2026-12-28 13:30:23.815 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-28 13:30:23.886 INFO  [no-req] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.scheduler.DevDatabaseProbeTest]: DevDatabaseProbeTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-28 13:30:23.888 INFO  [no-req] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.scheduler.SchedulerApplication for test class com.example.scheduler.DevDatabaseProbeTest
+2026-12-28 13:30:23.921 INFO  [no-req] c.e.scheduler.DevDatabaseProbeTest - Starting DevDatabaseProbeTest using Java 21.0.2 with PID 31236 (started by 32703 in D:\Project\02-后端开发\实训作业\2025057404-李雨轩-day1\course-scheduler)
+2026-12-28 13:30:23.921 INFO  [no-req] c.e.scheduler.DevDatabaseProbeTest - The following 1 profile is active: "dev"
+2026-12-28 13:30:24.401 INFO  [no-req] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-28 13:30:24.445 INFO  [no-req] c.b.m.s.MybatisPlusApplicationContextAware - Register ApplicationContext instances org.springframework.web.context.support.GenericWebApplicationContext@1be4a7e3
+2026-12-28 13:30:24.461 INFO  [no-req] c.e.scheduler.DevDatabaseProbeTest - Started DevDatabaseProbeTest in 0.57 seconds (process running for 4.891)
+2026-12-28 13:30:24.471 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
+2026-12-28 13:30:24.475 INFO  [no-req] com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Added connection com.mysql.cj.jdbc.ConnectionImpl@60f1f95b
+2026-12-28 13:30:24.475 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
+2026-12-28 13:30:24.486 INFO  [no-req] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.scheduler.section.SectionConcurrencyTest]: SectionConcurrencyTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-28 13:30:24.511 INFO  [no-req] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.scheduler.SchedulerApplication for test class com.example.scheduler.section.SectionConcurrencyTest
+2026-12-28 13:30:24.534 INFO  [no-req] c.e.s.section.SectionConcurrencyTest - Starting SectionConcurrencyTest using Java 21.0.2 with PID 31236 (started by 32703 in D:\Project\02-后端开发\实训作业\2025057404-李雨轩-day1\course-scheduler)
+2026-12-28 13:30:24.534 INFO  [no-req] c.e.s.section.SectionConcurrencyTest - The following 1 profile is active: "test"
+2026-12-28 13:30:25.021 INFO  [no-req] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-28 13:30:25.048 INFO  [no-req] c.b.m.s.MybatisPlusApplicationContextAware - Register ApplicationContext instances org.springframework.web.context.support.GenericWebApplicationContext@6c3a7b84
+2026-12-28 13:30:25.081 INFO  [no-req] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-28 13:30:25.081 INFO  [no-req] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-28 13:30:25.082 INFO  [no-req] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-28 13:30:25.089 INFO  [no-req] c.e.s.section.SectionConcurrencyTest - Started SectionConcurrencyTest in 0.574 seconds (process running for 5.519)
+2026-12-28 13:30:25.094 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Starting...
+2026-12-28 13:30:25.099 INFO  [no-req] com.zaxxer.hikari.pool.HikariPool - HikariPool-3 - Added connection com.mysql.cj.jdbc.ConnectionImpl@58038583
+2026-12-28 13:30:25.099 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Start completed.
+2026-12-28 13:30:25.869 INFO  [req-24ede0b6-0001] c.e.scheduler.section.SectionService - section created term=T26F sectionId=20 code=E05 candidates=2
+2026-12-28 13:30:25.883 WARN  [req-8d1e9b97-0002] c.e.s.common.GlobalExceptionHandler - business error requestId=req-8d1e9b97-0002 code=DUPLICATE_SECTION_CODE status=409 message=学期 T26F 已存在编码为 E05 的教学班 field=null
+2026-12-28 13:30:25.900 INFO  [req-8d1e9b97-0002] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=409 costMs=388
+2026-12-28 13:30:25.903 INFO  [req-24ede0b6-0001] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=201 costMs=391
+2026-12-28 13:30:26.287 INFO  [no-req] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.scheduler.section.SectionCreateIntegrationTest]: SectionCreateIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-28 13:30:26.289 INFO  [no-req] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.scheduler.SchedulerApplication for test class com.example.scheduler.section.SectionCreateIntegrationTest
+2026-12-28 13:30:26.742 INFO  [req-010b345c-0003] c.e.scheduler.common.RequestIdFilter - request completed method=GET uri=/api/terms/T26F/sections/16 status=200 costMs=68
+2026-12-28 13:30:27.618 INFO  [req-c67fca0b-0004] c.e.scheduler.section.SectionService - section created term=T26F sectionId=20 code=E05 candidates=2
+2026-12-28 13:30:27.622 INFO  [req-c67fca0b-0004] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=201 costMs=65
+2026-12-28 13:30:27.693 INFO  [req-0bbcdca0-0005] c.e.scheduler.common.RequestIdFilter - request completed method=GET uri=/api/terms/T26F/sections/20 status=200 costMs=63
+2026-12-28 13:30:27.757 WARN  [req-651ba532-0006] c.e.s.common.GlobalExceptionHandler - business error requestId=req-651ba532-0006 code=SECTION_NOT_FOUND status=404 message=教学班不存在或不属于学期 T26S：id=20 field=null
+2026-12-28 13:30:27.758 INFO  [req-651ba532-0006] c.e.scheduler.common.RequestIdFilter - request completed method=GET uri=/api/terms/T26S/sections/20 status=404 costMs=59
+2026-12-28 13:30:28.560 INFO  [req-e3252f98-0007] c.e.scheduler.section.SectionService - section created term=T26F sectionId=20 code=E05 candidates=2
+2026-12-28 13:30:28.570 INFO  [req-e3252f98-0007] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=201 costMs=76
+2026-12-28 13:30:28.632 WARN  [req-8c89d4d3-0008] c.e.s.common.GlobalExceptionHandler - business error requestId=req-8c89d4d3-0008 code=DUPLICATE_SECTION_CODE status=409 message=学期 T26F 已存在编码为 E05 的教学班 field=null
+2026-12-28 13:30:28.633 INFO  [req-8c89d4d3-0008] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=409 costMs=62
+2026-12-28 13:30:29.013 INFO  [no-req] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.scheduler.section.SectionFreezeTest]: SectionFreezeTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-28 13:30:29.015 INFO  [no-req] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.scheduler.SchedulerApplication for test class com.example.scheduler.section.SectionFreezeTest
+2026-12-28 13:30:29.451 WARN  [req-8036d6c5-0009] c.example.scheduler.term.TermService - freeze rejected term=T26F issueCount=1
+2026-12-28 13:30:29.453 WARN  [req-8036d6c5-0009] c.e.s.common.GlobalExceptionHandler - business error requestId=req-8036d6c5-0009 code=FREEZE_CHECK_FAILED status=409 message=冻结校验未通过，发现 1 项问题 field=null
+2026-12-28 13:30:29.455 INFO  [req-8036d6c5-0009] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/freeze status=409 costMs=72
+2026-12-28 13:30:29.524 INFO  [req-817eacd3-0010] c.example.scheduler.term.TermService - term frozen term=T26F sectionCount=12 studentCount=200
+2026-12-28 13:30:29.528 INFO  [req-817eacd3-0010] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/freeze status=200 costMs=69
+2026-12-28 13:30:29.588 WARN  [req-82f22f48-0011] c.e.s.common.GlobalExceptionHandler - business error requestId=req-82f22f48-0011 code=TERM_FROZEN status=409 message=学期 T26F 已冻结，禁止新增教学班 field=null
+2026-12-28 13:30:29.589 INFO  [req-82f22f48-0011] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=409 costMs=59
+2026-12-28 13:30:29.653 INFO  [req-0f521018-0012] c.e.scheduler.common.RequestIdFilter - request completed method=GET uri=/api/terms/T26F/sections/16 status=200 costMs=62
+2026-12-28 13:30:29.714 WARN  [req-84080297-0013] c.e.s.common.GlobalExceptionHandler - business error requestId=req-84080297-0013 code=TERM_FROZEN status=409 message=学期 T26F 已冻结，无需重复冻结 field=null
+2026-12-28 13:30:29.715 INFO  [req-84080297-0013] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/freeze status=409 costMs=61
+2026-12-28 13:30:30.521 WARN  [req-7c898bf5-0014] c.example.scheduler.term.TermService - freeze rejected term=T26F issueCount=1
+2026-12-28 13:30:30.522 WARN  [req-7c898bf5-0014] c.e.s.common.GlobalExceptionHandler - business error requestId=req-7c898bf5-0014 code=FREEZE_CHECK_FAILED status=409 message=冻结校验未通过，发现 1 项问题 field=null
+2026-12-28 13:30:30.522 INFO  [req-7c898bf5-0014] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/freeze status=409 costMs=67
+2026-12-28 13:30:31.347 INFO  [req-3e888c24-0015] c.e.scheduler.section.SectionService - section created term=T26F sectionId=20 code=E05 candidates=2
+2026-12-28 13:30:31.351 INFO  [req-3e888c24-0015] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=201 costMs=68
+2026-12-28 13:30:31.412 WARN  [req-cb4ca3a6-0016] c.e.s.common.GlobalExceptionHandler - business error requestId=req-cb4ca3a6-0016 code=DUPLICATE_SECTION_CODE status=409 message=学期 T26F 已存在编码为 E05 的教学班 field=null
+2026-12-28 13:30:31.412 INFO  [req-cb4ca3a6-0016] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=409 costMs=59
+2026-12-28 13:30:31.477 INFO  [req-c9cac01b-0017] c.example.scheduler.term.TermService - term frozen term=T26F sectionCount=13 studentCount=200
+2026-12-28 13:30:31.479 INFO  [req-c9cac01b-0017] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/freeze status=200 costMs=65
+2026-12-28 13:30:31.537 WARN  [req-5dab2d0a-0018] c.e.s.common.GlobalExceptionHandler - business error requestId=req-5dab2d0a-0018 code=TERM_FROZEN status=409 message=学期 T26F 已冻结，禁止新增教学班 field=null
+2026-12-28 13:30:31.538 INFO  [req-5dab2d0a-0018] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=409 costMs=56
+2026-12-28 13:30:31.600 INFO  [req-7736d8cf-0019] c.e.scheduler.common.RequestIdFilter - request completed method=GET uri=/api/terms/T26F/sections/20 status=200 costMs=60
+2026-12-28 13:30:31.950 INFO  [no-req] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.scheduler.SchedulerApplication for test class com.example.scheduler.section.SectionRollbackTest
+2026-12-28 13:30:31.966 INFO  [no-req] c.e.s.section.SectionRollbackTest - Starting SectionRollbackTest using Java 21.0.2 with PID 31236 (started by 32703 in D:\Project\02-后端开发\实训作业\2025057404-李雨轩-day1\course-scheduler)
+2026-12-28 13:30:31.967 INFO  [no-req] c.e.s.section.SectionRollbackTest - The following 1 profile is active: "test"
+2026-12-28 13:30:32.389 INFO  [no-req] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-28 13:30:32.415 INFO  [no-req] c.b.m.s.MybatisPlusApplicationContextAware - Register ApplicationContext instances org.springframework.web.context.support.GenericWebApplicationContext@24381e4a
+2026-12-28 13:30:32.426 INFO  [no-req] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-28 13:30:32.426 INFO  [no-req] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-28 13:30:32.427 INFO  [no-req] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-28 13:30:32.435 INFO  [no-req] c.e.s.section.SectionRollbackTest - Started SectionRollbackTest in 0.482 seconds (process running for 12.864)
+2026-12-28 13:30:32.438 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Starting...
+2026-12-28 13:30:32.443 INFO  [no-req] com.zaxxer.hikari.pool.HikariPool - HikariPool-4 - Added connection com.mysql.cj.jdbc.ConnectionImpl@33a39d7e
+2026-12-28 13:30:32.443 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Start completed.
+2026-12-28 13:30:32.948 ERROR [req-1223fbdc-0020] c.e.s.common.GlobalExceptionHandler - unexpected error requestId=req-1223fbdc-0020 uri=/api/terms/T26F/sections
+org.mybatis.spring.MyBatisSystemException: 
+### Error updating database.  Cause: java.lang.IllegalStateException: INJECTED_FAULT: 第二条候选写入失败
+### Cause: java.lang.IllegalStateException: INJECTED_FAULT: 第二条候选写入失败
+	at org.mybatis.spring.MyBatisExceptionTranslator.translateExceptionIfPossible(MyBatisExceptionTranslator.java:101)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:347)
+	at jdk.proxy2/jdk.proxy2.$Proxy89.insert(Unknown Source)
+	at org.mybatis.spring.SqlSessionTemplate.insert(SqlSessionTemplate.java:224)
+	at com.baomidou.mybatisplus.core.override.MybatisMapperMethod.execute(MybatisMapperMethod.java:81)
+	at com.baomidou.mybatisplus.core.override.MybatisMapperProxy$PlainMethodInvoker.invoke(MybatisMapperProxy.java:156)
+	at com.baomidou.mybatisplus.core.override.MybatisMapperProxy.invoke(MybatisMapperProxy.java:93)
+	at jdk.proxy2/jdk.proxy2.$Proxy96.insert(Unknown Source)
+	at com.example.scheduler.section.SectionService.createSection(SectionService.java:177)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at com.example.scheduler.section.SectionService$$SpringCGLIB$$0.createSection(<generated>)
+	at com.example.scheduler.section.SectionController.create(SectionController.java:32)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:165)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:370)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:125)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:119)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.authentication.www.BasicAuthenticationFilter.doFilterInternal(BasicAuthenticationFilter.java:213)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.csrf.CsrfFilter.doFilterInternal(CsrfFilter.java:134)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:319)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$4(HandlerMappingIntrospector.java:267)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:240)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at com.example.scheduler.common.RequestIdFilter.doFilterInternal(RequestIdFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:201)
+	at com.example.scheduler.section.SectionRollbackTest.secondCandidateInsertFailsAndRollsBackWholeTransaction(SectionRollbackTest.java:85)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: org.apache.ibatis.exceptions.PersistenceException: 
+### Error updating database.  Cause: java.lang.IllegalStateException: INJECTED_FAULT: 第二条候选写入失败
+### Cause: java.lang.IllegalStateException: INJECTED_FAULT: 第二条候选写入失败
+	at org.apache.ibatis.exceptions.ExceptionFactory.wrapException(ExceptionFactory.java:30)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.update(DefaultSqlSession.java:199)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.insert(DefaultSqlSession.java:184)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:333)
+	... 182 common frames omitted
+Caused by: java.lang.IllegalStateException: INJECTED_FAULT: 第二条候选写入失败
+	at com.example.scheduler.section.SectionRollbackTest$CandidateFaultInterceptor.intercept(SectionRollbackTest.java:175)
+	at org.apache.ibatis.plugin.Plugin.invoke(Plugin.java:59)
+	at jdk.proxy2/jdk.proxy2.$Proxy168.update(Unknown Source)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.update(DefaultSqlSession.java:197)
+	... 186 common frames omitted
+2026-12-28 13:30:32.953 INFO  [req-1223fbdc-0020] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=500 costMs=144
+2026-12-28 13:30:33.029 INFO  [req-8515324f-0021] c.e.scheduler.section.SectionService - section created term=T26F sectionId=21 code=E05 candidates=2
+2026-12-28 13:30:33.038 INFO  [req-8515324f-0021] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=201 costMs=72
+2026-12-28 13:30:33.399 INFO  [no-req] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.scheduler.section.SectionSecurityTest]: SectionSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-28 13:30:33.401 INFO  [no-req] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.scheduler.SchedulerApplication for test class com.example.scheduler.section.SectionSecurityTest
+2026-12-28 13:30:33.461 WARN  [req-79d1d2ea-0022] c.e.s.c.RestAuthenticationEntryPoint - unauthorized requestId=req-79d1d2ea-0022 method=GET uri=/api/csrf reason=Bad credentials
+2026-12-28 13:30:33.461 INFO  [req-79d1d2ea-0022] c.e.scheduler.common.RequestIdFilter - request completed method=GET uri=/api/csrf status=401 costMs=56
+2026-12-28 13:30:33.467 WARN  [req-a439b0d1-0023] c.e.s.common.RestAccessDeniedHandler - forbidden requestId=req-a439b0d1-0023 method=POST uri=/api/terms/T26F/sections reason=CSRF_INVALID detail=Could not verify the provided CSRF token because no token was found to compare.
+2026-12-28 13:30:33.467 INFO  [req-a439b0d1-0023] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=403 costMs=1
+2026-12-28 13:30:33.473 WARN  [req-b9a2a3bc-0024] c.e.s.c.RestAuthenticationEntryPoint - unauthorized requestId=req-b9a2a3bc-0024 method=GET uri=/api/csrf reason=Full authentication is required to access this resource
+2026-12-28 13:30:33.474 INFO  [req-b9a2a3bc-0024] c.e.scheduler.common.RequestIdFilter - request completed method=GET uri=/api/csrf status=401 costMs=3
+2026-12-28 13:30:33.538 INFO  [req-a924275d-0025] c.e.scheduler.common.RequestIdFilter - request completed method=GET uri=/api/csrf status=200 costMs=60
+2026-12-28 13:30:33.595 INFO  [req-07a169eb-0026] c.e.scheduler.common.RequestIdFilter - request completed method=GET uri=/api/csrf status=200 costMs=56
+2026-12-28 13:30:33.652 INFO  [req-dc65ef69-0027] c.e.scheduler.common.RequestIdFilter - request completed method=GET uri=/api/csrf status=200 costMs=56
+2026-12-28 13:30:33.717 WARN  [req-e6ea5c7a-0028] c.e.s.common.GlobalExceptionHandler - validation failed requestId=req-e6ea5c7a-0028 uri=/api/terms/T26F/sections field=capacity message=容量必须大于零
+2026-12-28 13:30:33.719 INFO  [req-e6ea5c7a-0028] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=61
+2026-12-28 13:30:33.773 WARN  [req-de7c2e10-0029] c.e.s.common.RestAccessDeniedHandler - forbidden requestId=req-de7c2e10-0029 method=POST uri=/api/terms/T26F/sections reason=ROLE_DENIED detail=Access Denied
+2026-12-28 13:30:33.774 INFO  [req-de7c2e10-0029] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=403 costMs=53
+2026-12-28 13:30:33.830 WARN  [req-f44fe696-0030] c.e.s.common.RestAccessDeniedHandler - forbidden requestId=req-f44fe696-0030 method=POST uri=/api/terms/T26F/sections reason=ROLE_DENIED detail=Access Denied
+2026-12-28 13:30:33.830 INFO  [req-f44fe696-0030] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=403 costMs=55
+2026-12-28 13:30:33.833 INFO  [no-req] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.scheduler.section.SectionValidationTest]: SectionValidationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-28 13:30:33.834 INFO  [no-req] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.scheduler.SchedulerApplication for test class com.example.scheduler.section.SectionValidationTest
+2026-12-28 13:30:34.257 WARN  [req-4095228a-0031] c.e.s.common.GlobalExceptionHandler - business error requestId=req-4095228a-0031 code=DUPLICATE_CANDIDATE status=400 message=候选时段不能重复：FRI-P1 field=candidates[1].slotId
+2026-12-28 13:30:34.257 INFO  [req-4095228a-0031] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=59
+2026-12-28 13:30:35.022 WARN  [req-047b6a6e-0032] c.e.s.common.GlobalExceptionHandler - business error requestId=req-047b6a6e-0032 code=INVALID_CANDIDATE_SLOT status=400 message=候选时段不存在或不属于当前学期：SUN-P1 field=candidates[0].slotId
+2026-12-28 13:30:35.023 INFO  [req-047b6a6e-0032] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=60
+2026-12-28 13:30:35.818 WARN  [req-b82aa998-0033] c.e.s.common.GlobalExceptionHandler - validation failed requestId=req-b82aa998-0033 uri=/api/terms/T26F/sections field=candidates[0].penalty message=罚分不能为负数
+2026-12-28 13:30:35.819 INFO  [req-b82aa998-0033] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=56
+2026-12-28 13:30:36.525 WARN  [req-9df617d5-0034] c.e.s.common.GlobalExceptionHandler - business error requestId=req-9df617d5-0034 code=CAPACITY_BELOW_COHORT_SIZE status=400 message=必修班容量不能小于行政班人数（25 人） field=capacity
+2026-12-28 13:30:36.526 INFO  [req-9df617d5-0034] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=65
+2026-12-28 13:30:36.591 INFO  [req-8585a50a-0035] c.e.scheduler.section.SectionService - section created term=T26F sectionId=20 code=M09 candidates=1
+2026-12-28 13:30:36.595 INFO  [req-8585a50a-0035] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=201 costMs=67
+2026-12-28 13:30:37.276 WARN  [req-e01e2221-0036] c.e.s.common.RestAccessDeniedHandler - forbidden requestId=req-e01e2221-0036 method=POST uri=/api/terms/T26F/sections reason=ROLE_DENIED detail=Access Denied
+2026-12-28 13:30:37.276 INFO  [req-e01e2221-0036] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=403 costMs=55
+2026-12-28 13:30:37.329 WARN  [req-7c13c475-0037] c.e.s.common.RestAccessDeniedHandler - forbidden requestId=req-7c13c475-0037 method=POST uri=/api/terms/T26F/sections reason=ROLE_DENIED detail=Access Denied
+2026-12-28 13:30:37.330 INFO  [req-7c13c475-0037] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=403 costMs=53
+2026-12-28 13:30:38.029 WARN  [req-4d50a4b6-0038] c.e.s.common.GlobalExceptionHandler - business error requestId=req-4d50a4b6-0038 code=TERM_NOT_FOUND status=404 message=学期不存在：T99X field=null
+2026-12-28 13:30:38.029 INFO  [req-4d50a4b6-0038] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T99X/sections status=404 costMs=57
+2026-12-28 13:30:38.762 WARN  [req-758d3ca2-0039] c.e.s.common.GlobalExceptionHandler - business error requestId=req-758d3ca2-0039 code=REQUIRED_COHORT_MISSING status=400 message=必修班必须绑定行政班 field=cohortId
+2026-12-28 13:30:38.762 INFO  [req-758d3ca2-0039] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=61
+2026-12-28 13:30:39.425 WARN  [req-1f73a03a-0040] c.e.s.common.GlobalExceptionHandler - validation failed requestId=req-1f73a03a-0040 uri=/api/terms/T26F/sections field=capacity message=容量必须大于零
+2026-12-28 13:30:39.426 INFO  [req-1f73a03a-0040] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=55
+2026-12-28 13:30:40.132 WARN  [req-471f7188-0041] c.e.s.common.GlobalExceptionHandler - business error requestId=req-471f7188-0041 code=ELECTIVE_COHORT_FORBIDDEN status=400 message=选修班不能绑定行政班 field=cohortId
+2026-12-28 13:30:40.133 INFO  [req-471f7188-0041] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=60
+2026-12-28 13:30:40.825 WARN  [req-af948a42-0042] c.e.s.common.GlobalExceptionHandler - validation failed requestId=req-af948a42-0042 uri=/api/terms/T26F/sections field=candidates message=候选时段列表不能为空
+2026-12-28 13:30:40.826 INFO  [req-af948a42-0042] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=56
+2026-12-28 13:30:41.261 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-28 13:30:41.263 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-28 13:30:41.265 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
+2026-12-28 13:30:41.267 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
+2026-12-28 13:30:41.269 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown initiated...
+2026-12-28 13:30:41.270 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown completed.
+2026-12-28 13:30:41.272 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Shutdown initiated...
+2026-12-28 13:30:41.273 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Shutdown completed.

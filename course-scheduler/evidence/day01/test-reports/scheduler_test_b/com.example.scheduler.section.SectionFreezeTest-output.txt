@@ -1,0 +1,33 @@
+2026-12-28 13:31:03.563 INFO  [no-req] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.scheduler.section.SectionFreezeTest]: SectionFreezeTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-28 13:31:03.564 INFO  [no-req] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.scheduler.SchedulerApplication for test class com.example.scheduler.section.SectionFreezeTest
+[D1-05] removed E01 candidates rows=2
+2026-12-28 13:31:03.960 WARN  [req-7c247ccb-0009] c.example.scheduler.term.TermService - freeze rejected term=T26F issueCount=1
+2026-12-28 13:31:03.961 WARN  [req-7c247ccb-0009] c.e.s.common.GlobalExceptionHandler - business error requestId=req-7c247ccb-0009 code=FREEZE_CHECK_FAILED status=409 message=冻结校验未通过，发现 1 项问题 field=null
+2026-12-28 13:31:03.962 INFO  [req-7c247ccb-0009] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/freeze status=409 costMs=78
+[D1-05] first freeze requestId=req-7c247ccb-0009 status=409 body={"code":"FREEZE_CHECK_FAILED","message":"冻结校验未通过，发现 1 项问题","requestId":"req-7c247ccb-0009","issues":[{"type":"MISSING_CANDIDATE","target":"E01","message":"教学班 E01 缺少候选时段"}]}
+2026-12-28 13:31:04.034 INFO  [req-927a4b3e-0010] c.example.scheduler.term.TermService - term frozen term=T26F sectionCount=12 studentCount=200
+2026-12-28 13:31:04.038 INFO  [req-927a4b3e-0010] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/freeze status=200 costMs=71
+[D1-05] second freeze requestId=req-927a4b3e-0010 status=200 body={"termCode":"T26F","phase":"PREPARING","frozen":true,"sectionCount":12,"studentCount":200}
+2026-12-28 13:31:04.101 WARN  [req-5c732c3f-0011] c.e.s.common.GlobalExceptionHandler - business error requestId=req-5c732c3f-0011 code=TERM_FROZEN status=409 message=学期 T26F 已冻结，禁止新增教学班 field=null
+2026-12-28 13:31:04.101 INFO  [req-5c732c3f-0011] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=409 costMs=57
+[D1-05] create E06 after freeze requestId=req-5c732c3f-0011 status=409 body={"code":"TERM_FROZEN","message":"学期 T26F 已冻结，禁止新增教学班","requestId":"req-5c732c3f-0011"}
+2026-12-28 13:31:04.164 INFO  [req-62af4d02-0012] c.e.scheduler.common.RequestIdFilter - request completed method=GET uri=/api/terms/T26F/sections/16 status=200 costMs=60
+2026-12-28 13:31:04.221 WARN  [req-ada27384-0013] c.e.s.common.GlobalExceptionHandler - business error requestId=req-ada27384-0013 code=TERM_FROZEN status=409 message=学期 T26F 已冻结，无需重复冻结 field=null
+2026-12-28 13:31:04.222 INFO  [req-ada27384-0013] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/freeze status=409 costMs=57
+2026-12-28 13:31:04.931 WARN  [req-a9d35d2a-0014] c.example.scheduler.term.TermService - freeze rejected term=T26F issueCount=1
+2026-12-28 13:31:04.932 WARN  [req-a9d35d2a-0014] c.e.s.common.GlobalExceptionHandler - business error requestId=req-a9d35d2a-0014 code=FREEZE_CHECK_FAILED status=409 message=冻结校验未通过，发现 1 项问题 field=null
+2026-12-28 13:31:04.932 INFO  [req-a9d35d2a-0014] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/freeze status=409 costMs=69
+[D1-05] credit limit freeze requestId=req-a9d35d2a-0014 body={"code":"FREEZE_CHECK_FAILED","message":"冻结校验未通过，发现 1 项问题","requestId":"req-a9d35d2a-0014","issues":[{"type":"CREDIT_LIMIT_EXCEEDED","target":"S001","message":"学生 S001 已获学分 2 + 本学期必修学分 2 = 4，超过学籍学分上限 2"}]}
+2026-12-28 13:31:05.632 INFO  [req-8c76a51c-0015] c.e.scheduler.section.SectionService - section created term=T26F sectionId=20 code=E05 candidates=2
+2026-12-28 13:31:05.637 INFO  [req-8c76a51c-0015] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=201 costMs=71
+[E05 flow] create E05 id=20 requestId=req-8c76a51c-0015
+2026-12-28 13:31:05.697 WARN  [req-7216affb-0016] c.e.s.common.GlobalExceptionHandler - business error requestId=req-7216affb-0016 code=DUPLICATE_SECTION_CODE status=409 message=学期 T26F 已存在编码为 E05 的教学班 field=null
+2026-12-28 13:31:05.697 INFO  [req-7216affb-0016] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=409 costMs=58
+[E05 flow] duplicate E05 requestId=req-7216affb-0016 status=409 body={"code":"DUPLICATE_SECTION_CODE","message":"学期 T26F 已存在编码为 E05 的教学班","requestId":"req-7216affb-0016"}
+2026-12-28 13:31:05.762 INFO  [req-e280836a-0017] c.example.scheduler.term.TermService - term frozen term=T26F sectionCount=13 studentCount=200
+2026-12-28 13:31:05.765 INFO  [req-e280836a-0017] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/freeze status=200 costMs=66
+[E05 flow] freeze requestId=req-e280836a-0017 status=200 body={"termCode":"T26F","phase":"PREPARING","frozen":true,"sectionCount":13,"studentCount":200}
+2026-12-28 13:31:05.823 WARN  [req-77b137bf-0018] c.e.s.common.GlobalExceptionHandler - business error requestId=req-77b137bf-0018 code=TERM_FROZEN status=409 message=学期 T26F 已冻结，禁止新增教学班 field=null
+2026-12-28 13:31:05.824 INFO  [req-77b137bf-0018] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=409 costMs=57
+[E05 flow] create E06 after freeze requestId=req-77b137bf-0018 status=409 body={"code":"TERM_FROZEN","message":"学期 T26F 已冻结，禁止新增教学班","requestId":"req-77b137bf-0018"}
+2026-12-28 13:31:05.885 INFO  [req-d5a1d201-0019] c.e.scheduler.common.RequestIdFilter - request completed method=GET uri=/api/terms/T26F/sections/20 status=200 costMs=59

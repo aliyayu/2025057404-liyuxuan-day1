@@ -1,0 +1,27 @@
+13:30:54.881 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.scheduler.DatabaseConnectionTest]: DatabaseConnectionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+13:30:54.974 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.scheduler.SchedulerApplication for test class com.example.scheduler.DatabaseConnectionTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-28 13:30:55.425 INFO  [no-req] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-12-28 13:30:55.453 INFO  [no-req] c.e.scheduler.DatabaseConnectionTest - Starting DatabaseConnectionTest using Java 21.0.2 with PID 17392 (started by 32703 in D:\Project\02-后端开发\实训作业\2025057404-李雨轩-day1\course-scheduler)
+2026-12-28 13:30:55.454 INFO  [no-req] c.e.scheduler.DatabaseConnectionTest - The following 1 profile is active: "test"
+2026-12-28 13:30:57.450 INFO  [no-req] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-28 13:30:57.724 INFO  [no-req] c.b.m.s.MybatisPlusApplicationContextAware - Register ApplicationContext instances org.springframework.web.context.support.GenericWebApplicationContext@5cbd159f
+2026-12-28 13:30:57.809 INFO  [no-req] c.e.scheduler.DatabaseConnectionTest - Started DatabaseConnectionTest in 2.713 seconds (process running for 3.486)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\32703\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-28 13:30:58.390 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-28 13:30:58.520 INFO  [no-req] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4c3fcbe7
+2026-12-28 13:30:58.522 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+[D1-01][DatabaseConnectionTest] expectedDb=scheduler_test_b actualDb=scheduler_test_b version=8.0.46

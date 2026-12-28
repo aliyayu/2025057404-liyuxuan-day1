@@ -1,0 +1,38 @@
+2026-12-28 13:30:33.833 INFO  [no-req] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.scheduler.section.SectionValidationTest]: SectionValidationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-28 13:30:33.834 INFO  [no-req] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.scheduler.SchedulerApplication for test class com.example.scheduler.section.SectionValidationTest
+2026-12-28 13:30:34.257 WARN  [req-4095228a-0031] c.e.s.common.GlobalExceptionHandler - business error requestId=req-4095228a-0031 code=DUPLICATE_CANDIDATE status=400 message=候选时段不能重复：FRI-P1 field=candidates[1].slotId
+2026-12-28 13:30:34.257 INFO  [req-4095228a-0031] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=59
+[boundary] duplicate candidates status=400 body={"code":"DUPLICATE_CANDIDATE","message":"候选时段不能重复：FRI-P1","requestId":"req-4095228a-0031","field":"candidates[1].slotId"}
+2026-12-28 13:30:35.022 WARN  [req-047b6a6e-0032] c.e.s.common.GlobalExceptionHandler - business error requestId=req-047b6a6e-0032 code=INVALID_CANDIDATE_SLOT status=400 message=候选时段不存在或不属于当前学期：SUN-P1 field=candidates[0].slotId
+2026-12-28 13:30:35.023 INFO  [req-047b6a6e-0032] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=60
+[boundary] unknown slot status=400 body={"code":"INVALID_CANDIDATE_SLOT","message":"候选时段不存在或不属于当前学期：SUN-P1","requestId":"req-047b6a6e-0032","field":"candidates[0].slotId"}
+2026-12-28 13:30:35.818 WARN  [req-b82aa998-0033] c.e.s.common.GlobalExceptionHandler - validation failed requestId=req-b82aa998-0033 uri=/api/terms/T26F/sections field=candidates[0].penalty message=罚分不能为负数
+2026-12-28 13:30:35.819 INFO  [req-b82aa998-0033] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=56
+[boundary] penalty=-1 status=400 body={"code":"INVALID_FIELD","message":"罚分不能为负数","requestId":"req-b82aa998-0033","field":"candidates[0].penalty"}
+2026-12-28 13:30:36.525 WARN  [req-9df617d5-0034] c.e.s.common.GlobalExceptionHandler - business error requestId=req-9df617d5-0034 code=CAPACITY_BELOW_COHORT_SIZE status=400 message=必修班容量不能小于行政班人数（25 人） field=capacity
+2026-12-28 13:30:36.526 INFO  [req-9df617d5-0034] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=65
+[boundary] REQUIRED capacity=24 status=400 requestId=req-9df617d5-0034 body={"code":"CAPACITY_BELOW_COHORT_SIZE","message":"必修班容量不能小于行政班人数（25 人）","requestId":"req-9df617d5-0034","field":"capacity"}
+2026-12-28 13:30:36.591 INFO  [req-8585a50a-0035] c.e.scheduler.section.SectionService - section created term=T26F sectionId=20 code=M09 candidates=1
+2026-12-28 13:30:36.595 INFO  [req-8585a50a-0035] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=201 costMs=67
+[boundary] REQUIRED capacity=25 status=201 requestId=req-8585a50a-0035 body={"id":20,"termCode":"T26F","code":"M09","courseCode":"C101","courseName":"高等数学","credits":2,"teacherNo":"T01","teacherName":"王伟","category":"REQUIRED","cohortCode":"G01","capacity":25,"takenCount":0,"roomType":"NORMAL","candidates":[{"slotId":17,"slotCode":"FRI-P1","dayOfWeek":5,"periodCode":"P1","startTime":"08:00","endTime":"09:40","penalty":0}]}
+2026-12-28 13:30:37.276 WARN  [req-e01e2221-0036] c.e.s.common.RestAccessDeniedHandler - forbidden requestId=req-e01e2221-0036 method=POST uri=/api/terms/T26F/sections reason=ROLE_DENIED detail=Access Denied
+2026-12-28 13:30:37.276 INFO  [req-e01e2221-0036] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=403 costMs=55
+2026-12-28 13:30:37.329 WARN  [req-7c13c475-0037] c.e.s.common.RestAccessDeniedHandler - forbidden requestId=req-7c13c475-0037 method=POST uri=/api/terms/T26F/sections reason=ROLE_DENIED detail=Access Denied
+2026-12-28 13:30:37.330 INFO  [req-7c13c475-0037] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=403 costMs=53
+[D1-04] T09 valid E05 status=403 body={"code":"FORBIDDEN","message":"权限不足：该接口仅允许教务员（ADMIN）访问","requestId":"req-e01e2221-0036"}
+[D1-04] S001 valid E05 status=403 body={"code":"FORBIDDEN","message":"权限不足：该接口仅允许教务员（ADMIN）访问","requestId":"req-7c13c475-0037"}
+2026-12-28 13:30:38.029 WARN  [req-4d50a4b6-0038] c.e.s.common.GlobalExceptionHandler - business error requestId=req-4d50a4b6-0038 code=TERM_NOT_FOUND status=404 message=学期不存在：T99X field=null
+2026-12-28 13:30:38.029 INFO  [req-4d50a4b6-0038] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T99X/sections status=404 costMs=57
+[boundary] unknown term status=404 body={"code":"TERM_NOT_FOUND","message":"学期不存在：T99X","requestId":"req-4d50a4b6-0038"}
+2026-12-28 13:30:38.762 WARN  [req-758d3ca2-0039] c.e.s.common.GlobalExceptionHandler - business error requestId=req-758d3ca2-0039 code=REQUIRED_COHORT_MISSING status=400 message=必修班必须绑定行政班 field=cohortId
+2026-12-28 13:30:38.762 INFO  [req-758d3ca2-0039] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=61
+[D1-04] REQUIRED cohort=null status=400 requestId=req-758d3ca2-0039 body={"code":"REQUIRED_COHORT_MISSING","message":"必修班必须绑定行政班","requestId":"req-758d3ca2-0039","field":"cohortId"}
+2026-12-28 13:30:39.425 WARN  [req-1f73a03a-0040] c.e.s.common.GlobalExceptionHandler - validation failed requestId=req-1f73a03a-0040 uri=/api/terms/T26F/sections field=capacity message=容量必须大于零
+2026-12-28 13:30:39.426 INFO  [req-1f73a03a-0040] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=55
+[D1-04] admin capacity=-1 status=400 requestId=req-1f73a03a-0040 body={"code":"INVALID_FIELD","message":"容量必须大于零","requestId":"req-1f73a03a-0040","field":"capacity"}
+2026-12-28 13:30:40.132 WARN  [req-471f7188-0041] c.e.s.common.GlobalExceptionHandler - business error requestId=req-471f7188-0041 code=ELECTIVE_COHORT_FORBIDDEN status=400 message=选修班不能绑定行政班 field=cohortId
+2026-12-28 13:30:40.133 INFO  [req-471f7188-0041] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=60
+[D1-04] ELECTIVE cohort=G01 status=400 requestId=req-471f7188-0041 body={"code":"ELECTIVE_COHORT_FORBIDDEN","message":"选修班不能绑定行政班","requestId":"req-471f7188-0041","field":"cohortId"}
+2026-12-28 13:30:40.825 WARN  [req-af948a42-0042] c.e.s.common.GlobalExceptionHandler - validation failed requestId=req-af948a42-0042 uri=/api/terms/T26F/sections field=candidates message=候选时段列表不能为空
+2026-12-28 13:30:40.826 INFO  [req-af948a42-0042] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=56
+[boundary] empty candidates status=400 body={"code":"INVALID_FIELD","message":"候选时段列表不能为空","requestId":"req-af948a42-0042","field":"candidates"}

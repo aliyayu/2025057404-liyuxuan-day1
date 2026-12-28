@@ -1,0 +1,13 @@
+# 任务 1 真实 HTTP 对照（独立会话；密码、认证头、Cookie、令牌已隐藏，仅保留请求编号与脱敏响应）
+[匿名] GET /api/csrf -> status=401 X-Request-Id=req-bf97cbaa-0003 body={"code":"UNAUTHORIZED","message":"未认证：请先登录或提供有效的 HTTP Basic 凭据","requestId":"req-bf97cbaa-0003"}
+[admin] GET /api/csrf -> status=200 X-Request-Id=req-281c2a3e-0004 headerName=X-CSRF-TOKEN token=<已脱敏，长度 36>
+[T09] GET /api/csrf -> status=200 X-Request-Id=req-48cd5d8a-0005 headerName=X-CSRF-TOKEN token=<已脱敏，长度 36>
+[S001] GET /api/csrf -> status=200 X-Request-Id=req-6c108610-0006 headerName=X-CSRF-TOKEN token=<已脱敏，长度 36>
+[admin 缺令牌] POST /api/terms/T26F/sections body={"capacity": -1, "role": "ADMIN"} -> status=403 X-Request-Id=req-e1c51d6a-0007 body={"code":"FORBIDDEN","message":"CSRF 令牌缺失或无效","requestId":"req-e1c51d6a-0007"}
+[admin 带令牌] POST /api/terms/T26F/sections body={"capacity": -1, "role": "ADMIN"} -> status=400 X-Request-Id=req-5bbbb5a3-0008 body={"code":"INVALID_FIELD","message":"容量必须大于零","requestId":"req-5bbbb5a3-0008","field":"capacity"}
+[T09 带令牌] POST /api/terms/T26F/sections body={"capacity": -1, "role": "ADMIN"} -> status=403 X-Request-Id=req-f5b04762-0009 body={"code":"FORBIDDEN","message":"权限不足：该接口仅允许教务员（ADMIN）访问","requestId":"req-f5b04762-0009"}
+[S001 带令牌且 body role=ADMIN] POST /api/terms/T26F/sections body={"capacity": -1, "role": "ADMIN"} -> status=403 X-Request-Id=req-1720c9b7-0010 body={"code":"FORBIDDEN","message":"权限不足：该接口仅允许教务员（ADMIN）访问","requestId":"req-1720c9b7-0010"}
+[admin 回查 E01] GET /api/terms/T26F/sections/16 -> status=200 X-Request-Id=req-6a72ad2c-0011 body={"id":16,"termCode":"T26F","code":"E01","courseCode":"C201","courseName":"数据库实验","credits":3,"teacherNo":"T09","teacherName":"周涛","category":"ELECTIVE","cohortCode":null,"capacity":30,"takenCount":0,"roomType":"LAB","candidates":[{"slotId":6,"slotCode":"TUE-P2","dayOfWeek":2,"periodCode":"P2","startTime":"10:00","endTime":"11:40","penalty":0},{"slotId":10,"slotCode":"WED-P2","dayOfWeek":3,"periodCode":"P2","startTime":"10:00","endTime":"11:40","penalty":1}]}
+# 任务 1 个人边界用例（补测：容量边界 0 与缺失 capacity，管理员带有效令牌）
+[admin 带令牌 capacity=0] POST /api/terms/T26F/sections body={"capacity": 0} -> status=400 X-Request-Id=req-0972bed2-0003 body={"code":"INVALID_FIELD","message":"容量必须大于零","requestId":"req-0972bed2-0003","field":"capacity"}
+[admin 带令牌 缺失 capacity] POST /api/terms/T26F/sections body={"role": "ADMIN"} -> status=400 X-Request-Id=req-f55ae40f-0004 body={"code":"INVALID_FIELD","message":"容量不能为空","requestId":"req-f55ae40f-0004","field":"capacity"}

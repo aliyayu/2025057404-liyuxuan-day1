@@ -1,0 +1,60 @@
+==== 1. 重建数据库 scheduler_test_b ====
+==== 2. 核对当前连接的库名与版本 ====
++------------------+----------------+
+| current_database | server_version |
++------------------+----------------+
+| scheduler_test_b | 8.0.46         |
++------------------+----------------+
+==== 3. 执行版本化迁移 ====
+>> 执行 D:\Project\02-后端开发\实训作业\2025057404-李雨轩-day1\course-scheduler\src\main\resources\db\migration\V1__init_schema.sql -> scheduler_test_b
+==== 4. 导入测试夹具（主线数据） ====
+>> 执行 D:\Project\02-后端开发\实训作业\2025057404-李雨轩-day1\course-scheduler\src\test\resources\fixtures\01_master.sql -> scheduler_test_b
+>> 执行 D:\Project\02-后端开发\实训作业\2025057404-李雨轩-day1\course-scheduler\src\test\resources\fixtures\02_main_t26f.sql -> scheduler_test_b
+==== 5. 行数概览 ====
++--------------+-----------+
+| table_name   | row_count |
++--------------+-----------+
+| term         |         2 |
+| room         |         5 |
+| slot         |        20 |
+| teacher      |        12 |
+| course       |         5 |
+| cohort       |         8 |
+| student      |       200 |
+| student_term |       200 |
+| grade        |       200 |
+| section      |        12 |
+| section_slot |        13 |
++--------------+-----------+
+==== 6. 核对主线数据 ====
+>> 执行 D:\Project\02-后端开发\实训作业\2025057404-李雨轩-day1\course-scheduler\scripts\sql\verify_main.sql -> scheduler_test_b
+current_database	server_version
+scheduler_test_b	8.0.46
+check_item	expected	actual	passed
+T26F 学籍数(student_term)	200	200	1
+T26F 周时段数(slot)	20	20	1
+教室数(room)	5	5	1
+T26F 必修教学班数	8	8	1
+T26F 选修教学班数	4	4	1
+T26F 选修班已选数均为 0	4	4	1
+T26F 教学班总数	12	12	1
+候选关联总数(section_slot)	13	13	1
+E01 候选数	2	2	1
+其余 11 个教学班各 1 条候选	11	11	1
+没有任何教学班缺少候选	0	0	1
+候选时段总罚分	1	1	1
+T26S C100 成绩记录数	200	200	1
+T26S C100 不同学生数	200	200	1
+C100 成绩全部已发布	200	200	1
+C100 成绩全部为 75 分	200	200	1
+T26F 行政班数	8	8	1
+每个行政班均为 25 人(班级数)	8	8	1
+S025 所在行政班	G01	G01	1
+S026 所在行政班	G02	G02	1
+S200 所在行政班	G08	G08	1
+从 S001 经 G01 查到必修班	M01	M01	1
+C201 教学班数	2	2	1
+C201 候选时段行数(按班+时段)	3	3	1
+先修关系数(C201->C100)	1	1	1
+自指先修关系数(应为 0)	0	0	1
+==== 完成：scheduler_test_b 已按 V1 迁移 + 夹具重建 ====

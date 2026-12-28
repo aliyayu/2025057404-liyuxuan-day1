@@ -1,0 +1,14 @@
+-------------------------------------------------------------------------------
+Test set: com.example.scheduler.DatabaseConnectionTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 4.132 s <<< FAILURE! -- in com.example.scheduler.DatabaseConnectionTest
+com.example.scheduler.DatabaseConnectionTest.connectsToExpectedTestDatabase -- Time elapsed: 0.705 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+[实际连接的库名应与 TEST_DB_NAME 一致] 
+expected: "scheduler_test_b"
+ but was: "scheduler_test_a"
+	at com.example.scheduler.DatabaseConnectionTest.connectsToExpectedTestDatabase(DatabaseConnectionTest.java:35)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
