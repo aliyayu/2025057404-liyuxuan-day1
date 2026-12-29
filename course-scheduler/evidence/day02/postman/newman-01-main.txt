@@ -1,0 +1,88 @@
+newman
+
+Day02-教务试排与教学班分页
+
+□ 01 主线 · D2-01 合法试排 / D2-04 单条与反例 / 权限（scheduler_day02_main）
+└ 获取教务员 CSRF 令牌
+  GET http://127.0.0.1:18081/api/csrf [200 OK, 518B, 160ms]
+  √  教务员 GET /api/csrf 200 且拿到 X-CSRF-TOKEN
+
+└ 1.2 D2-01 合法试排：E01(E201)+E03(E102) 同为周二 P2 -> 200 valid=true
+  POST http://127.0.0.1:18081/api/terms/T26F/schedule/check [200 OK, 396B, 460ms]
+  √  合法试排返回 200 且 valid=true、conflicts 为空
+
+└ 1.3 D2-04 教室类型：E01 放东区 E102（普通 30 座）-> ROOM_TYPE
+  POST http://127.0.0.1:18081/api/terms/T26F/schedule/check [200 OK, 454B, 30ms]
+  √  E102 返回 ROOM_TYPE，指向 E01/E102
+
+└ 1.4 D2-04 非候选时段：E01 改周二 P3（W201）-> INVALID_ASSIGNMENT
+  POST http://127.0.0.1:18081/api/terms/T26F/schedule/check [200 OK, 465B, 26ms]
+  √  非候选时段返回 INVALID_ASSIGNMENT，资源指向 TUE-P3
+
+└ 1.5 D2-04 容量刚好：E01 用西区 W201（LAB 30 座）-> valid=true
+  POST http://127.0.0.1:18081/api/terms/T26F/schedule/check [200 OK, 396B, 21ms]
+  √  W201 类型匹配且容量刚好等于上限，返回 valid=true
+
+└ 1.6 D2-04 重复教学班：同一 E01 原样复制两条 -> INVALID_ASSIGNMENT
+  POST http://127.0.0.1:18081/api/terms/T26F/schedule/check [200 OK, 462B, 19ms]
+  √  重复教学班只报一条 INVALID_ASSIGNMENT，resource=E01
+
+└ 1.7 自选反例：合法 E01/E03 中混入本学期不存在的 E99 -> 定位 E99
+  POST http://127.0.0.1:18081/api/terms/T26F/schedule/check [200 OK, 462B, 21ms]
+  √  E99 可解析但加载阶段查不到，只报一条 INVALID_ASSIGNMENT 指向 E99
+
+└ 1.8 D2-04 缺失字段：删除第二条 roomId -> 400 field=items[1].roomId
+  POST http://127.0.0.1:18081/api/terms/T26F/schedule/check [400 Bad Request, 460B, 14ms]
+  √  缺失 roomId 在参数校验阶段返回 400，field 定位 items[1].roomId
+
+└ 1.9 D2-04 空 items -> 400 field=items
+  POST http://127.0.0.1:18081/api/terms/T26F/schedule/check [400 Bad Request, 456B, 8ms]
+  √  空 items 返回 400，field=items
+
+└ 1.10 权限反例：admin 缺少 CSRF 令牌 POST 试排 -> 403
+  POST http://127.0.0.1:18081/api/terms/T26F/schedule/check [403 Forbidden, 471B, 6ms]
+  √  admin 带 Basic 但缺 CSRF 令牌被拒 403
+
+└ 1.11 权限：教师 T09 获取自己的 CSRF 令牌 -> 200
+  GET http://127.0.0.1:18081/api/csrf [200 OK, 443B, 58ms]
+  √  教师获取 CSRF 令牌 200
+
+└ 1.12 权限：教师带有效令牌试排 -> 403 FORBIDDEN
+  POST http://127.0.0.1:18081/api/terms/T26F/schedule/check [403 Forbidden, 505B, 59ms]
+  √  教师不能试排，返回 403 FORBIDDEN
+
+└ 1.13 权限：学生 S001 获取自己的 CSRF 令牌 -> 200
+  GET http://127.0.0.1:18081/api/csrf [200 OK, 443B, 59ms]
+  √  学生获取 CSRF 令牌 200
+
+└ 1.14 权限：学生带有效令牌并伪造 role=ADMIN 试排 -> 403 FORBIDDEN
+  POST http://127.0.0.1:18081/api/terms/T26F/schedule/check [403 Forbidden, 505B, 61ms]
+  √  学生伪造 role=ADMIN 仍被服务端拒绝，返回 403 FORBIDDEN
+
+└ 1.15 权限：教师 GET 教学班列表 -> 403
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?page=1&pageSize=5 [403 Forbidden, 505B, 63ms]
+  √  教师不能查询教学班列表，返回 403 FORBIDDEN
+
+└ 1.16 权限：学生 GET 教学班列表 -> 403
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?page=1&pageSize=5 [403 Forbidden, 505B, 60ms]
+  √  学生不能查询教学班列表，返回 403 FORBIDDEN
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                16 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                16 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                16 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 2.4s                                        │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 1.47kB (approx)                            │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 70ms [min: 6ms, max: 460ms, s.d.: 106ms] │
+└─────────────────────────────────────────────────────────────────┘

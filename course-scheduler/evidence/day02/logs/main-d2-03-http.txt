@@ -1,0 +1,7 @@
+### 补充真实 HTTP（D2-03 主线对照） 2026-12-29 13:56:13
+GET /api/csrf -> 200 (token omitted)
+POST /api/terms/T26F/schedule/check body: {"items":[{"sectionId":"E04","slotId":"TUE-P1","roomId":"W101"},{"sectionId":"E01","slotId":"TUE-P2","roomId":"E201"}]}
+HTTP/1.1 200 
+X-Request-Id: req-83bf10db-0003
+{"valid":true,"conflicts":[]}
+

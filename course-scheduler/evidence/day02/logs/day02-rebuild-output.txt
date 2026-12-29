@@ -1,0 +1,73 @@
+==== 重建 main -> scheduler_day02_main ====
+current_database	server_version
+scheduler_day02_main	8.0.46
+term_code	phase	frozen
+T26F	PREPARING	1
+term_code	frozen	section_count	candidate_count	e04_teacher	tue_p1_end	mon_p1b
+T26F	1	12	13	T12	09:40	NULL
+==== 重建 single -> scheduler_day02_single ====
+current_database	server_version
+scheduler_day02_single	8.0.46
+room_no	room_type	capacity
+TEMP29	LAB	29
+term_code	phase	frozen
+T26F	PREPARING	1
+term_code	frozen	section_count	candidate_count	e04_teacher	tue_p1_end	mon_p1b
+T26F	1	12	13	T12	09:40	NULL
+==== 重建 t09_20 -> scheduler_day02_t09_20 ====
+current_database	server_version
+scheduler_day02_t09_20	8.0.46
+code	teacher_no	name
+E01	T09	周涛
+E04	T09	周涛
+term_code	phase	frozen
+T26F	PREPARING	1
+term_code	frozen	section_count	candidate_count	e04_teacher	tue_p1_end	mon_p1b
+T26F	1	12	13	T09	09:40	NULL
+==== 重建 t09_29 -> scheduler_day02_t09_29 ====
+current_database	server_version
+scheduler_day02_t09_29	8.0.46
+code	teacher_no	name
+E01	T09	周涛
+E04	T09	周涛
+slot_code	day_of_week	start_time	end_time
+TUE-P1	2	08:00:00	09:31:00
+TUE-P2	2	10:00:00	11:40:00
+term_code	phase	frozen
+T26F	PREPARING	1
+term_code	frozen	section_count	candidate_count	e04_teacher	tue_p1_end	mon_p1b
+T26F	1	12	13	T09	09:31	NULL
+==== 重建 t09_30 -> scheduler_day02_t09_30 ====
+current_database	server_version
+scheduler_day02_t09_30	8.0.46
+code	teacher_no	name
+E01	T09	周涛
+E04	T09	周涛
+slot_code	day_of_week	start_time	end_time
+TUE-P1	2	08:00:00	09:30:00
+TUE-P2	2	10:00:00	11:40:00
+term_code	phase	frozen
+T26F	PREPARING	1
+term_code	frozen	section_count	candidate_count	e04_teacher	tue_p1_end	mon_p1b
+T26F	1	12	13	T09	09:30	NULL
+==== 重建 overlap_0930 -> scheduler_day02_overlap_0930 ====
+current_database	server_version
+scheduler_day02_overlap_0930	8.0.46
+code	course_code	teacher_no	cohort_code	slot_code	start_time	end_time
+M01	C101	T01	G01	MON-P1	08:00:00	09:40:00
+M09	C101	T01	G01	MON-P1B	09:30:00	11:00:00
+term_code	phase	frozen
+T26F	PREPARING	1
+term_code	frozen	section_count	candidate_count	e04_teacher	tue_p1_end	mon_p1b
+T26F	1	13	14	T09	09:40	09:30-11:00
+==== 重建 overlap_0940 -> scheduler_day02_overlap_0940 ====
+current_database	server_version
+scheduler_day02_overlap_0940	8.0.46
+code	slot_code	start_time	end_time
+M01	MON-P1	08:00:00	09:40:00
+M09	MON-P1B	09:40:00	11:00:00
+term_code	phase	frozen
+T26F	PREPARING	1
+term_code	frozen	section_count	candidate_count	e04_teacher	tue_p1_end	mon_p1b
+T26F	1	13	14	T09	09:40	09:40-11:00
+==== Day2 变体库重建完成 ====

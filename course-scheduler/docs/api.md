@@ -1,7 +1,7 @@
-# 接口说明（Day1）
+# 接口说明（Day1 + Day2）
 
-> 服务地址默认 `http://127.0.0.1:8080`；所有接口返回 `application/json`（UTF-8）。  
-> 对应代码：`config/SecurityConfig.java`、`config/CsrfController.java`、`section/SectionController.java`、`term/TermController.java`、`common/GlobalExceptionHandler.java`。
+> 服务地址默认 `http://127.0.0.1:8080`（Day2 接口证据在 18081 运行）；所有接口返回 `application/json`（UTF-8）。  
+> 对应代码：`config/SecurityConfig.java`、`config/CsrfController.java`、`section/SectionController.java`、`schedule/ScheduleCheckController.java`、`term/TermController.java`、`common/GlobalExceptionHandler.java`。
 
 ## 1. 认证、角色与 CSRF
 
@@ -40,7 +40,9 @@ Content-Type: application/json
 | --- | --- | --- | --- |
 | GET | `/api/csrf` | 已认证（任意角色） | 获取 CSRF 令牌与请求头名称 |
 | POST | `/api/terms/{termId}/sections` | `ADMIN` + CSRF | 在教学班所属学期创建教学班及候选时段（事务） |
+| GET | `/api/terms/{termId}/sections` | `ADMIN` | 教学班联表分页与多条件筛选（keyword / teacherId / cohortId / weekday / page / pageSize），返回当前页完整候选 |
 | GET | `/api/terms/{termId}/sections/{sectionId}` | `ADMIN` | 查询指定学期下教学班详情及候选时段 |
+| POST | `/api/terms/{termId}/schedule/check` | `ADMIN` + CSRF | 教务试排：批量加载上下文并校验时间/资源/通勤冲突，返回 `valid` 与冲突明细，不写库 |
 | POST | `/api/terms/{termId}/freeze` | `ADMIN` + CSRF | 冻结学期输入；先做冻结前校验，有问题返回问题清单 |
 
 > 说明：任务 1 阶段合法创建请求的 501 占位已在任务 3 实现后移除；现在合法请求返回 201（或对应业务错误），权限与字段校验行为保留。
@@ -200,6 +202,98 @@ Content-Type: application/json
 
 重复冻结：409 `TERM_FROZEN`（`message="学期 T26F 已冻结，无需重复冻结"`）。冻结后创建教学班（含新编码 E06）→ 409 `TERM_FROZEN`；冻结后查询详情仍 200。
 
+### 3.5 POST `/api/terms/{termId}/schedule/check`（Day2 任务 2）
+
+- 权限：`ADMIN` + `X-CSRF-TOKEN`；教师/学生 403，admin 缺 CSRF 403，匿名 401。
+- 请求体：
+
+```json
+{
+  "items": [
+    {"sectionId": "E04", "slotId": "TUE-P1", "roomId": "W101"},
+    {"sectionId": "E01", "slotId": "TUE-P2", "roomId": "E201"}
+  ]
+}
+```
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `items` | array | 是 | 非空（`@NotEmpty`，消息“试排条目不能为空”）；保留原顺序与重复项 |
+| `items[].sectionId` | string | 是 | 教学班编码，如 `E01`；不可为空 |
+| `items[].slotId` | string | 是 | 时段编码，如 `TUE-P2`；不可为空 |
+| `items[].roomId` | string | 是 | 教室编号，如 `E201`；缺失返回 400 `field=items[1].roomId` |
+
+- 响应（业务结果**始终 HTTP 200**，能否排课看 `valid`；`conflicts` 为空才 `valid=true`）：
+
+```json
+{
+  "valid": false,
+  "conflicts": [
+    {
+      "code": "TRAVEL_GAP",
+      "sections": ["E01", "E04"],
+      "resource": "T09",
+      "actualMinutes": 20,
+      "requiredMinutes": 30
+    }
+  ]
+}
+```
+
+- 冲突码：`INVALID_ASSIGNMENT`（缺失/跨学期引用、非候选时段、重复教学班）、`ROOM_TYPE`、`ROOM_CAPACITY`、`TEACHER_OVERLAP`、`ROOM_OVERLAP`、`COHORT_OVERLAP`、`TRAVEL_GAP`。
+- 规则：`sections` 始终按教学班编码升序；冲突按“首个班编码、第二个班编码、code、resource”去重稳定排序，倒序提交响应完全一致；时间左闭右开，端点相接不重叠；跨校区通勤间隔 `< 30` 分钟报 `TRAVEL_GAP`（`requiredMinutes=30` 固定输出，`actualMinutes` 为实际间隔）；同校区、不同日期不检查通勤；空行政班不参与行政班分组；`ROOM_CAPACITY` 按 `section.capacity` 上限比较而非 `takenCount`。
+- 只读：`@Transactional(readOnly = true)`，加载固定批量查询（term、section IN、teacher、可选 cohort、section_slot IN、slot、room），校验器执行阶段 0 条 SQL，不写库。
+- 参数校验：`items` 为空/缺失、某条字段缺失 → 400 `INVALID_FIELD`，`field` 精确到 `items` 或 `items[i].xxx`。
+
+### 3.6 GET `/api/terms/{termId}/sections`（Day2 任务 3）
+
+- 权限：`ADMIN`（教师/学生 403，匿名 401）。
+- 查询参数（均可选，组合 AND；默认 `page=1&pageSize=10`）：
+
+| 参数 | 类型 | 约束 | 说明 |
+| --- | --- | --- | --- |
+| `keyword` | string | — | 课程名称 `LIKE CONCAT('%', ?, '%')` |
+| `teacherId` | string | — | 教师工号精确匹配（如 `T09`） |
+| `cohortId` | string | — | 行政班编码精确匹配（如 `G01`） |
+| `weekday` | int | 1–5 | 至少有一个候选落在该星期（`EXISTS`，不放大 section 行数）；不传不筛选 |
+| `page` | int | ≥ 1 | 页码，从 1 开始 |
+| `pageSize` | int | 1–100 | 每页条数，默认 10 |
+
+- 响应 200：
+
+```json
+{
+  "page": 1,
+  "pageSize": 5,
+  "total": 12,
+  "totalPages": 3,
+  "items": [
+    {
+      "id": 16,
+      "termCode": "T26F",
+      "code": "E01",
+      "courseCode": "C201",
+      "courseName": "数据库实验",
+      "credits": 3,
+      "teacherNo": "T09",
+      "teacherName": "周涛",
+      "category": "ELECTIVE",
+      "cohortCode": null,
+      "capacity": 30,
+      "takenCount": 0,
+      "roomType": "LAB",
+      "candidates": [
+        {"slotId": 6, "slotCode": "TUE-P2", "dayOfWeek": 2, "periodCode": "P2", "startTime": "10:00", "endTime": "11:40", "penalty": 0},
+        {"slotId": 10, "slotCode": "WED-P2", "dayOfWeek": 3, "periodCode": "P2", "startTime": "10:00", "endTime": "11:40", "penalty": 1}
+      ]
+    }
+  ]
+}
+```
+
+- 分页与候选语义：COUNT 与 page 使用同一 WHERE（包含 `weekday` 的 `EXISTS`）；当前页教学班候选用 **一次** `section_id IN (...)` 批量查询，**不带 `weekday` 条件**，因此按周二筛选时 `E01` 仍返回周二 `TUE-P2` 与周三 `WED-P2` 两条完整候选。`page` 越界（如 `total=12,totalPages=3` 查 `page=4`）返回 200、`items=[]`，保留真实 `total/totalPages`；`total=0` 或空页时跳过 page 与候选查询，仅执行 term + COUNT（空页多一条 page SQL）。排序固定 `s.code ASC, s.id ASC`。
+- 参数错误：`weekday=0`、`page=0`、`page=abc`、`pageSize=101` 均 400 `INVALID_FIELD`，`field` 为对应参数名（`page=abc` 的 `message` 为 Spring 类型转换消息）；学期不存在 404 `TERM_NOT_FOUND`。
+
 ## 4. 统一错误响应
 
 错误体结构：
@@ -223,7 +317,7 @@ Content-Type: application/json
 | --- | --- | --- | --- |
 | 401 | `UNAUTHORIZED` | 匿名访问或 HTTP Basic 凭据错误 | `message="未认证：请先登录或提供有效的 HTTP Basic 凭据"` |
 | 403 | `FORBIDDEN` | 已认证角色不是 `ADMIN`；或管理员缺少/携带无效 CSRF 令牌 | 缺令牌时 `message="CSRF 令牌缺失或无效"`；角色不足时 `message="权限不足：该接口仅允许教务员（ADMIN）访问"` |
-| 400 | `INVALID_FIELD` | Bean Validation 失败：字段缺失/为空、`capacity<=0`、`penalty<0`、候选列表为空、非法枚举；或业务编码不存在/类别或教室类型非法 | `field` 如 `capacity`、`candidates`、`candidates[0].penalty`、`courseId`、`teacherId`、`category`、`roomType`；消息如“容量不能为空”“容量必须大于零”“罚分不能为负数”“候选时段列表不能为空”“课程不存在：C999”“教师不存在：T99” |
+| 400 | `INVALID_FIELD` | Bean Validation 失败：字段缺失/为空、`capacity<=0`、`penalty<0`、候选列表为空、非法枚举；分页/试排参数非法；或业务编码不存在/类别或教室类型非法 | `field` 如 `capacity`、`candidates`、`candidates[0].penalty`、`courseId`、`teacherId`、`category`、`roomType`、`items`、`items[1].roomId`、`weekday`、`page`、`pageSize`；消息如“容量不能为空”“容量必须大于零”“罚分不能为负数”“候选时段列表不能为空”“课程不存在：C999”“教师不存在：T99”“试排条目不能为空”“教室不能为空”“星期取值必须在 1 到 5 之间”“页码必须从 1 开始”“每页数量不能超过 100” |
 | 400 | `INVALID_REQUEST` | 请求体缺失或不是合法 JSON | — |
 | 400 | `REQUIRED_COHORT_MISSING` | 必修班未传 `cohortId` | `field=cohortId` |
 | 400 | `COHORT_NOT_FOUND` | `cohortId` 不存在或不属于本学期 | `field=cohortId` |

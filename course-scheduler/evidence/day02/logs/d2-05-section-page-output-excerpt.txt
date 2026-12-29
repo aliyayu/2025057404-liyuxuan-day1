@@ -1,0 +1,24 @@
+[D2-05][all page=1] total=12 totalPages=3 codes=[E01, E02, E03, E04, M01]
+[D2-05][all page=2] total=12 totalPages=3 codes=[M02, M03, M04, M05, M06]
+[D2-05][all page=3] total=12 totalPages=3 codes=[M07, M08]
+[D2-05][all page=4-boundary] body={"page":4,"pageSize":5,"total":12,"totalPages":3,"items":[]}
+[D2-05][invalid page=0] status=400 body={"code":"INVALID_FIELD","message":"页码必须从 1 开始","requestId":"req-5b3139a6-0043","field":"page"}
+[D2-05][invalid pageSize=0] status=400 body={"code":"INVALID_FIELD","message":"每页数量必须为正整数","requestId":"req-41587385-0044","field":"pageSize"}
+[D2-05][invalid pageSize=101] status=400 body={"code":"INVALID_FIELD","message":"每页数量不能超过 100","requestId":"req-501077a8-0045","field":"pageSize"}
+[D2-05][invalid weekday=0] status=400 body={"code":"INVALID_FIELD","message":"星期取值必须在 1 到 5 之间","requestId":"req-aef123ca-0046","field":"weekday"}
+[D2-05][invalid weekday=6] status=400 body={"code":"INVALID_FIELD","message":"星期取值必须在 1 到 5 之间","requestId":"req-0ffee67a-0047","field":"weekday"}
+[D2-05][invalid page=abc] status=400 body={"code":"INVALID_FIELD","message":"Failed to convert property value of type 'java.lang.String' to required type 'java.lang.Integer' for property 'page'; For input string: \"abc\"","requestId":"req-e4462696-0048","field":"page"}
+[D2-05][bad-term] status=404 body={"code":"TERM_NOT_FOUND","message":"学期不存在：T99X","requestId":"req-15dcf25a-0049"}
+[D2-05][pageSize=1] pages=12 distinctIds=12 candidateSqlTotal=12 codes=[E01, E02, E03, E04, M01, M02, M03, M04, M05, M06, M07, M08]
+[D2-05][SQL full page1 size5] count=4
+[D2-05][SQL weekday=2 page1 size5]
+[D2-05][SQL keyword=数据库 teacherId=T09 page1 size5]
+[D2-05][SQL full page1 size1] count=4
+[D2-05][SQL full page1 size5 again] count=4
+[D2-05][candidate-query-count] pageSize=1 -> 1, pageSize=5 -> 1 (expected 1 / 1)
+[D2-05][permissions] teacher=403 student=403 anonymous=401 admin=200
+[D2-05][weekday=2] total=4 codes=[E01, E02, E03, E04] e01Candidates=[{"slotId":6,"slotCode":"TUE-P2","dayOfWeek":2,"periodCode":"P2","startTime":"10:00","endTime":"11:40","penalty":0},{"slotId":10,"slotCode":"WED-P2","dayOfWeek":3,"periodCode":"P2","startTime":"10:00","endTime":"11:40","penalty":1}]
+[D2-05][weekday=3] total=1 codes=[E01] candidates=[{"slotId":6,"slotCode":"TUE-P2","dayOfWeek":2,"periodCode":"P2","startTime":"10:00","endTime":"11:40","penalty":0},{"slotId":10,"slotCode":"WED-P2","dayOfWeek":3,"periodCode":"P2","startTime":"10:00","endTime":"11:40","penalty":1}]
+[D2-05][keyword=数据库,teacherId=T09] total=1 codes=[E01]
+[D2-05][cohortId=G01,weekday=1] total=1 codes=[M01]
+[D2-05][cohortId=G01,weekday=2] total=0 items=0 sqlCount=2 sqls=[SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?), SELECT COUNT(*) AS total FROM section s JOIN course c ON c.id = s.course_id JOIN teacher te ON te.id = s.teacher_id LEFT JOIN cohort co ON co.id = s.cohort_id AND co.term_id = s.term_id WHERE s.term_id = ? AND co.cohort_code = ? AND EXISTS (SELECT 1 FROM section_slot ss JOIN slot sl ON sl.id = ss.slot_id WHERE ss.section_id = s.id AND sl.term_id = s.term_id AND sl.day_of_week = ?)]

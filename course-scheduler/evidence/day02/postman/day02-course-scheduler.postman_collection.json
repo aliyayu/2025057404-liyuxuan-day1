@@ -1,0 +1,2351 @@
+{
+  "info": {
+    "_postman_id": "d2a0e5c2-2026-4f02-9b7a-000000000002",
+    "name": "Day02-教务试排与教学班分页",
+    "description": "Day2 验收集合（可导入 Postman）：D2-01 合法试排、D2-02 三类重叠/倒序/端点、D2-03 20/29/30 与跨日、D2-04 类型/容量/非候选/重复/缺失字段/越权、D2-05 三页 12 班/筛选/边界反例、D2-06 只读复核。不同文件夹使用不同变体库，见 evidence/day02/任务2.md 与 任务3.md 的运行命令；环境变量密码为占位符 CHANGE_ME，运行时通过 --env-var 注入，不保存任何真实凭据/令牌/Cookie。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 主线 · D2-01 合法试排 / D2-04 单条与反例 / 权限（scheduler_day02_main）",
+      "item": [
+        {
+          "name": "获取教务员 CSRF 令牌",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/csrf",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('教务员 GET /api/csrf 200 且拿到 X-CSRF-TOKEN', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.headerName).to.eql('X-CSRF-TOKEN');",
+                  "    pm.expect(body.token).to.be.a('string').and.not.empty;",
+                  "    pm.environment.set('adminCsrfToken', body.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.2 D2-01 合法试排：E01(E201)+E03(E102) 同为周二 P2 -> 200 valid=true",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{adminCsrfToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"sectionId\":\"E01\",\"slotId\":\"TUE-P2\",\"roomId\":\"E201\"},{\"sectionId\":\"E03\",\"slotId\":\"TUE-P2\",\"roomId\":\"E102\"}]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('合法试排返回 200 且 valid=true、conflicts 为空', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.valid).to.eql(true);",
+                  "    pm.expect(body.conflicts).to.eql([]);",
+                  "    pm.expect(pm.response.headers.get('X-Request-Id')).to.be.a('string').and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.3 D2-04 教室类型：E01 放东区 E102（普通 30 座）-> ROOM_TYPE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{adminCsrfToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"sectionId\":\"E01\",\"slotId\":\"TUE-P2\",\"roomId\":\"E102\"}]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('E102 返回 ROOM_TYPE，指向 E01/E102', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.valid).to.eql(false);",
+                  "    pm.expect(body.conflicts).to.have.lengthOf(1);",
+                  "    const c = body.conflicts[0];",
+                  "    pm.expect(c.code).to.eql('ROOM_TYPE');",
+                  "    pm.expect(c.sections).to.eql(['E01']);",
+                  "    pm.expect(c.resource).to.eql('E102');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.4 D2-04 非候选时段：E01 改周二 P3（W201）-> INVALID_ASSIGNMENT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{adminCsrfToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"sectionId\":\"E01\",\"slotId\":\"TUE-P3\",\"roomId\":\"W201\"}]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('非候选时段返回 INVALID_ASSIGNMENT，资源指向 TUE-P3', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.valid).to.eql(false);",
+                  "    pm.expect(body.conflicts).to.have.lengthOf(1);",
+                  "    const c = body.conflicts[0];",
+                  "    pm.expect(c.code).to.eql('INVALID_ASSIGNMENT');",
+                  "    pm.expect(c.sections).to.eql(['E01']);",
+                  "    pm.expect(c.resource).to.eql('TUE-P3');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.5 D2-04 容量刚好：E01 用西区 W201（LAB 30 座）-> valid=true",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{adminCsrfToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"sectionId\":\"E01\",\"slotId\":\"TUE-P2\",\"roomId\":\"W201\"}]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('W201 类型匹配且容量刚好等于上限，返回 valid=true', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.valid).to.eql(true);",
+                  "    pm.expect(body.conflicts).to.eql([]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.6 D2-04 重复教学班：同一 E01 原样复制两条 -> INVALID_ASSIGNMENT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{adminCsrfToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"sectionId\":\"E01\",\"slotId\":\"TUE-P2\",\"roomId\":\"E201\"},{\"sectionId\":\"E01\",\"slotId\":\"TUE-P2\",\"roomId\":\"E201\"}]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('重复教学班只报一条 INVALID_ASSIGNMENT，resource=E01', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.valid).to.eql(false);",
+                  "    pm.expect(body.conflicts).to.have.lengthOf(1);",
+                  "    const c = body.conflicts[0];",
+                  "    pm.expect(c.code).to.eql('INVALID_ASSIGNMENT');",
+                  "    pm.expect(c.sections).to.eql(['E01']);",
+                  "    pm.expect(c.resource).to.eql('E01');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.7 自选反例：合法 E01/E03 中混入本学期不存在的 E99 -> 定位 E99",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{adminCsrfToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"sectionId\":\"E01\",\"slotId\":\"TUE-P2\",\"roomId\":\"E201\"},{\"sectionId\":\"E99\",\"slotId\":\"TUE-P2\",\"roomId\":\"W201\"},{\"sectionId\":\"E03\",\"slotId\":\"TUE-P2\",\"roomId\":\"E102\"}]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('E99 可解析但加载阶段查不到，只报一条 INVALID_ASSIGNMENT 指向 E99', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.valid).to.eql(false);",
+                  "    pm.expect(body.conflicts).to.have.lengthOf(1);",
+                  "    const c = body.conflicts[0];",
+                  "    pm.expect(c.code).to.eql('INVALID_ASSIGNMENT');",
+                  "    pm.expect(c.sections).to.eql(['E99']);",
+                  "    pm.expect(c.resource).to.eql('E99');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.8 D2-04 缺失字段：删除第二条 roomId -> 400 field=items[1].roomId",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{adminCsrfToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"sectionId\":\"E04\",\"slotId\":\"TUE-P1\",\"roomId\":\"W101\"},{\"sectionId\":\"E01\",\"slotId\":\"TUE-P2\"}]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('缺失 roomId 在参数校验阶段返回 400，field 定位 items[1].roomId', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.code).to.eql('INVALID_FIELD');",
+                  "    pm.expect(body.field).to.eql('items[1].roomId');",
+                  "    pm.expect(body.message).to.eql('教室不能为空');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.9 D2-04 空 items -> 400 field=items",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{adminCsrfToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('空 items 返回 400，field=items', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.code).to.eql('INVALID_FIELD');",
+                  "    pm.expect(body.field).to.eql('items');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.10 权限反例：admin 缺少 CSRF 令牌 POST 试排 -> 403",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\": [{\"sectionId\": \"E01\", \"slotId\": \"TUE-P2\", \"roomId\": \"E201\"}]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('admin 带 Basic 但缺 CSRF 令牌被拒 403', function () {",
+                  "    pm.response.to.have.status(403);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.code).to.eql('FORBIDDEN');",
+                  "    pm.expect(body.message).to.eql('CSRF 令牌缺失或无效');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.11 权限：教师 T09 获取自己的 CSRF 令牌 -> 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/csrf",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{teacherUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{teacherPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('教师获取 CSRF 令牌 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.environment.set('teacherCsrfToken', pm.response.json().token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.12 权限：教师带有效令牌试排 -> 403 FORBIDDEN",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{teacherCsrfToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{teacherUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{teacherPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\": [{\"sectionId\": \"E01\", \"slotId\": \"TUE-P2\", \"roomId\": \"E201\"}]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('教师不能试排，返回 403 FORBIDDEN', function () {",
+                  "    pm.response.to.have.status(403);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.code).to.eql('FORBIDDEN');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.13 权限：学生 S001 获取自己的 CSRF 令牌 -> 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/csrf",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{studentUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{studentPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('学生获取 CSRF 令牌 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.environment.set('studentCsrfToken', pm.response.json().token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.14 权限：学生带有效令牌并伪造 role=ADMIN 试排 -> 403 FORBIDDEN",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{studentCsrfToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{studentUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{studentPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"role\": \"ADMIN\", \"items\": [{\"sectionId\": \"E01\", \"slotId\": \"TUE-P2\", \"roomId\": \"E201\"}]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('学生伪造 role=ADMIN 仍被服务端拒绝，返回 403 FORBIDDEN', function () {",
+                  "    pm.response.to.have.status(403);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.code).to.eql('FORBIDDEN');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.15 权限：教师 GET 教学班列表 -> 403",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?page=1&pageSize=5",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{teacherUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{teacherPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('教师不能查询教学班列表，返回 403 FORBIDDEN', function () {",
+                  "    pm.response.to.have.status(403);",
+                  "    pm.expect(pm.response.json().code).to.eql('FORBIDDEN');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.16 权限：学生 GET 教学班列表 -> 403",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?page=1&pageSize=5",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{studentUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{studentPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('学生不能查询教学班列表，返回 403 FORBIDDEN', function () {",
+                  "    pm.response.to.have.status(403);",
+                  "    pm.expect(pm.response.json().code).to.eql('FORBIDDEN');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 单条容量 · D2-04 ROOM_CAPACITY（scheduler_day02_single）",
+      "item": [
+        {
+          "name": "获取教务员 CSRF 令牌",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/csrf",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('教务员 GET /api/csrf 200 且拿到 X-CSRF-TOKEN', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.headerName).to.eql('X-CSRF-TOKEN');",
+                  "    pm.expect(body.token).to.be.a('string').and.not.empty;",
+                  "    pm.environment.set('adminCsrfToken', body.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2.2 D2-04 容量不足：E01 放临时 29 座机房 TEMP29（已选 0 人，上限 30）-> ROOM_CAPACITY",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{adminCsrfToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"sectionId\":\"E01\",\"slotId\":\"TUE-P2\",\"roomId\":\"TEMP29\"}]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TEMP29 返回 ROOM_CAPACITY，resource=TEMP29', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.valid).to.eql(false);",
+                  "    pm.expect(body.conflicts).to.have.lengthOf(1);",
+                  "    const c = body.conflicts[0];",
+                  "    pm.expect(c.code).to.eql('ROOM_CAPACITY');",
+                  "    pm.expect(c.sections).to.eql(['E01']);",
+                  "    pm.expect(c.resource).to.eql('TEMP29');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 T09 20分钟 · D2-03 正序/倒序/跨日（scheduler_day02_t09_20）",
+      "item": [
+        {
+          "name": "获取教务员 CSRF 令牌",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/csrf",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('教务员 GET /api/csrf 200 且拿到 X-CSRF-TOKEN', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.headerName).to.eql('X-CSRF-TOKEN');",
+                  "    pm.expect(body.token).to.be.a('string').and.not.empty;",
+                  "    pm.environment.set('adminCsrfToken', body.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3.2 D2-03 20 分钟：E04 先、E01 后 -> TRAVEL_GAP 20/30",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{adminCsrfToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"sectionId\":\"E04\",\"slotId\":\"TUE-P1\",\"roomId\":\"W101\"},{\"sectionId\":\"E01\",\"slotId\":\"TUE-P2\",\"roomId\":\"E201\"}]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('主线 T09 变体返回唯一 TRAVEL_GAP：sections=[E01,E04]、T09、20/30', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.valid).to.eql(false);",
+                  "    pm.expect(body.conflicts).to.have.lengthOf(1);",
+                  "    const c = body.conflicts[0];",
+                  "    pm.expect(c.code).to.eql('TRAVEL_GAP');",
+                  "    pm.expect(c.sections).to.eql(['E01', 'E04']);",
+                  "    pm.expect(c.resource).to.eql('T09');",
+                  "    pm.expect(c.actualMinutes).to.eql(20);",
+                  "    pm.expect(c.requiredMinutes).to.eql(30);",
+                  "    pm.environment.set('t09ForwardBody', JSON.stringify(body));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3.3 D2-03 倒序：E01 先、E04 后 -> 响应体与正序完全一致",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{adminCsrfToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"sectionId\":\"E01\",\"slotId\":\"TUE-P2\",\"roomId\":\"E201\"},{\"sectionId\":\"E04\",\"slotId\":\"TUE-P1\",\"roomId\":\"W101\"}]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('倒序请求响应与正序 JSON 完全一致（稳定排序、无重复）', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const forward = JSON.parse(pm.environment.get('t09ForwardBody'));",
+                  "    pm.expect(pm.response.json()).to.eql(forward);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3.4 D2-03 跨日：E04 周二 P1 + E01 周三 P2 -> 不检查通勤，valid=true",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{adminCsrfToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"sectionId\":\"E04\",\"slotId\":\"TUE-P1\",\"roomId\":\"W101\"},{\"sectionId\":\"E01\",\"slotId\":\"WED-P2\",\"roomId\":\"E201\"}]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('不同日期不计算通勤，返回 200 valid=true', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.valid).to.eql(true);",
+                  "    pm.expect(body.conflicts).to.eql([]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 T09 29分钟 · D2-03 边界差 1 分钟（scheduler_day02_t09_29）",
+      "item": [
+        {
+          "name": "获取教务员 CSRF 令牌",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/csrf",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('教务员 GET /api/csrf 200 且拿到 X-CSRF-TOKEN', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.headerName).to.eql('X-CSRF-TOKEN');",
+                  "    pm.expect(body.token).to.be.a('string').and.not.empty;",
+                  "    pm.environment.set('adminCsrfToken', body.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4.2 D2-03 29 分钟：TUE-P1 改为 09:31 结束 -> TRAVEL_GAP 29/30",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{adminCsrfToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"sectionId\":\"E04\",\"slotId\":\"TUE-P1\",\"roomId\":\"W101\"},{\"sectionId\":\"E01\",\"slotId\":\"TUE-P2\",\"roomId\":\"E201\"}]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('29 分钟仍失败，要求 30 分钟', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.valid).to.eql(false);",
+                  "    pm.expect(body.conflicts).to.have.lengthOf(1);",
+                  "    const c = body.conflicts[0];",
+                  "    pm.expect(c.code).to.eql('TRAVEL_GAP');",
+                  "    pm.expect(c.sections).to.eql(['E01', 'E04']);",
+                  "    pm.expect(c.resource).to.eql('T09');",
+                  "    pm.expect(c.actualMinutes).to.eql(29);",
+                  "    pm.expect(c.requiredMinutes).to.eql(30);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 T09 30分钟 · D2-03 恰好通过（scheduler_day02_t09_30）",
+      "item": [
+        {
+          "name": "获取教务员 CSRF 令牌",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/csrf",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('教务员 GET /api/csrf 200 且拿到 X-CSRF-TOKEN', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.headerName).to.eql('X-CSRF-TOKEN');",
+                  "    pm.expect(body.token).to.be.a('string').and.not.empty;",
+                  "    pm.environment.set('adminCsrfToken', body.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5.2 D2-03 30 分钟：TUE-P1 改为 09:30 结束 -> valid=true",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{adminCsrfToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"sectionId\":\"E04\",\"slotId\":\"TUE-P1\",\"roomId\":\"W101\"},{\"sectionId\":\"E01\",\"slotId\":\"TUE-P2\",\"roomId\":\"E201\"}]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('30 分钟恰好通过，valid=true、conflicts 为空', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.valid).to.eql(true);",
+                  "    pm.expect(body.conflicts).to.eql([]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06 重叠时段 09:30 · D2-02 三类资源冲突与倒序（scheduler_day02_overlap_0930）",
+      "item": [
+        {
+          "name": "获取教务员 CSRF 令牌",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/csrf",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('教务员 GET /api/csrf 200 且拿到 X-CSRF-TOKEN', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.headerName).to.eql('X-CSRF-TOKEN');",
+                  "    pm.expect(body.token).to.be.a('string').and.not.empty;",
+                  "    pm.environment.set('adminCsrfToken', body.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6.2 D2-02 正序：M01(MON-P1 E101) + M09(MON-P1B E101) 重叠 10 分钟 -> 三种冲突",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{adminCsrfToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"sectionId\":\"M01\",\"slotId\":\"MON-P1\",\"roomId\":\"E101\"},{\"sectionId\":\"M09\",\"slotId\":\"MON-P1B\",\"roomId\":\"E101\"}]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('共用 T01 / E101 / G01，返回 3 条冲突且排序稳定', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.valid).to.eql(false);",
+                  "    pm.expect(body.conflicts).to.have.lengthOf(3);",
+                  "    pm.expect(body.conflicts.map(c => c.code)).to.eql(['COHORT_OVERLAP', 'ROOM_OVERLAP', 'TEACHER_OVERLAP']);",
+                  "    pm.expect(body.conflicts.map(c => c.resource)).to.eql(['G01', 'E101', 'T01']);",
+                  "    body.conflicts.forEach(function (c) {",
+                  "        pm.expect(c.sections).to.eql(['M01', 'M09']);",
+                  "    });",
+                  "    pm.environment.set('overlapForwardBody', JSON.stringify(body));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6.3 D2-02 倒序：M09 先、M01 后 -> 响应体与正序完全一致",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{adminCsrfToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"sectionId\":\"M09\",\"slotId\":\"MON-P1B\",\"roomId\":\"E101\"},{\"sectionId\":\"M01\",\"slotId\":\"MON-P1\",\"roomId\":\"E101\"}]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('倒序请求响应与正序 JSON 完全一致，三类冲突不遗漏不重复', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const forward = JSON.parse(pm.environment.get('overlapForwardBody'));",
+                  "    pm.expect(pm.response.json()).to.eql(forward);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07 端点相接 09:40 · D2-02 边界通过（scheduler_day02_overlap_0940）",
+      "item": [
+        {
+          "name": "获取教务员 CSRF 令牌",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/csrf",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('教务员 GET /api/csrf 200 且拿到 X-CSRF-TOKEN', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.headerName).to.eql('X-CSRF-TOKEN');",
+                  "    pm.expect(body.token).to.be.a('string').and.not.empty;",
+                  "    pm.environment.set('adminCsrfToken', body.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7.2 D2-02 端点相等：M01 08:00–09:40 + M09 09:40–11:00 -> 左闭右开无冲突",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{adminCsrfToken}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/schedule/check",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"sectionId\":\"M01\",\"slotId\":\"MON-P1\",\"roomId\":\"E101\"},{\"sectionId\":\"M09\",\"slotId\":\"MON-P1B\",\"roomId\":\"E101\"}]}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('首尾相接端点相等，三类冲突全部消失，valid=true', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.valid).to.eql(true);",
+                  "    pm.expect(body.conflicts).to.eql([]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "08 教学班分页与筛选 · D2-05（scheduler_day02_main）",
+      "item": [
+        {
+          "name": "8.1 D2-05 全量第 1 页：page=1&pageSize=5 -> total=12，5 个班 E01–E04,M01",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?page=1&pageSize=5",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('第 1 页返回 total=12、totalPages=3、5 个班', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.page).to.eql(1);",
+                  "    pm.expect(body.pageSize).to.eql(5);",
+                  "    pm.expect(body.total).to.eql(12);",
+                  "    pm.expect(body.totalPages).to.eql(3);",
+                  "    pm.expect(body.items.map(x => x.code)).to.eql(['E01', 'E02', 'E03', 'E04', 'M01']);",
+                  "    const ids = body.items.map(x => x.id);",
+                  "    pm.environment.set('pageIds', JSON.stringify(ids));",
+                  "    const candidates = body.items.reduce((sum, x) => sum + x.candidates.length, 0);",
+                  "    pm.environment.set('pageCandidateCount', String(candidates));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8.2 D2-05 全量第 2 页：page=2&pageSize=5 -> 5 个班 M02–M06，主键不与第 1 页重复",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?page=2&pageSize=5",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('第 2 页返回 M02–M06，主键与第 1 页无交集', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.page).to.eql(2);",
+                  "    pm.expect(body.total).to.eql(12);",
+                  "    pm.expect(body.totalPages).to.eql(3);",
+                  "    pm.expect(body.items.map(x => x.code)).to.eql(['M02', 'M03', 'M04', 'M05', 'M06']);",
+                  "    const ids = body.items.map(x => x.id);",
+                  "    const before = JSON.parse(pm.environment.get('pageIds'));",
+                  "    pm.expect(ids.filter(id => before.includes(id))).to.eql([]);",
+                  "    pm.environment.set('pageIds', JSON.stringify(before.concat(ids)));",
+                  "    const count = Number(pm.environment.get('pageCandidateCount')) + body.items.reduce((sum, x) => sum + x.candidates.length, 0);",
+                  "    pm.environment.set('pageCandidateCount', String(count));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8.3 D2-05 全量第 3 页：page=3&pageSize=5 -> 2 个班 M07,M08；合并三页 12 个不同主键",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?page=3&pageSize=5",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('第 3 页仅 M07/M08，三页合并 12 个不同主键且候选总数 13', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.page).to.eql(3);",
+                  "    pm.expect(body.total).to.eql(12);",
+                  "    pm.expect(body.totalPages).to.eql(3);",
+                  "    pm.expect(body.items.map(x => x.code)).to.eql(['M07', 'M08']);",
+                  "    const ids = JSON.parse(pm.environment.get('pageIds')).concat(body.items.map(x => x.id));",
+                  "    pm.expect(ids).to.have.lengthOf(12);",
+                  "    pm.expect([...new Set(ids)]).to.have.lengthOf(12);",
+                  "    const count = Number(pm.environment.get('pageCandidateCount')) + body.items.reduce((sum, x) => sum + x.candidates.length, 0);",
+                  "    pm.expect(count).to.eql(13);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8.4 D2-05 周二筛选：weekday=2&pageSize=5 -> total=4，E01 仍完整带周二、周三两条候选",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?weekday=2&page=1&pageSize=5",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('周二命中 E01–E04 共 4 班，E01 候选含 TUE-P2(0) 与 WED-P2(1)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.total).to.eql(4);",
+                  "    pm.expect(body.totalPages).to.eql(1);",
+                  "    pm.expect(body.items.map(x => x.code)).to.eql(['E01', 'E02', 'E03', 'E04']);",
+                  "    const e01 = body.items.find(x => x.code === 'E01');",
+                  "    pm.expect(e01.candidates).to.have.lengthOf(2);",
+                  "    pm.expect(e01.candidates[0]).to.include({slotCode: 'TUE-P2', dayOfWeek: 2, penalty: 0});",
+                  "    pm.expect(e01.candidates[1]).to.include({slotCode: 'WED-P2', dayOfWeek: 3, penalty: 1});",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8.5 D2-05 周三筛选：weekday=3 -> 仅 E01，两条候选罚分依次 0、1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?weekday=3&page=1&pageSize=5",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('周三只命中 E01，候选仍为 2 条且罚分 [0,1]', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.total).to.eql(1);",
+                  "    pm.expect(body.items.map(x => x.code)).to.eql(['E01']);",
+                  "    pm.expect(body.items[0].candidates.map(c => c.slotCode)).to.eql(['TUE-P2', 'WED-P2']);",
+                  "    pm.expect(body.items[0].candidates.map(c => c.penalty)).to.eql([0, 1]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8.6 单独筛选：keyword=数据库 -> total=2（E01,E02）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?keyword=%E6%95%B0%E6%8D%AE%E5%BA%93&page=1&pageSize=5",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('课程名称包含“数据库”命中 E01、E02', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.total).to.eql(2);",
+                  "    pm.expect(body.items.map(x => x.code)).to.eql(['E01', 'E02']);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8.7 单独筛选：teacherId=T09 -> total=1（E01）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?teacherId=T09&page=1&pageSize=5",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('教师 T09 命中 E01', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.total).to.eql(1);",
+                  "    pm.expect(body.items.map(x => x.code)).to.eql(['E01']);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8.8 单独筛选：cohortId=G01 -> total=1（M01）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?cohortId=G01&page=1&pageSize=5",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('行政班 G01 命中必修班 M01', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.total).to.eql(1);",
+                  "    pm.expect(body.items.map(x => x.code)).to.eql(['M01']);",
+                  "    pm.expect(body.items[0].cohortCode).to.eql('G01');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8.9 组合筛选：keyword=数据库 + teacherId=T09 -> total=1（E01）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?keyword=%E6%95%B0%E6%8D%AE%E5%BA%93&teacherId=T09&page=1&pageSize=5",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('课程+教师组合命中 E01', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.total).to.eql(1);",
+                  "    pm.expect(body.items.map(x => x.code)).to.eql(['E01']);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8.10 组合筛选：cohortId=G01 + weekday=1 -> total=1（M01）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?cohortId=G01&weekday=1&page=1&pageSize=5",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('行政班+周一组合命中 M01', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.total).to.eql(1);",
+                  "    pm.expect(body.items.map(x => x.code)).to.eql(['M01']);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8.11 组合空结果：cohortId=G01 + weekday=2 -> total=0、items=[]",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?cohortId=G01&weekday=2&page=1&pageSize=5",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('G01 周二无课，total=0、totalPages=0、items 为空', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.total).to.eql(0);",
+                  "    pm.expect(body.totalPages).to.eql(0);",
+                  "    pm.expect(body.items).to.eql([]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8.12 自选边界：翻到第 4 页（page=4&pageSize=5）-> total=12、items=[]",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?page=4&pageSize=5",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('超出末页仍返回 200，保留 total=12，当前页为空', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.page).to.eql(4);",
+                  "    pm.expect(body.pageSize).to.eql(5);",
+                  "    pm.expect(body.total).to.eql(12);",
+                  "    pm.expect(body.totalPages).to.eql(3);",
+                  "    pm.expect(body.items).to.eql([]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8.13 反例：weekday=0 -> 400 INVALID_FIELD field=weekday",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?weekday=0&page=1&pageSize=5",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('weekday=0 返回 400，错误字段为 weekday', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.code).to.eql('INVALID_FIELD');",
+                  "    pm.expect(body.field).to.eql('weekday');",
+                  "    pm.expect(body.message).to.eql('星期取值必须在 1 到 5 之间');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8.14 反例：page=0 -> 400 INVALID_FIELD field=page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?page=0&pageSize=5",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('page=0 返回 400，错误字段为 page', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.code).to.eql('INVALID_FIELD');",
+                  "    pm.expect(body.field).to.eql('page');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8.15 反例：page=abc（类型不匹配）-> 400 field=page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?page=abc",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('page=abc 类型转换失败返回 400，field=page', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.code).to.eql('INVALID_FIELD');",
+                  "    pm.expect(body.field).to.eql('page');",
+                  "    pm.expect(body.message).to.include('page');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8.16 反例：pageSize=101 -> 400 field=pageSize",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?pageSize=101",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('pageSize 超过上限 100 返回 400，field=pageSize', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.code).to.eql('INVALID_FIELD');",
+                  "    pm.expect(body.field).to.eql('pageSize');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8.17 权限：教师 GET 列表 -> 403",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?page=1&pageSize=5",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{teacherUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{teacherPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('教师查询列表 403', function () {",
+                  "    pm.response.to.have.status(403);",
+                  "    pm.expect(pm.response.json().code).to.eql('FORBIDDEN');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8.18 权限：学生 GET 列表 -> 403",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?page=1&pageSize=5",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{studentUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{studentPassword}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('学生查询列表 403', function () {",
+                  "    pm.response.to.have.status(403);",
+                  "    pm.expect(pm.response.json().code).to.eql('FORBIDDEN');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "09 匿名访问（独立运行，全新 Cookie 会话；scheduler_day02_main）",
+      "item": [
+        {
+          "name": "9.1 匿名 GET 教学班列表 -> 401 UNAUTHORIZED",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/terms/{{termCode}}/sections?page=1&pageSize=5"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('匿名访问返回 401 UNAUTHORIZED', function () {",
+                  "    pm.response.to.have.status(401);",
+                  "    pm.expect(pm.response.json().code).to.eql('UNAUTHORIZED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

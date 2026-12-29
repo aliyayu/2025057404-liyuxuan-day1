@@ -1,106 +1,114 @@
-# 高校智能排课系统后端 · Day1 实训
+# 高校智能排课系统后端 · Day1 + Day2 实训（2025057404 李雨轩）
 
-> 学生：李雨轩（学号 `2025057404`，班级 软件2513）  
-> 主题：Spring Boot 3 + MyBatis-Plus + Spring Security + MySQL 8 教务排课系统 Day1 实训交付
+> 学生：李雨轩　学号：`2025057404`　班级：软件2513  
+> 提交目录：`2025057404-李雨轩-day2/`（本目录）  
+> 主题：Spring Boot 3 + MyBatis-Plus + Spring Security + MySQL 8 高校排课系统后端实训
 
 ## 项目概览
 
-本项目是高校智能排课系统的后端基础工程，完成 Day1 的三个递进任务：搭建可运行的 Spring Boot 3 工程并验证数据库连接与认证/CSRF/角色边界；完成教务领域 ER 建模、12 张表迁移与 T26F 学期主线造数；实现教学班创建、详情查询、学期冻结以及并发/事务回滚控制。
+本目录是在 Day1 冻结主线工程基础上完成的 Day2 实训交付，保留 Day1 的全部功能、测试、证据与 Git 提交历史，新增：
 
-工程位于 [`course-scheduler/`](course-scheduler/)，包含完整源码、测试、数据库脚本、脱敏验收证据与复现说明；仓库根目录的 [`任务验收清单.md`](任务验收清单.md) 已逐项勾选验收结果。
-
-## Day1 完成内容
-
-| 任务 | 主要内容 | 关键结果 |
+| Day2 任务 | 主要内容 | 关键结果 |
 | --- | --- | --- |
-| 任务 1 · 工程启动与权限边界 | Spring Boot 3.5.16 工程、dev/test 双数据源隔离、HTTP Basic 三角色认证、CSRF 防护、统一错误体与请求编号 | 匿名 401、缺 CSRF 403、非法参数 400；`DatabaseConnectionTest` / `DevDatabaseProbeTest` 真实连接 MySQL 核对库名 |
-| 任务 2 · 教务建模与主线数据 | Mermaid ER 图、12 张表数据字典、Flyway 风格迁移 SQL、T26F 主线夹具（8 行政班 / 200 学生 / 12 教学班 / 13 候选） | `verify_main.sql` 26 项核对全部通过；唯一键与 CHECK 约束预检命中预期错误并回滚 |
-| 任务 3 · 教学班维护与冻结 | 教学班创建/详情、候选时段与罚分、必修/选修规则、事务回滚、并发同码保护、学期冻结校验清单 | 创建 E05 → 回查 → 反例校验 → 冻结 T26F → 冻结后创建 E06 返回 409 的全链路验证通过 |
+| 任务 1 · 时间与资源冲突校验 | 纯 Java 内存校验器 `ScheduleValidator`：单条安排校验（引用/候选/重复/教室类型/容量）+ 成对校验（教师、教室、非空行政班时间重叠；跨校区 30 分钟通勤间隔），`checkAdd` 与 `checkAll` 共用规则，`Conflict.normalize` 去重稳定排序 | `ScheduleValidatorTest` 22/22 通过；清空全部数据库环境变量仍可独立运行（`mvn -q -Dtest=ScheduleValidatorTest test`） |
+| 任务 2 · 试排接口与冲突明细 | `POST /api/terms/{termId}/schedule/check`：试排请求解析与字段定位、按学期批量加载上下文（term/section/teacher/可选 cohort/section_slot/slot/room）、冲突明细合并去重与稳定排序、只读不写库、权限与 CSRF | `ScheduleCheckIntegrationTest` 7/7 通过；真实 MySQL 变体库 + Postman/Newman 9 组 **50 请求 / 50 断言 / 0 失败** |
+| 任务 3 · 教学班联表分页 | `GET /api/terms/{termId}/sections`：MyBatis-Plus 分页插件 + Mapper XML，课程名/教师/行政班/星期筛选与组合，`weekday` 用 `EXISTS` 半连接避免一对多放大；当前页候选一次批量查询且不带 `weekday`；参数校验与越界页处理 | `SectionPageTest` 7/7 通过；主线全量 12 班分 3 页（5/5/2）、周二筛 4 班、E01 仍完整返回周二与周三两条候选 |
 
-## 核心特性
+**全量自动化测试**：11 个测试类共 **61/61 通过**（Day1 25 + Day2 任务1 22 + 任务2 7 + 任务3 7），在 `scheduler_test_a`、`scheduler_test_b` 两个独立测试库均验证通过，报告归档 `course-scheduler/evidence/day02/test-reports/`。
 
-- **严格的数据库隔离**：`dev` / `test` profile 只读取各自环境变量，不写死连接串、不提供默认兜底库。
-- **安全边界**：角色只来自认证上下文；写接口要求 `X-CSRF-TOKEN`；`/api/terms/*/sections` 与 `/api/terms/*/freeze` 仅 `ADMIN` 可访问；其余请求 `denyAll`。
-- **统一错误响应**：错误体固定包含 `code`、`message`、`requestId`，校验错误附带 `field` / `issues`，响应头返回 `X-Request-Id`。
-- **事务与并发控制**：创建教学班与冻结学期均对 `term` 行加 `SELECT ... FOR UPDATE` 锁；并发同码创建恰好一个成功、一个 409；候选写入异常时整体回滚。
-- **可复现验收证据**：所有测试报告、Postman 集合、断言结果与服务日志均脱敏归档在 [`course-scheduler/evidence/day01/`](course-scheduler/evidence/day01/)。
+## Day1 已有功能（已保留）
 
-## 技术栈
-
-| 类别 | 选型 |
-| --- | --- |
-| 语言与构建 | Java 17、Maven 3.9+ |
-| 后端框架 | Spring Boot 3.5.16、Spring Web、Spring Security、Spring Validation |
-| 持久层 | MyBatis-Plus 3.5.17、MySQL Connector/J |
-| 数据库 | MySQL 8.0.46（`utf8mb4`），`scheduler_dev` / `scheduler_test_a` / `scheduler_test_b` 三库隔离 |
-| 测试与接口验证 | JUnit 5、Spring Boot Test、MockMvc、Postman / Newman |
-| 辅助脚本 | PowerShell 7、MySQL CLI |
+- Spring Boot 3.5.16 工程、dev/test 双数据源隔离、HTTP Basic 三角色认证（admin/T09/S001）、CSRF 防护、统一错误体与 `X-Request-Id`。
+- 教务领域 ER 建模、12 张表迁移、T26F 主线夹具（8 行政班 / 200 学生 / 12 教学班 / 13 候选）；冻结后 `section.code` 唯一、`term.frozen=1`。
+- 教学班创建/详情、候选时段与罚分、必修/选修规则、事务回滚、并发同码保护、学期冻结校验。
+- Day1 证据在 `course-scheduler/evidence/day01/`，本次未改动其冻结主线语义。
 
 ## 仓库结构
 
 ```text
-2025057404-李雨轩-day1/
-├── README.md                      # 项目概览（本文件）
-├── .gitignore                     # 排除构建产物、运行日志与本机私有环境文件
-├── 任务验收清单.md                 # Day1 任务验收清单（38 项已完成）
+2025057404-李雨轩-day2/
+├── README.md                       # 本文件：提交目录总览
+├── 任务验收清单.md                  # Day2 验收清单（已逐项填写实测结果与断言汇总）
 └── course-scheduler/
-    ├── README.md                  # 环境变量、数据库重建、测试与接口复现详细说明
     ├── pom.xml
+    ├── README.md                   # 工程详细说明：环境、数据版本、构建、测试、Newman 复现
     ├── docs/
-    │   ├── er.md                  # Mermaid ER 图与关系/唯一键说明
-    │   ├── data-dictionary.md     # 12 张表数据字典
-    │   └── api.md                 # 接口清单、错误码、E05 流程示例
+    │   ├── api.md                  # 接口说明（Day1 + Day2：试排、教学班分页筛选、错误码）
+    │   ├── er.md                   # 教务 ER 图与关系
+    │   └── data-dictionary.md      # 12 张表数据字典与约束
     ├── scripts/
-    │   ├── db-rebuild.ps1         # 一键重建并核对指定数据库
-    │   ├── env.example.ps1        # 环境变量示例（仅 CHANGE_ME 占位）
-    │   └── sql/                   # 主线核对、唯一键预检与冻结状态 SQL
-    ├── src/main/                  # 业务源码、配置与 12 表迁移脚本
-    ├── src/test/                  # 8 个测试类、25 个测试方法与两套夹具
-    └── evidence/day01/            # 任务 1/2/3 验收说明、日志、Postman 集合与测试报告
+    │   ├── db-rebuild.ps1          # 重建 scheduler_dev / scheduler_test_a / scheduler_test_b
+    │   ├── day02-rebuild.ps1       # 重建 7 个 Day2 变体库（主线 + 跨区 20/29/30 + 重叠 09:30/09:40 + 单条容量）
+    │   ├── env.example.ps1         # 环境变量占位模板（CHANGE_ME）
+    │   └── sql/
+    │       ├── verify_main.sql 等 Day1 校验/冻结脚本
+    │       └── day02/01…06_*.sql   # E04=T09、09:31/09:30、M09 重叠 09:30/09:40、TEMP29 机房
+    ├── src/main/java/com/example/scheduler/
+    │   ├── schedule/               # Assignment、Conflict、ScheduleContext、ScheduleContextLoader、ScheduleValidator、试排接口/服务
+    │   ├── section/                # 教学班实体/创建/详情/分页 SectionQuery、SectionPageVO、SectionMapper + XML
+    │   ├── room/ slot/ teacher/ cohort/ term/ common/ config/
+    │   └── SchedulerApplication.java
+    ├── src/test/java/...           # 11 个测试类（61 个测试）
+    └── evidence/
+        ├── day01/                  # Day1 测试报告、日志、Postman 断言与任务说明
+        └── day02/
+            ├── 任务1.md 任务2.md 任务3.md   # Day2 三任务验收记录（输入/预期/实际/复现命令/规则矩阵/复杂度）
+            ├── logs/               # 7 变体库服务日志（按 req-* 可对照）、D2-05/D2-06 摘录、重建输出、无库单测输出
+            ├── postman/            # Day02 集合（9 文件夹 50 请求）、密码留空环境模板、脱敏断言结果、Newman CLI 输出
+            └── test-reports/       # scheduler_test_a / scheduler_test_b 各 11 类 61 测试报告
 ```
 
 ## 快速开始
 
-前置条件：JDK 17、Maven 3.9+、MySQL 8、PowerShell 7。所有数据库密码与测试账号密码均通过环境变量注入，请参考 [`course-scheduler/scripts/env.example.ps1`](course-scheduler/scripts/env.example.ps1) 准备本机环境；**不要提交填写了真实值的文件**。
+> 所有密码/连接串仅通过环境变量注入，工程中不保存真实凭据；模板见 `course-scheduler/scripts/env.example.ps1`。
 
 ```powershell
 cd course-scheduler
 
-# 1) 重建测试库（需先设置 MYSQL_PWD）
+# 0) 准备环境变量（PowerShell 当前会话；请把 CHANGE_ME 换成本机真实值）
+$env:MYSQL_PWD='CHANGE_ME'                 # MySQL CLI 用
+$env:DEV_DB_URL='jdbc:mysql://127.0.0.1:3306/scheduler_dev?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true'
+$env:DEV_DB_USER='root'; $env:DEV_DB_PASSWORD='CHANGE_ME'; $env:DEV_DB_NAME='scheduler_dev'
+$env:TEST_DB_URL='jdbc:mysql://127.0.0.1:3306/scheduler_test_a?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true'
+$env:TEST_DB_USER='root'; $env:TEST_DB_PASSWORD='CHANGE_ME'; $env:TEST_DB_NAME='scheduler_test_a'
+$env:ADMIN_PASSWORD='CHANGE_ME'; $env:TEACHER_PASSWORD='CHANGE_ME'; $env:STUDENT_PASSWORD='CHANGE_ME'
+
+# 1) 重建测试库（scheduler_test_a / scheduler_test_b）与 Day2 7 个变体库
 pwsh -NoProfile -File .\scripts\db-rebuild.ps1 -Database scheduler_test_a
+pwsh -NoProfile -File .\scripts\db-rebuild.ps1 -Database scheduler_test_b
+pwsh -NoProfile -File .\scripts\day02-rebuild.ps1
 
-# 2) 编译并启动（test profile，连接 TEST_DB_URL 指向的测试库）
+# 2) 构建并运行全量测试（预期 61/61；也可只跑纯内存任务1：mvn -q -Dtest=ScheduleValidatorTest test）
+mvn -q test
+
+# 3) 构建 jar，以 dev profile 启动服务（端口可自定，Day2 证据使用 18081）
 mvn -q -DskipTests package
-mvn spring-boot:run -Dspring-boot.run.profiles=test `
-  -Dspring-boot.run.arguments="--spring.config.additional-location=file:./src/test/resources/"
-
-# 3) 运行真实 MySQL 集成测试（仅指向 scheduler_test_a / scheduler_test_b）
-mvn test
+java -jar target\course-scheduler-0.0.1-SNAPSHOT.jar --server.port=18081
 ```
 
-> 注意：测试用例会清空并重导测试库业务表，请勿把 `TEST_DB_URL` 指向开发库或生产库。完整配置、Postman/Newman 复现及三种可重建数据状态说明见 [`course-scheduler/README.md`](course-scheduler/README.md)。
+Newman 复现（先按 `course-scheduler/README.md` 第 5 节把 `DEV_DB_URL` 指向对应 `scheduler_day02_*` 变体库并启动服务）：
 
-## 验证结果摘要
+```powershell
+cd evidence\day02\postman
+npx --yes newman run .\day02-course-scheduler.postman_collection.json `
+  -e .\day02-local-sanitized.postman_environment.json `
+  --folder "01 主线 · D2-01 合法试排 / D2-04 单条与反例 / 权限（scheduler_day02_main）" `
+  --env-var baseUrl=http://127.0.0.1:18081 `
+  --env-var adminPassword='CHANGE_ME' --env-var teacherPassword='CHANGE_ME' --env-var studentPassword='CHANGE_ME'
+```
 
-| 验证项 | 结果 |
-| --- | --- |
-| 真实 MySQL 集成测试（A/B 两库各 25 个测试方法） | 两库均 **25/25 通过** |
-| T26F 主线数据核对 `verify_main.sql` | **26/26 通过** |
-| Postman / Newman A 库全量集合 | **18 请求 / 18 断言通过** |
-| Postman / Newman B 库 E01 联调 | **1 请求 / 1 断言通过** |
-| `scheduler_dev` 只读核对 | 保持空库，连接库名与版本探针通过 |
+集合共 9 个文件夹（按 7 个变体库分组运行，匿名访问为独立 folder/独立 Newman 进程），完整文件夹名与命令见 `course-scheduler/README.md` 与 `course-scheduler/evidence/day02/任务2.md`、`任务3.md`。
 
-## 文档与验收入口
+## 证据索引
 
-- [详细工程说明（环境变量 / 构建 / 测试 / 接口复现）](course-scheduler/README.md)
-- [ER 图与关系设计](course-scheduler/docs/er.md)
-- [数据字典（12 张表）](course-scheduler/docs/data-dictionary.md)
-- [API 文档与错误码](course-scheduler/docs/api.md)
-- [任务 1 验收记录](course-scheduler/evidence/day01/任务1.md)
-- [任务 2 验收记录](course-scheduler/evidence/day01/任务2.md)
-- [任务 3 验收记录](course-scheduler/evidence/day01/任务3.md)
-- [Day1 任务验收清单](任务验收清单.md)
+- 任务 1：`course-scheduler/evidence/day02/任务1.md`；无数据库单测日志 `evidence/day02/logs/mvn-ScheduleValidatorTest-no-db.txt`。
+- 任务 2：`course-scheduler/evidence/day02/任务2.md`；D2-06 集成测试摘录 `logs/d2-06-integration-output-excerpt.txt`；主线 D2-03 补充 HTTP `logs/main-d2-03-http.txt`；各变体库日志 `logs/<variant>-scheduler.log`。
+- 任务 3：`course-scheduler/evidence/day02/任务3.md`；原始联表探针 `logs/task3-join-probe.txt`；分页测试摘录 `logs/d2-05-section-page-output-excerpt.txt`；主线服务日志 `logs/main-scheduler.log`（含第 1/2/3 页、weekday=2、空结果、越界页、参数校验与权限 SQL）。
+- Postman/Newman：`course-scheduler/evidence/day02/postman/`（集合、`CHANGE_ME` 环境模板、`断言结果-Day02.md`、`newman-*.txt`）。
+- 测试报告：`course-scheduler/evidence/day02/test-reports/scheduler_test_a|b/`（各 11 个测试类，61/61）。
 
-## 安全说明
+## 提交前自查与排除项
 
-仓库仅包含代码、测试、SQL、脱敏文档与证据。数据库密码与三个测试账号密码均通过环境变量提供；示例配置中只有 `CHANGE_ME` 占位值，归档日志与 Postman 环境不包含真实密码、认证头、Cookie 或 CSRF 令牌值。
+- 提交目录仅包含 `course-scheduler/` 与同级填写好的 `任务验收清单.md`；`target/`、`.idea/`、`logs/`（运行期日志）、`env.local.ps1`、原始 Newman JSON（含认证头/Cookie/CSRF 令牌）等已被 `.gitignore` 排除或已删除，不进入提交副本。
+- 所有证据中不包含管理员/教师/学生密码、HTTP Basic 认证头、Cookie 与真实 CSRF 令牌；Postman 环境模板密码为 `CHANGE_ME`。
+- Git 版本管理：本目录为独立仓库 `main` 分支，本地提交历史保留完整开发过程（基线、任务1、任务2、任务3、变体与断言修复、Day2 证据与文档），未配置 remote、未推送任何远端。

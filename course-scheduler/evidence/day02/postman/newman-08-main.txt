@@ -1,0 +1,96 @@
+newman
+
+Day02-教务试排与教学班分页
+
+□ 08 教学班分页与筛选 · D2-05（scheduler_day02_main）
+└ 8.1 D2-05 全量第 1 页：page=1&pageSize=5 -> total=12，5 个班 E01–E04,M01
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?page=1&pageSize=5 [200 OK, 2.42kB, 199ms]
+  √  第 1 页返回 total=12、totalPages=3、5 个班
+
+└ 8.2 D2-05 全量第 2 页：page=2&pageSize=5 -> 5 个班 M02–M06，主键不与第 1 页重复
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?page=2&pageSize=5 [200 OK, 2.23kB, 26ms]
+  √  第 2 页返回 M02–M06，主键与第 1 页无交集
+
+└ 8.3 D2-05 全量第 3 页：page=3&pageSize=5 -> 2 个班 M07,M08；合并三页 12 个不同主键
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?page=3&pageSize=5 [200 OK, 1.15kB, 19ms]
+  √  第 3 页仅 M07/M08，三页合并 12 个不同主键且候选总数 13
+
+└ 8.4 D2-05 周二筛选：weekday=2&pageSize=5 -> total=4，E01 仍完整带周二、周三两条候选
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?weekday=2&page=1&pageSize=5 [200 OK, 1.99kB, 29ms]
+  √  周二命中 E01–E04 共 4 班，E01 候选含 TUE-P2(0) 与 WED-P2(1)
+
+└ 8.5 D2-05 周三筛选：weekday=3 -> 仅 E01，两条候选罚分依次 0、1
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?weekday=3&page=1&pageSize=5 [200 OK, 902B, 21ms]
+  √  周三只命中 E01，候选仍为 2 条且罚分 [0,1]
+
+└ 8.6 单独筛选：keyword=数据库 -> total=2（E01,E02）
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?keyword=%E6%95%B0%E6%8D%AE%E5%BA%93&page=1&pageSize=5 [200 OK, 1.26kB, 23ms]
+  √  课程名称包含“数据库”命中 E01、E02
+
+└ 8.7 单独筛选：teacherId=T09 -> total=1（E01）
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?teacherId=T09&page=1&pageSize=5 [200 OK, 902B, 18ms]
+  √  教师 T09 命中 E01
+
+└ 8.8 单独筛选：cohortId=G01 -> total=1（M01）
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?cohortId=G01&page=1&pageSize=5 [200 OK, 786B, 17ms]
+  √  行政班 G01 命中必修班 M01
+
+└ 8.9 组合筛选：keyword=数据库 + teacherId=T09 -> total=1（E01）
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?keyword=%E6%95%B0%E6%8D%AE%E5%BA%93&teacherId=T09&page=1&pageSize=5 [200 OK, 902B, 17ms]
+  √  课程+教师组合命中 E01
+
+└ 8.10 组合筛选：cohortId=G01 + weekday=1 -> total=1（M01）
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?cohortId=G01&weekday=1&page=1&pageSize=5 [200 OK, 786B, 24ms]
+  √  行政班+周一组合命中 M01
+
+└ 8.11 组合空结果：cohortId=G01 + weekday=2 -> total=0、items=[]
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?cohortId=G01&weekday=2&page=1&pageSize=5 [200 OK, 426B, 16ms]
+  √  G01 周二无课，total=0、totalPages=0、items 为空
+
+└ 8.12 自选边界：翻到第 4 页（page=4&pageSize=5）-> total=12、items=[]
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?page=4&pageSize=5 [200 OK, 427B, 16ms]
+  √  超出末页仍返回 200，保留 total=12，当前页为空
+
+└ 8.13 反例：weekday=0 -> 400 INVALID_FIELD field=weekday
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?weekday=0&page=1&pageSize=5 [400 Bad Request, 470B, 6ms]
+  √  weekday=0 返回 400，错误字段为 weekday
+
+└ 8.14 反例：page=0 -> 400 INVALID_FIELD field=page
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?page=0&pageSize=5 [400 Bad Request, 455B, 5ms]
+  √  page=0 返回 400，错误字段为 page
+
+└ 8.15 反例：page=abc（类型不匹配）-> 400 field=page
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?page=abc [400 Bad Request, 574B, 7ms]
+  √  page=abc 类型转换失败返回 400，field=page
+
+└ 8.16 反例：pageSize=101 -> 400 field=pageSize
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?pageSize=101 [400 Bad Request, 463B, 6ms]
+  √  pageSize 超过上限 100 返回 400，field=pageSize
+
+└ 8.17 权限：教师 GET 列表 -> 403
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?page=1&pageSize=5 [403 Forbidden, 505B, 60ms]
+  √  教师查询列表 403
+
+└ 8.18 权限：学生 GET 列表 -> 403
+  GET http://127.0.0.1:18081/api/terms/T26F/sections?page=1&pageSize=5 [403 Forbidden, 505B, 60ms]
+  √  学生查询列表 403
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                18 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                18 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                18 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 2s                                         │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 10.53kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 31ms [min: 5ms, max: 199ms, s.d.: 43ms] │
+└────────────────────────────────────────────────────────────────┘

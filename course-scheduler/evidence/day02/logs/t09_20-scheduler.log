@@ -1,0 +1,86 @@
+2026-12-29 13:49:19.022 INFO  [no-req] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-12-29 13:49:19.068 INFO  [no-req] c.e.scheduler.SchedulerApplication - Starting SchedulerApplication v0.0.1-SNAPSHOT using Java 17.0.12 with PID 27144 (D:\Project\02-后端开发\实训作业\2025057404-李雨轩-day2\course-scheduler\target\course-scheduler-0.0.1-SNAPSHOT.jar started by 32703 in C:\Users\32703\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\run-final2-t09_20)
+2026-12-29 13:49:19.070 INFO  [no-req] c.e.scheduler.SchedulerApplication - No active profile set, falling back to 1 default profile: "dev"
+2026-12-29 13:49:20.581 INFO  [no-req] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 18081 (http)
+2026-12-29 13:49:20.600 INFO  [no-req] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-18081"]
+2026-12-29 13:49:20.603 INFO  [no-req] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-29 13:49:20.604 INFO  [no-req] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-29 13:49:20.656 INFO  [no-req] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-29 13:49:20.657 INFO  [no-req] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1547 ms
+2026-12-29 13:49:22.368 INFO  [no-req] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-29 13:49:22.681 INFO  [no-req] c.b.m.s.MybatisPlusApplicationContextAware - Register ApplicationContext instances org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@1a1da881
+2026-12-29 13:49:22.777 INFO  [no-req] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-18081"]
+2026-12-29 13:49:22.804 INFO  [no-req] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 18081 (http) with context path '/'
+2026-12-29 13:49:22.813 INFO  [no-req] c.e.scheduler.SchedulerApplication - Started SchedulerApplication in 4.415 seconds (process running for 4.935)
+2026-12-29 13:49:23.187 INFO  [no-req] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-29 13:49:23.188 INFO  [no-req] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-29 13:49:23.189 INFO  [no-req] o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-12-29 13:49:23.241 WARN  [req-2b5ceee2-0001] c.e.s.c.RestAuthenticationEntryPoint - unauthorized requestId=req-2b5ceee2-0001 method=GET uri=/api/csrf reason=Full authentication is required to access this resource
+2026-12-29 13:49:23.272 INFO  [req-2b5ceee2-0001] c.e.scheduler.common.RequestIdFilter - request completed method=GET uri=/api/csrf status=401 costMs=80
+2026-12-29 13:49:26.757 INFO  [req-d6f91267-0002] c.e.scheduler.common.RequestIdFilter - request completed method=GET uri=/api/csrf status=200 costMs=133
+2026-12-29 13:49:26.964 INFO  [req-07ce2ad9-0003] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-29 13:49:27.093 INFO  [req-07ce2ad9-0003] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@68e1e3c2
+2026-12-29 13:49:27.095 INFO  [req-07ce2ad9-0003] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-29 13:49:27.162 DEBUG [req-07ce2ad9-0003] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-29 13:49:27.214 DEBUG [req-07ce2ad9-0003] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-29 13:49:27.256 DEBUG [req-07ce2ad9-0003] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-29 13:49:27.268 DEBUG [req-07ce2ad9-0003] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ? AND code IN (?,?))
+2026-12-29 13:49:27.269 DEBUG [req-07ce2ad9-0003] c.e.s.s.SectionMapper.selectList - ==> Parameters: 2(Long), E04(String), E01(String)
+2026-12-29 13:49:27.272 DEBUG [req-07ce2ad9-0003] c.e.s.s.SectionMapper.selectList - <==      Total: 2
+2026-12-29 13:49:27.276 DEBUG [req-07ce2ad9-0003] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? )
+2026-12-29 13:49:27.277 DEBUG [req-07ce2ad9-0003] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 9(Long)
+2026-12-29 13:49:27.278 DEBUG [req-07ce2ad9-0003] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 1
+2026-12-29 13:49:27.280 DEBUG [req-07ce2ad9-0003] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?))
+2026-12-29 13:49:27.281 DEBUG [req-07ce2ad9-0003] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 16(Long), 19(Long)
+2026-12-29 13:49:27.283 DEBUG [req-07ce2ad9-0003] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 3
+2026-12-29 13:49:27.284 DEBUG [req-07ce2ad9-0003] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-29 13:49:27.284 DEBUG [req-07ce2ad9-0003] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 2(Long)
+2026-12-29 13:49:27.290 DEBUG [req-07ce2ad9-0003] c.e.s.slot.SlotMapper.selectList - <==      Total: 20
+2026-12-29 13:49:27.291 DEBUG [req-07ce2ad9-0003] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room WHERE (room_no IN (?,?))
+2026-12-29 13:49:27.292 DEBUG [req-07ce2ad9-0003] c.e.s.room.RoomMapper.selectList - ==> Parameters: W101(String), E201(String)
+2026-12-29 13:49:27.295 DEBUG [req-07ce2ad9-0003] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-29 13:49:27.297 INFO  [req-07ce2ad9-0003] c.e.s.schedule.ScheduleContextLoader - schedule context loaded term=T26F requestedSections=2 loadedSections=2 loadedCandidates=3 loadedSlots=20 requestedRooms=2 loadedRooms=2 missingSections=[] missingSlots=[] missingRooms=[]
+2026-12-29 13:49:27.300 INFO  [req-07ce2ad9-0003] c.e.s.schedule.ScheduleCheckService - schedule check term=T26F requestedItems=2 loadedSections=2 loadedCandidates=3 loadIssues=0 validatorConflicts=1 mergedConflicts=1 valid=false
+2026-12-29 13:49:27.313 INFO  [req-07ce2ad9-0003] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=200 costMs=452
+2026-12-29 13:49:27.406 DEBUG [req-8c8520a3-0004] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-29 13:49:27.407 DEBUG [req-8c8520a3-0004] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-29 13:49:27.409 DEBUG [req-8c8520a3-0004] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-29 13:49:27.410 DEBUG [req-8c8520a3-0004] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ? AND code IN (?,?))
+2026-12-29 13:49:27.410 DEBUG [req-8c8520a3-0004] c.e.s.s.SectionMapper.selectList - ==> Parameters: 2(Long), E01(String), E04(String)
+2026-12-29 13:49:27.411 DEBUG [req-8c8520a3-0004] c.e.s.s.SectionMapper.selectList - <==      Total: 2
+2026-12-29 13:49:27.412 DEBUG [req-8c8520a3-0004] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? )
+2026-12-29 13:49:27.412 DEBUG [req-8c8520a3-0004] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 9(Long)
+2026-12-29 13:49:27.413 DEBUG [req-8c8520a3-0004] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 1
+2026-12-29 13:49:27.414 DEBUG [req-8c8520a3-0004] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?))
+2026-12-29 13:49:27.414 DEBUG [req-8c8520a3-0004] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 16(Long), 19(Long)
+2026-12-29 13:49:27.415 DEBUG [req-8c8520a3-0004] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 3
+2026-12-29 13:49:27.416 DEBUG [req-8c8520a3-0004] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-29 13:49:27.417 DEBUG [req-8c8520a3-0004] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 2(Long)
+2026-12-29 13:49:27.420 DEBUG [req-8c8520a3-0004] c.e.s.slot.SlotMapper.selectList - <==      Total: 20
+2026-12-29 13:49:27.422 DEBUG [req-8c8520a3-0004] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room WHERE (room_no IN (?,?))
+2026-12-29 13:49:27.422 DEBUG [req-8c8520a3-0004] c.e.s.room.RoomMapper.selectList - ==> Parameters: E201(String), W101(String)
+2026-12-29 13:49:27.423 DEBUG [req-8c8520a3-0004] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-29 13:49:27.423 INFO  [req-8c8520a3-0004] c.e.s.schedule.ScheduleContextLoader - schedule context loaded term=T26F requestedSections=2 loadedSections=2 loadedCandidates=3 loadedSlots=20 requestedRooms=2 loadedRooms=2 missingSections=[] missingSlots=[] missingRooms=[]
+2026-12-29 13:49:27.424 INFO  [req-8c8520a3-0004] c.e.s.schedule.ScheduleCheckService - schedule check term=T26F requestedItems=2 loadedSections=2 loadedCandidates=3 loadIssues=0 validatorConflicts=1 mergedConflicts=1 valid=false
+2026-12-29 13:49:27.426 INFO  [req-8c8520a3-0004] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=200 costMs=23
+2026-12-29 13:49:27.517 DEBUG [req-dcdef36d-0005] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-29 13:49:27.519 DEBUG [req-dcdef36d-0005] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-29 13:49:27.520 DEBUG [req-dcdef36d-0005] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-29 13:49:27.521 DEBUG [req-dcdef36d-0005] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ? AND code IN (?,?))
+2026-12-29 13:49:27.521 DEBUG [req-dcdef36d-0005] c.e.s.s.SectionMapper.selectList - ==> Parameters: 2(Long), E04(String), E01(String)
+2026-12-29 13:49:27.523 DEBUG [req-dcdef36d-0005] c.e.s.s.SectionMapper.selectList - <==      Total: 2
+2026-12-29 13:49:27.525 DEBUG [req-dcdef36d-0005] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? )
+2026-12-29 13:49:27.525 DEBUG [req-dcdef36d-0005] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 9(Long)
+2026-12-29 13:49:27.527 DEBUG [req-dcdef36d-0005] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 1
+2026-12-29 13:49:27.528 DEBUG [req-dcdef36d-0005] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?))
+2026-12-29 13:49:27.529 DEBUG [req-dcdef36d-0005] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 16(Long), 19(Long)
+2026-12-29 13:49:27.531 DEBUG [req-dcdef36d-0005] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 3
+2026-12-29 13:49:27.532 DEBUG [req-dcdef36d-0005] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-29 13:49:27.533 DEBUG [req-dcdef36d-0005] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 2(Long)
+2026-12-29 13:49:27.534 DEBUG [req-dcdef36d-0005] c.e.s.slot.SlotMapper.selectList - <==      Total: 20
+2026-12-29 13:49:27.535 DEBUG [req-dcdef36d-0005] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room WHERE (room_no IN (?,?))
+2026-12-29 13:49:27.535 DEBUG [req-dcdef36d-0005] c.e.s.room.RoomMapper.selectList - ==> Parameters: W101(String), E201(String)
+2026-12-29 13:49:27.536 DEBUG [req-dcdef36d-0005] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-29 13:49:27.537 INFO  [req-dcdef36d-0005] c.e.s.schedule.ScheduleContextLoader - schedule context loaded term=T26F requestedSections=2 loadedSections=2 loadedCandidates=3 loadedSlots=20 requestedRooms=2 loadedRooms=2 missingSections=[] missingSlots=[] missingRooms=[]
+2026-12-29 13:49:27.537 INFO  [req-dcdef36d-0005] c.e.s.schedule.ScheduleCheckService - schedule check term=T26F requestedItems=2 loadedSections=2 loadedCandidates=3 loadIssues=0 validatorConflicts=0 mergedConflicts=0 valid=true
+2026-12-29 13:49:27.539 INFO  [req-dcdef36d-0005] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=200 costMs=25

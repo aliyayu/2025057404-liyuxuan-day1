@@ -1,0 +1,18 @@
+[D2-06][valid-group] loadSql=6 serviceSql=6 checkAddSql=0 checkAllSql=0 valid=true conflicts=[]
+[D2-06][conflict-group] loadSql=6 serviceSql=6 checkAddSql=0 checkAllSql=0 valid=false conflicts=[Conflict[code=TRAVEL_GAP, sections=[E01, E04], resource=T09, actualMinutes=20, requiredMinutes=30]]
+[D2-06][sql-during-validator] checkAddSql=0 checkAllSql=0 (expected 0 / 0)
+[D2-06][db-before-after] database=scheduler_test_a rows={section=12, section_slot=13, slot=20, room=5} unchanged=true
+[D2-03][20min-forward] requestId=req-1252f3ef-0001 body={"valid":false,"conflicts":[{"code":"TRAVEL_GAP","sections":["E01","E04"],"resource":"T09","actualMinutes":20,"requiredMinutes":30}]}
+[D2-03][20min-reversed] requestId=req-0b699545-0002 body={"valid":false,"conflicts":[{"code":"TRAVEL_GAP","sections":["E01","E04"],"resource":"T09","actualMinutes":20,"requiredMinutes":30}]}
+[D2-03][29min] requestId=req-8da752f9-0003 body={"valid":false,"conflicts":[{"code":"TRAVEL_GAP","sections":["E01","E04"],"resource":"T09","actualMinutes":29,"requiredMinutes":30}]}
+[D2-03][30min] requestId=req-e70cc232-0004 body={"valid":true,"conflicts":[]}
+[D2-03][different-day] requestId=req-c23be026-0005 body={"valid":true,"conflicts":[]}
+[D2-04][missing-field] status=400 requestId=req-b2d8a733-0006 body={"code":"INVALID_FIELD","message":"教室不能为空","requestId":"req-b2d8a733-0006","field":"items[1].roomId"}
+[D2-04][empty-items] status=400 requestId=req-4eb9606a-0007 body={"code":"INVALID_FIELD","message":"试排条目不能为空","requestId":"req-4eb9606a-0007","field":"items"}
+[D2-06][valid] status=200 requestId=req-d231141f-0012 body={"valid":true,"conflicts":[]}
+[D2-04][duplicate-E01] requestId=req-37b4f942-0013 body={"valid":false,"conflicts":[{"code":"INVALID_ASSIGNMENT","sections":["E01"],"resource":"E01"}]}
+[D2-04][missing-ref-E99] requestId=req-c3ce7d56-0014 body={"valid":false,"conflicts":[{"code":"INVALID_ASSIGNMENT","sections":["E99"],"resource":"E99"}]}
+[D2-04][ROOM_TYPE] requestId=req-17d295a7-0015 body={"valid":false,"conflicts":[{"code":"ROOM_TYPE","sections":["E01"],"resource":"E102"}]}
+[D2-04][ROOM_CAPACITY] requestId=req-c0b426de-0016 body={"valid":false,"conflicts":[{"code":"ROOM_CAPACITY","sections":["E01"],"resource":"TEMP29"}]}
+[D2-04][PASS] requestId=req-0e47bf7d-0017 body={"valid":true,"conflicts":[]}
+[D2-04][INVALID_ASSIGNMENT] requestId=req-cb3abdac-0018 body={"valid":false,"conflicts":[{"code":"INVALID_ASSIGNMENT","sections":["E01"],"resource":"TUE-P3"}]}
