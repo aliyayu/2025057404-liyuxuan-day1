@@ -6,10 +6,13 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.validation.BindException;
+import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.util.Comparator;
 import java.util.List;
@@ -29,8 +32,34 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiError> handleValidation(MethodArgumentNotValidException ex, HttpServletRequest request) {
+        return validationFailure(ex.getBindingResult(), request);
+    }
+
+    /**
+     * 查询参数对象（@Valid SectionQuery）绑定或校验失败。
+     */
+    @ExceptionHandler(BindException.class)
+    public ResponseEntity<ApiError> handleBind(BindException ex, HttpServletRequest request) {
+        return validationFailure(ex.getBindingResult(), request);
+    }
+
+    /**
+     * 查询参数类型不匹配（如 page=abc、weekday=x）。
+     */
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ApiError> handleTypeMismatch(MethodArgumentTypeMismatchException ex, HttpServletRequest request) {
         String requestId = RequestIdFilter.currentRequestId(request);
-        List<FieldError> fieldErrors = ex.getBindingResult().getFieldErrors();
+        String field = ex.getName();
+        String message = "参数格式不正确：" + field;
+        log.warn("type mismatch requestId={} uri={} field={} value={}",
+                requestId, request.getRequestURI(), field, ex.getValue());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(ApiError.field(ErrorCodes.INVALID_FIELD, message, requestId, field));
+    }
+
+    private ResponseEntity<ApiError> validationFailure(BindingResult bindingResult, HttpServletRequest request) {
+        String requestId = RequestIdFilter.currentRequestId(request);
+        List<FieldError> fieldErrors = bindingResult.getFieldErrors();
         FieldError chosen = fieldErrors.stream()
                 .filter(fe -> "capacity".equals(fe.getField()))
                 .findFirst()

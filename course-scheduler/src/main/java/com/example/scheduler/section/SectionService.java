@@ -1,6 +1,8 @@
 package com.example.scheduler.section;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.scheduler.cohort.CohortMapper;
 import com.example.scheduler.common.ApiException;
 import com.example.scheduler.common.ErrorCodes;
@@ -18,7 +20,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -200,6 +204,78 @@ public class SectionService {
                     "教学班不存在或不属于学期 " + termCode + "：id=" + sectionId);
         }
         return getSectionDetail(term, section);
+    }
+
+    /**
+     * 教学班联表分页与筛选（任务 3）。
+     * 1) 由分页插件执行「总数查询 + 当前页查询」两条 SQL，每个教学班只占一个分页位置；
+     * 2) 页内没有教学班时直接返回空列表（保留总数），不再执行候选查询；
+     * 3) 当前页非空时用一次 IN 批量查询取出这些班的全部候选（不带 weekday 条件），
+     *    按教学班主键归组后按原有分页顺序组装 VO，因此按周二筛选仍能看到 E01 的周三候选。
+     */
+    @Transactional(readOnly = true)
+    public SectionPageVO listSections(String termCode, SectionQuery query) {
+        Term term = termMapper.selectOne(new LambdaQueryWrapper<Term>().eq(Term::getTermCode, termCode));
+        if (term == null) {
+            throw new ApiException(HttpStatus.NOT_FOUND, ErrorCodes.TERM_NOT_FOUND, "学期不存在：" + termCode);
+        }
+        SectionQuery filter = query == null ? new SectionQuery() : query;
+        filter.setKeyword(trimToNull(filter.getKeyword()));
+        filter.setTeacherId(trimToNull(filter.getTeacherId()));
+        filter.setCohortId(trimToNull(filter.getCohortId()));
+        int pageNo = filter.getPage() == null ? 1 : filter.getPage();
+        int pageSize = filter.getPageSize() == null ? 10 : filter.getPageSize();
+
+        Page<SectionPageRow> page = new Page<>(pageNo, pageSize);
+        IPage<SectionPageRow> result = sectionMapper.selectSectionPage(page, term.getId(), filter);
+        List<SectionPageRow> rows = result.getRecords() == null ? List.of() : result.getRecords();
+        long total = result.getTotal();
+        long totalPages = result.getPages();
+        if (rows.isEmpty()) {
+            log.info("section page term={} page={} pageSize={} total={} returned=0 candidateQuery=false",
+                    termCode, pageNo, pageSize, total);
+            return new SectionPageVO(pageNo, pageSize, total, totalPages, List.of());
+        }
+
+        List<Long> sectionIds = rows.stream().map(SectionPageRow::id).toList();
+        List<SectionCandidateRow> candidateRows = sectionMapper.selectCandidatesBySectionIds(sectionIds);
+        Map<Long, List<SectionCandidateVO>> candidatesBySection = new LinkedHashMap<>();
+        for (Long id : sectionIds) {
+            candidatesBySection.put(id, new ArrayList<>());
+        }
+        for (SectionCandidateRow row : candidateRows) {
+            List<SectionCandidateVO> list = candidatesBySection.get(row.sectionId());
+            if (list != null) {
+                list.add(new SectionCandidateVO(row.slotId(), row.slotCode(), row.dayOfWeek(), row.periodCode(),
+                        row.startTime(), row.endTime(), row.penalty()));
+            }
+        }
+
+        List<SectionDetailVO> items = new ArrayList<>(rows.size());
+        for (SectionPageRow row : rows) {
+            items.add(toDetailVO(term.getTermCode(), row, candidatesBySection.getOrDefault(row.id(), List.of())));
+        }
+        log.info("section page term={} page={} pageSize={} total={} totalPages={} returned={} candidateQuery=true candidates={}",
+                termCode, pageNo, pageSize, total, totalPages, items.size(), candidateRows.size());
+        return new SectionPageVO(pageNo, pageSize, total, totalPages, items);
+    }
+
+    private static SectionDetailVO toDetailVO(String termCode, SectionPageRow row, List<SectionCandidateVO> candidates) {
+        return new SectionDetailVO(
+                row.id(),
+                termCode,
+                row.code(),
+                row.courseCode(),
+                row.courseName(),
+                row.credits(),
+                row.teacherNo(),
+                row.teacherName(),
+                row.category(),
+                row.cohortCode(),
+                row.capacity(),
+                row.takenCount(),
+                row.roomType(),
+                candidates);
     }
 
     private SectionDetailVO getSectionDetail(Term term, Section section) {

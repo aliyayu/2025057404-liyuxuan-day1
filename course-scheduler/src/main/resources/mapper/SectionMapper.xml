@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.scheduler.section.SectionMapper">
+
+    <!--
+      任务 3 教学班联表分页主查询。
+      1) 从 section 出发 JOIN course / teacher，LEFT JOIN cohort（保留没有行政班的选修班）；
+      2) 先限定学期，再叠加筛选条件，所有值都通过参数绑定传入；
+      3) weekday 用 EXISTS 判断“至少有一个候选落在指定星期”，不把 section_slot 直接连接进主查询，
+         所以一个教学班只占一个分页位置，总数与分页列表按同一份 WHERE 条件生成；
+      4) 固定按教学班编码、主键升序，保证翻页顺序稳定。
+    -->
+    <select id="selectSectionPage" resultType="com.example.scheduler.section.SectionPageRow">
+        SELECT s.id AS id,
+               s.term_id AS termId,
+               s.code AS code,
+               s.course_id AS courseId,
+               c.course_code AS courseCode,
+               c.name AS courseName,
+               c.credits AS credits,
+               s.teacher_id AS teacherId,
+               te.teacher_no AS teacherNo,
+               te.name AS teacherName,
+               s.category AS category,
+               s.cohort_id AS cohortId,
+               co.cohort_code AS cohortCode,
+               s.capacity AS capacity,
+               s.taken_count AS takenCount,
+               s.room_type AS roomType
+        FROM section s
+                 JOIN course c ON c.id = s.course_id
+                 JOIN teacher te ON te.id = s.teacher_id
+                 LEFT JOIN cohort co ON co.id = s.cohort_id AND co.term_id = s.term_id
+        WHERE s.term_id = #{termId}
+        <if test="query.keyword != null and query.keyword != ''">
+            AND c.name LIKE CONCAT('%', #{query.keyword}, '%')
+        </if>
+        <if test="query.teacherId != null and query.teacherId != ''">
+            AND te.teacher_no = #{query.teacherId}
+        </if>
+        <if test="query.cohortId != null and query.cohortId != ''">
+            AND co.cohort_code = #{query.cohortId}
+        </if>
+        <if test="query.weekday != null">
+            AND EXISTS (
+                SELECT 1
+                FROM section_slot ss
+                         JOIN slot sl ON sl.id = ss.slot_id
+                WHERE ss.section_id = s.id
+                  AND sl.term_id = s.term_id
+                  AND sl.day_of_week = #{query.weekday}
+            )
+        </if>
+        ORDER BY s.code ASC, s.id ASC
+    </select>
+
+    <!-- 当前页教学班的全部候选一次批量查询：只按教学班主键集合过滤，不带 weekday -->
+    <select id="selectCandidatesBySectionIds" resultType="com.example.scheduler.section.SectionCandidateRow">
+        SELECT ss.section_id AS sectionId,
+               ss.slot_id AS slotId,
+               sl.slot_code AS slotCode,
+               sl.day_of_week AS dayOfWeek,
+               sl.period_code AS periodCode,
+               DATE_FORMAT(sl.start_time, '%H:%i') AS startTime,
+               DATE_FORMAT(sl.end_time, '%H:%i') AS endTime,
+               ss.penalty AS penalty
+        FROM section_slot ss
+                 JOIN slot sl ON sl.id = ss.slot_id
+        WHERE ss.section_id IN
+        <foreach collection="sectionIds" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ORDER BY ss.section_id ASC, sl.day_of_week ASC, sl.start_time ASC, sl.slot_code ASC
+    </select>
+
+</mapper>

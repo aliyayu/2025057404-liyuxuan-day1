@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * 教学班接口：
  * POST /api/terms/{termId}/sections          创建教学班（仅教务员；事务内保存主记录与候选）
+ * GET  /api/terms/{termId}/sections          按课程/教师/行政班/星期筛选分页查询（仅教务员）
  * GET  /api/terms/{termId}/sections/{id}     按学期回查详情（仅教务员）
  */
 @RestController
@@ -33,6 +34,11 @@ public class SectionController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .header(HttpHeaders.LOCATION, "/api/terms/" + termId + "/sections/" + created.id())
                 .body(created);
+    }
+
+    @GetMapping
+    public SectionPageVO list(@PathVariable String termId, @Valid SectionQuery query) {
+        return sectionService.listSections(termId, query);
     }
 
     @GetMapping("/{sectionId}")
