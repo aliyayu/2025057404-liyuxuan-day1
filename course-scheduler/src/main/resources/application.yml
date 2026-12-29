@@ -11,6 +11,8 @@ spring:
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
+    # SQL 日志交给 SLF4J，便于按请求编号写入 logs/scheduler.log 与控制台
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
   global-config:
     banner: false
 
@@ -28,3 +30,11 @@ logging:
   level:
     root: INFO
     com.example.scheduler: INFO
+    # 只对参与试排/分页的 Mapper 打开 DEBUG，输出 Prepared SQL 与绑定参数
+    com.example.scheduler.term.TermMapper: DEBUG
+    com.example.scheduler.section.SectionMapper: DEBUG
+    com.example.scheduler.section.SectionSlotMapper: DEBUG
+    com.example.scheduler.slot.SlotMapper: DEBUG
+    com.example.scheduler.room.RoomMapper: DEBUG
+    com.example.scheduler.teacher.TeacherMapper: DEBUG
+    com.example.scheduler.cohort.CohortMapper: DEBUG

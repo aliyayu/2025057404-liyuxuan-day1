@@ -90,6 +90,7 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/api/csrf").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/terms/*/schedule/check").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/terms/*/sections").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/terms/*/sections/*").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/terms/*/freeze").hasRole("ADMIN")
