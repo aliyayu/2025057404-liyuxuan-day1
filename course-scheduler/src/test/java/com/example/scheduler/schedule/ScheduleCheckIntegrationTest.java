@@ -436,9 +436,8 @@ class ScheduleCheckIntegrationTest {
                 jdbcTemplate.queryForObject("SELECT DATABASE()", String.class), counts,
                 snapshotTables().equals(conflictBefore));
 
-        // 最终（重置前）主线恢复后与最初快照一致：整轮测试无任何业务表写入
-        moveE04ToTeacherT12();
-        assertThat(snapshotTables()).isEqualTo(before);
+        // 冲突组试排前后快照已核对一致；此处不再用 UPDATE 恢复 E04 教师
+        // （恢复语句本身会刷新 section.updated_at，属于测试夹具写入，交由 @AfterEach 统一重置）
     }
 
     // ------------------------------------------------------------------
@@ -503,11 +502,6 @@ class ScheduleCheckIntegrationTest {
 
     private void moveE04ToTeacherT09() {
         jdbcTemplate.update("UPDATE section SET teacher_id = (SELECT id FROM teacher WHERE teacher_no = 'T09') "
-                + "WHERE code = 'E04' AND term_id = (SELECT id FROM term WHERE term_code = 'T26F')");
-    }
-
-    private void moveE04ToTeacherT12() {
-        jdbcTemplate.update("UPDATE section SET teacher_id = (SELECT id FROM teacher WHERE teacher_no = 'T12') "
                 + "WHERE code = 'E04' AND term_id = (SELECT id FROM term WHERE term_code = 'T26F')");
     }
 
