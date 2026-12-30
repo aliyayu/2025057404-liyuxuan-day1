@@ -1,0 +1,3 @@
+[D3-01][exhaustive] checked=12 feasible=2
+[D3-01][exhaustive] totalPenalty=4 detail={A=MON-P3/E101(罚分4), B=MON-P1/E201(罚分0), C=MON-P2/E201(罚分0), D=MON-P2/E101(罚分0)}
+[D3-01][exhaustive] totalPenalty=7 detail={A=MON-P2/E101(罚分1), B=MON-P1/E201(罚分0), C=MON-P3/E201(罚分5), D=MON-P3/E101(罚分1)}

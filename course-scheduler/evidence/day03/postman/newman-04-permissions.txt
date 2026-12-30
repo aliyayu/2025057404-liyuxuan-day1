@@ -1,0 +1,57 @@
+newman
+
+Day03-排课求解与草稿落库
+
+□ 04 权限自测 · 教师 / 学生 / 匿名 / 缺 CSRF / 伪造 role（scheduler_day03_four）
+└ 4.1 教师获取自己的 CSRF 令牌（独立会话）
+  GET http://127.0.0.1:18083/api/csrf [200 OK, 518B, 93ms]
+  √  教师 GET /api/csrf 返回 200 并拿到 X-CSRF-TOKEN
+
+└ 4.2 教师 POST solve（请求体伪造 role=ADMIN）：403 FORBIDDEN，无权生成排课方案
+  POST http://127.0.0.1:18083/api/terms/T26F/solve [403 Forbidden, 505B, 7ms]
+  √  4.2 教师即使伪造 role=ADMIN 也返回 HTTP 403 code=FORBIDDEN
+
+└ 4.3 学生获取自己的 CSRF 令牌（独立会话）
+  GET http://127.0.0.1:18083/api/csrf [200 OK, 443B, 76ms]
+  √  学生 GET /api/csrf 返回 200 并拿到 X-CSRF-TOKEN
+
+└ 4.4 学生 POST solve（请求体伪造 role=ADMIN）：403 FORBIDDEN，无权访问草稿
+  POST http://127.0.0.1:18083/api/terms/T26F/solve [403 Forbidden, 505B, 82ms]
+  √  4.4 学生即使伪造 role=ADMIN 也返回 HTTP 403 code=FORBIDDEN
+
+└ 4.5 教务员获取自己的 CSRF 令牌（独立会话）
+  GET http://127.0.0.1:18083/api/csrf [200 OK, 443B, 75ms]
+  √  教务员 GET /api/csrf 返回 200 并拿到 X-CSRF-TOKEN
+
+└ 4.6 教务员缺失 CSRF 令牌 POST solve：403 FORBIDDEN，message 指出 CSRF
+  POST http://127.0.0.1:18083/api/terms/T26F/solve [403 Forbidden, 471B, 7ms]
+  √  4.6 教务员缺 CSRF 令牌返回 HTTP 403 code=FORBIDDEN 且提示 CSRF 缺失或无效
+
+└ 4.7 教务员请求体伪造 role=STUDENT + maxNodes=1：200 BUDGET_EXHAUSTED，身份取自认证上下文而非请求体
+  POST http://127.0.0.1:18083/api/terms/T26F/solve [200 OK, 448B, 102ms]
+  √  4.7 教务员伪造 role=STUDENT 仍按服务端 ADMIN 处理：HTTP 200 BUDGET_EXHAUSTED
+
+└ 4.8 教务员正常求解 {}：201 OPTIMAL，可生成并查看草稿明细（有权限对照）
+  POST http://127.0.0.1:18083/api/terms/T26F/solve [201 Created, 903B, 126ms]
+  √  4.8 教务员正常求解返回 HTTP 201 OPTIMAL，planId 有效且 items=4
+  √  4.8 教务员查看的草稿明细为最优课表 4 分
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                 8 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                 8 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                 9 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 1220ms                                     │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 1.18kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 71ms [min: 7ms, max: 126ms, s.d.: 40ms] │
+└────────────────────────────────────────────────────────────────┘

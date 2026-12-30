@@ -1,0 +1,71 @@
+[D3-03][invalid-maxNodes] body={"maxNodes":0} -> http=400 code=INVALID_FIELD field=maxNodes message=maxNodes 必须是正整数 sql=0
+[D3-03][invalid-maxNodes] body={"maxNodes":-1} -> http=400 code=INVALID_FIELD field=maxNodes message=maxNodes 必须是正整数 sql=0
+[D3-03][invalid-maxNodes] body={"maxNodes":1.5} -> http=400 code=INVALID_FIELD field=maxNodes message=maxNodes 必须是正整数 sql=0
+[D3-03][invalid-maxNodes] body={"maxNodes":1.0} -> http=400 code=INVALID_FIELD field=maxNodes message=maxNodes 必须是正整数 sql=0
+[D3-03][invalid-maxNodes] body={"maxNodes":"10"} -> http=400 code=INVALID_FIELD field=maxNodes message=maxNodes 必须是正整数 sql=0
+[D3-03][invalid-maxNodes] body={"maxNodes":true} -> http=400 code=INVALID_FIELD field=maxNodes message=maxNodes 必须是正整数 sql=0
+[D3-03][invalid-maxNodes] body={"maxNodes":2147483648} -> http=400 code=INVALID_FIELD field=maxNodes message=maxNodes 必须是正整数 sql=0
+[D3-03][malformed-json] http=400 code=INVALID_REQUEST message=请求体缺失或不是合法的 JSON sql=0 plans=0 items=0
+[D3-04][lab39-http] http=422 status=INFEASIBLE code=SOLVE_INFEASIBLE visited=1 capacityConflicts=[B/MON-P1/E201/39/40, C/MON-P2/E201/39/40, C/MON-P3/E201/39/40] plans=0 items=0
+[D3-04][travel20-http] http=422 status=INFEASIBLE visited=2 conflict={"sectionCode":"B","slotCode":"MON-P1","roomCode":"E201","code":"TRAVEL_GAP","otherSections":["A"],"resource":"T01","actual":"20","required":"30"}
+[D3-04][boundary-http] http=201 status=OPTIMAL bestPenalty=7 planId=1 items=[A=MON-P2/E101(1), B=MON-P1/E201(0), C=MON-P3/E201(5), D=MON-P3/E101(1)] plans=1 items=4
+[D3-03][budget-boundary-6] http=200 body={"status":"BUDGET_EXHAUSTED","visitedNodes":6,"prunedNodes":0,"bestPenalty":4}
+[D3-03][budget-boundary-7] http=201 status=OPTIMAL visited=7 pruned=1 bestPenalty=4 planId=1
+[D3-04][fault-2-tx] Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+[D3-04][fault-2-tx] Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[D3-04][fault-2-tx] Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+[D3-04][fault-2-tx] Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[D3-04][fault-2-tx] Rolling back JDBC transaction on Connection [HikariProxyConnection@428912546 wrapping com.mysql.cj.jdbc.ConnectionImpl@68f67bbd]
+[D3-04][fault-2-term-closed] requestId=req-9b11d33c-0116 http=409 code=TERM_NOT_EDITABLE message=学期 T26F 状态已变化（当前阶段 CLOSED），拒绝生成草稿 plans=1 planItems=4 oldPlan=1 unchanged=true insertPlanExecuted=false
+[D3-04][fault-2-trace] solve finished term=T26F maxNodes=100000 status=OPTIMAL bestPenalty=4 visitedNodes=7 prunedNodes=1
+[D3-04][fault-2-trace] D3-04 fault injection: committed term phase=CLOSED in REQUIRES_NEW before write lock
+[D3-04][fault-2-trace] ==>  Preparing: SELECT * FROM term WHERE id = ? FOR UPDATE
+[D3-04][fault-2-trace] business error requestId=req-9b11d33c-0116 code=TERM_NOT_EDITABLE status=409 message=学期 T26F 状态已变化（当前阶段 CLOSED），拒绝生成草稿 field=null
+[D3-04][fault-1-trace] ==>  Preparing: INSERT INTO plan ( term_id, status, total_penalty ) VALUES ( ?, ?, ? )
+[D3-04][fault-1-trace] ==>  Preparing: INSERT INTO plan_item (plan_id, section_id, slot_id, room_id) VALUES (?, ?, ?, ?) , (?, ?, ?, ?)
+[D3-04][fault-1-trace] D3-04 fault injection: partial plan_item batch executed (2 of 4 items), now throwing
+[D3-04][fault-1-tx] Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+[D3-04][fault-1-tx] Committing JDBC transaction on Connection [HikariProxyConnection@326612927 wrapping com.mysql.cj.jdbc.ConnectionImpl@68f67bbd]
+[D3-04][fault-1-tx] Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[D3-04][fault-1-tx] Committing JDBC transaction on Connection [HikariProxyConnection@1191377646 wrapping com.mysql.cj.jdbc.ConnectionImpl@68f67bbd]
+[D3-04][fault-1-tx] Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+[D3-04][fault-1-tx] Committing JDBC transaction on Connection [HikariProxyConnection@1857357520 wrapping com.mysql.cj.jdbc.ConnectionImpl@68f67bbd]
+[D3-04][fault-1-tx] Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[D3-04][fault-1-tx] Rolling back JDBC transaction on Connection [HikariProxyConnection@115885991 wrapping com.mysql.cj.jdbc.ConnectionImpl@68f67bbd]
+[D3-04][fault-1-partial-items] requestId=req-9dd03af7-0118 http=500 code=INTERNAL_ERROR plans=1 planItems=4 oldPlan=1 unchanged=true insertedBeforeFailure=1plan+2items rolledBack=true
+[D3-04][fault-1-recovered] newPlanId=3 plans=2 planItems=8 oldPlanIntact=true
+[D3-02][http-422] requestId=req-1ae6c68f-0120 http=422 body={"status":"INFEASIBLE","visitedNodes":4,"prunedNodes":0,"bestPenalty":null,"conflicts":[{"sectionCode":"A","slotCode":"MON-P1","roomCode":"E101","code":"TEACHER_OVERLAP","otherSections":["B"],"resource":"T01"},{"sectionCode":"A","slotCode":"MON-P2","roomCode":"E101","code":"COHORT_OVERLAP","otherSections":["C"],"resource":"G01"},{"sectionCode":"A","slotCode":"MON-P3","roomCode":"E101","code":"ROOM_OVERLAP","otherSections":["D"],"resource":"E101"}],"code":"SOLVE_INFEASIBLE","message":"学期 T26F 在冻结候选下无可行排课方案（已排除全部可能）","requestId":"req-1ae6c68f-0120"} sql=7 plans=0 items=0
+[D3-perm][teacher] http=403 requestId=req-48987e62-0121 body={"code":"FORBIDDEN","message":"权限不足：该接口仅允许教务员（ADMIN）访问","requestId":"req-48987e62-0121"} sql=0 plans=0 items=0
+[D3-perm][student] http=403 requestId=req-f859e421-0122 body={"code":"FORBIDDEN","message":"权限不足：该接口仅允许教务员（ADMIN）访问","requestId":"req-f859e421-0122"} sql=0 plans=0 items=0
+[D3-perm][anonymous] http=401 requestId=req-0f2c833c-0123 body={"code":"UNAUTHORIZED","message":"未认证：请先登录或提供有效的 HTTP Basic 凭据","requestId":"req-0f2c833c-0123"} sql=0 plans=0 items=0
+[D3-perm][admin-no-csrf] http=403 requestId=req-b8be0c91-0124 body={"code":"FORBIDDEN","message":"CSRF 令牌缺失或无效","requestId":"req-b8be0c91-0124"} sql=0 plans=0 items=0
+[D3-perm][admin-fake-role] body={"role":"STUDENT","maxNodes":1} -> http=200 status=BUDGET_EXHAUSTED visited=1
+[D3-01][optimal#1] planId=1 status=OPTIMAL totalPenalty=4 visited=7 pruned=1 sql=10 items=[A=MON-P3/E101(4), B=MON-P1/E201(0), C=MON-P2/E201(0), D=MON-P2/E101(0)]
+[D3-01][trace#1] ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+[D3-01][trace#1] ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+[D3-01][trace#1] ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+[D3-01][trace#1] ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+[D3-01][trace#1] ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+[D3-01][trace#1] ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+[D3-01][trace#1] ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+[D3-01][trace#1] solve input loaded term=T26F termId=1 sections=4 candidateRows=8 validCandidates=8 placements=8 excluded=8 slots=3 rooms=2 perSectionCandidates={A=3, B=1, C=2, D=2} perSectionPlacements={A=3, B=1, C=2, D=2}
+[D3-01][trace#1] solve finished term=T26F maxNodes=100000 status=OPTIMAL bestPenalty=4 visitedNodes=7 prunedNodes=1
+[D3-01][trace#1] ==>  Preparing: SELECT * FROM term WHERE id = ? FOR UPDATE
+[D3-01][trace#1] ==>  Preparing: INSERT INTO plan ( term_id, status, total_penalty ) VALUES ( ?, ?, ? )
+[D3-01][trace#1] ==>  Preparing: INSERT INTO plan_item (plan_id, section_id, slot_id, room_id) VALUES (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?)
+[D3-01][trace#1] draft plan written term=T26F planId=1 status=DRAFT totalPenalty=4 itemCount=4
+[D3-01][optimal#2] planId=2 status=OPTIMAL totalPenalty=4 visited=7 pruned=1 sql=10 items=[A=MON-P3/E101(4), B=MON-P1/E201(0), C=MON-P2/E201(0), D=MON-P2/E101(0)] plans=2 planItems=8 oldPlanUnchanged=true
+[D3-01][trace#2] ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+[D3-01][trace#2] ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+[D3-01][trace#2] ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+[D3-01][trace#2] ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+[D3-01][trace#2] ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+[D3-01][trace#2] ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+[D3-01][trace#2] ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+[D3-01][trace#2] ==>  Preparing: SELECT * FROM term WHERE id = ? FOR UPDATE
+[D3-01][trace#2] ==>  Preparing: INSERT INTO plan ( term_id, status, total_penalty ) VALUES ( ?, ?, ? )
+[D3-01][trace#2] ==>  Preparing: INSERT INTO plan_item (plan_id, section_id, slot_id, room_id) VALUES (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?)
+[D3-01][trace#2] draft plan written term=T26F planId=2 status=DRAFT totalPenalty=4 itemCount=4
+[D3-03][maxNodes=1] http=200 body={"status":"BUDGET_EXHAUSTED","visitedNodes":1,"prunedNodes":0,"bestPenalty":null}
+[D3-03][restore-default] status=OPTIMAL bestPenalty=4 totalPenalty=4 planId=1 plans=1 items=4
+[D3-04][fault-2b-unfrozen] requestId=req-cdf998db-0131 http=409 code=TERM_NOT_FROZEN plans=1 items=4 unchanged=true

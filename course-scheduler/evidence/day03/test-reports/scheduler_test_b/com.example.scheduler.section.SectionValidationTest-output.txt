@@ -1,0 +1,131 @@
+2026-12-30 13:59:34.577 INFO  [no-req] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.scheduler.section.SectionValidationTest]: SectionValidationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-30 13:59:34.580 INFO  [no-req] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.scheduler.SchedulerApplication for test class com.example.scheduler.section.SectionValidationTest
+2026-12-30 13:59:35.032 DEBUG [req-7cf1612e-0090] c.e.s.t.T.selectByCodeForUpdate - ==>  Preparing: SELECT * FROM term WHERE term_code = ? FOR UPDATE
+2026-12-30 13:59:35.032 DEBUG [req-7cf1612e-0090] c.e.s.t.T.selectByCodeForUpdate - ==> Parameters: T26F(String)
+2026-12-30 13:59:35.033 DEBUG [req-7cf1612e-0090] c.e.s.t.T.selectByCodeForUpdate - <==      Total: 1
+2026-12-30 13:59:35.033 DEBUG [req-7cf1612e-0090] c.e.s.teacher.TeacherMapper.findByNo - ==>  Preparing: SELECT id, teacher_no AS teacherNo, name FROM teacher WHERE teacher_no = ?
+2026-12-30 13:59:35.033 DEBUG [req-7cf1612e-0090] c.e.s.teacher.TeacherMapper.findByNo - ==> Parameters: T11(String)
+2026-12-30 13:59:35.034 DEBUG [req-7cf1612e-0090] c.e.s.teacher.TeacherMapper.findByNo - <==      Total: 1
+2026-12-30 13:59:35.034 DEBUG [req-7cf1612e-0090] c.e.s.s.SectionMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM section WHERE (term_id = ? AND code = ?)
+2026-12-30 13:59:35.034 DEBUG [req-7cf1612e-0090] c.e.s.s.SectionMapper.selectCount - ==> Parameters: 2(Long), E05(String)
+2026-12-30 13:59:35.034 DEBUG [req-7cf1612e-0090] c.e.s.s.SectionMapper.selectCount - <==      Total: 1
+2026-12-30 13:59:35.035 DEBUG [req-7cf1612e-0090] c.e.s.s.SlotMapper.findByTermAndCode - ==>  Preparing: SELECT id, term_id AS termId, slot_code AS slotCode, day_of_week AS dayOfWeek, period_code AS periodCode, start_time AS startTime, end_time AS endTime FROM slot WHERE term_id = ? AND slot_code = ?
+2026-12-30 13:59:35.035 DEBUG [req-7cf1612e-0090] c.e.s.s.SlotMapper.findByTermAndCode - ==> Parameters: 2(Long), FRI-P1(String)
+2026-12-30 13:59:35.035 DEBUG [req-7cf1612e-0090] c.e.s.s.SlotMapper.findByTermAndCode - <==      Total: 1
+2026-12-30 13:59:35.036 WARN  [req-7cf1612e-0090] c.e.s.common.GlobalExceptionHandler - business error requestId=req-7cf1612e-0090 code=DUPLICATE_CANDIDATE status=400 message=候选时段不能重复：FRI-P1 field=candidates[1].slotId
+2026-12-30 13:59:35.036 INFO  [req-7cf1612e-0090] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=65
+[boundary] duplicate candidates status=400 body={"code":"DUPLICATE_CANDIDATE","message":"候选时段不能重复：FRI-P1","requestId":"req-7cf1612e-0090","field":"candidates[1].slotId"}
+2026-12-30 13:59:35.904 DEBUG [req-d24c96d7-0091] c.e.s.t.T.selectByCodeForUpdate - ==>  Preparing: SELECT * FROM term WHERE term_code = ? FOR UPDATE
+2026-12-30 13:59:35.904 DEBUG [req-d24c96d7-0091] c.e.s.t.T.selectByCodeForUpdate - ==> Parameters: T26F(String)
+2026-12-30 13:59:35.905 DEBUG [req-d24c96d7-0091] c.e.s.t.T.selectByCodeForUpdate - <==      Total: 1
+2026-12-30 13:59:35.907 DEBUG [req-d24c96d7-0091] c.e.s.teacher.TeacherMapper.findByNo - ==>  Preparing: SELECT id, teacher_no AS teacherNo, name FROM teacher WHERE teacher_no = ?
+2026-12-30 13:59:35.907 DEBUG [req-d24c96d7-0091] c.e.s.teacher.TeacherMapper.findByNo - ==> Parameters: T11(String)
+2026-12-30 13:59:35.907 DEBUG [req-d24c96d7-0091] c.e.s.teacher.TeacherMapper.findByNo - <==      Total: 1
+2026-12-30 13:59:35.908 DEBUG [req-d24c96d7-0091] c.e.s.s.SectionMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM section WHERE (term_id = ? AND code = ?)
+2026-12-30 13:59:35.908 DEBUG [req-d24c96d7-0091] c.e.s.s.SectionMapper.selectCount - ==> Parameters: 2(Long), E05(String)
+2026-12-30 13:59:35.909 DEBUG [req-d24c96d7-0091] c.e.s.s.SectionMapper.selectCount - <==      Total: 1
+2026-12-30 13:59:35.909 DEBUG [req-d24c96d7-0091] c.e.s.s.SlotMapper.findByTermAndCode - ==>  Preparing: SELECT id, term_id AS termId, slot_code AS slotCode, day_of_week AS dayOfWeek, period_code AS periodCode, start_time AS startTime, end_time AS endTime FROM slot WHERE term_id = ? AND slot_code = ?
+2026-12-30 13:59:35.909 DEBUG [req-d24c96d7-0091] c.e.s.s.SlotMapper.findByTermAndCode - ==> Parameters: 2(Long), SUN-P1(String)
+2026-12-30 13:59:35.909 DEBUG [req-d24c96d7-0091] c.e.s.s.SlotMapper.findByTermAndCode - <==      Total: 0
+2026-12-30 13:59:35.910 WARN  [req-d24c96d7-0091] c.e.s.common.GlobalExceptionHandler - business error requestId=req-d24c96d7-0091 code=INVALID_CANDIDATE_SLOT status=400 message=候选时段不存在或不属于当前学期：SUN-P1 field=candidates[0].slotId
+2026-12-30 13:59:35.911 INFO  [req-d24c96d7-0091] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=71
+[boundary] unknown slot status=400 body={"code":"INVALID_CANDIDATE_SLOT","message":"候选时段不存在或不属于当前学期：SUN-P1","requestId":"req-d24c96d7-0091","field":"candidates[0].slotId"}
+2026-12-30 13:59:36.771 WARN  [req-90976a98-0092] c.e.s.common.GlobalExceptionHandler - validation failed requestId=req-90976a98-0092 uri=/api/terms/T26F/sections field=candidates[0].penalty message=罚分不能为负数
+2026-12-30 13:59:36.772 INFO  [req-90976a98-0092] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=64
+[boundary] penalty=-1 status=400 body={"code":"INVALID_FIELD","message":"罚分不能为负数","requestId":"req-90976a98-0092","field":"candidates[0].penalty"}
+2026-12-30 13:59:37.640 DEBUG [req-fe15b597-0093] c.e.s.t.T.selectByCodeForUpdate - ==>  Preparing: SELECT * FROM term WHERE term_code = ? FOR UPDATE
+2026-12-30 13:59:37.640 DEBUG [req-fe15b597-0093] c.e.s.t.T.selectByCodeForUpdate - ==> Parameters: T26F(String)
+2026-12-30 13:59:37.640 DEBUG [req-fe15b597-0093] c.e.s.t.T.selectByCodeForUpdate - <==      Total: 1
+2026-12-30 13:59:37.641 DEBUG [req-fe15b597-0093] c.e.s.teacher.TeacherMapper.findByNo - ==>  Preparing: SELECT id, teacher_no AS teacherNo, name FROM teacher WHERE teacher_no = ?
+2026-12-30 13:59:37.641 DEBUG [req-fe15b597-0093] c.e.s.teacher.TeacherMapper.findByNo - ==> Parameters: T01(String)
+2026-12-30 13:59:37.642 DEBUG [req-fe15b597-0093] c.e.s.teacher.TeacherMapper.findByNo - <==      Total: 1
+2026-12-30 13:59:37.642 DEBUG [req-fe15b597-0093] c.e.s.s.SectionMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM section WHERE (term_id = ? AND code = ?)
+2026-12-30 13:59:37.642 DEBUG [req-fe15b597-0093] c.e.s.s.SectionMapper.selectCount - ==> Parameters: 2(Long), M09(String)
+2026-12-30 13:59:37.643 DEBUG [req-fe15b597-0093] c.e.s.s.SectionMapper.selectCount - <==      Total: 1
+2026-12-30 13:59:37.643 DEBUG [req-fe15b597-0093] c.e.s.c.C.findByTermAndCode - ==>  Preparing: SELECT id, term_id AS termId, cohort_code AS cohortCode, name FROM cohort WHERE term_id = ? AND cohort_code = ?
+2026-12-30 13:59:37.643 DEBUG [req-fe15b597-0093] c.e.s.c.C.findByTermAndCode - ==> Parameters: 2(Long), G01(String)
+2026-12-30 13:59:37.645 DEBUG [req-fe15b597-0093] c.e.s.c.C.findByTermAndCode - <==      Total: 1
+2026-12-30 13:59:37.645 DEBUG [req-fe15b597-0093] c.e.s.c.CohortMapper.countStudents - ==>  Preparing: SELECT COUNT(*) FROM student WHERE cohort_id = ?
+2026-12-30 13:59:37.645 DEBUG [req-fe15b597-0093] c.e.s.c.CohortMapper.countStudents - ==> Parameters: 1(Long)
+2026-12-30 13:59:37.646 DEBUG [req-fe15b597-0093] c.e.s.c.CohortMapper.countStudents - <==      Total: 1
+2026-12-30 13:59:37.647 WARN  [req-fe15b597-0093] c.e.s.common.GlobalExceptionHandler - business error requestId=req-fe15b597-0093 code=CAPACITY_BELOW_COHORT_SIZE status=400 message=必修班容量不能小于行政班人数（25 人） field=capacity
+2026-12-30 13:59:37.647 INFO  [req-fe15b597-0093] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=69
+[boundary] REQUIRED capacity=24 status=400 requestId=req-fe15b597-0093 body={"code":"CAPACITY_BELOW_COHORT_SIZE","message":"必修班容量不能小于行政班人数（25 人）","requestId":"req-fe15b597-0093","field":"capacity"}
+2026-12-30 13:59:37.710 DEBUG [req-1603ce5d-0094] c.e.s.t.T.selectByCodeForUpdate - ==>  Preparing: SELECT * FROM term WHERE term_code = ? FOR UPDATE
+2026-12-30 13:59:37.711 DEBUG [req-1603ce5d-0094] c.e.s.t.T.selectByCodeForUpdate - ==> Parameters: T26F(String)
+2026-12-30 13:59:37.712 DEBUG [req-1603ce5d-0094] c.e.s.t.T.selectByCodeForUpdate - <==      Total: 1
+2026-12-30 13:59:37.713 DEBUG [req-1603ce5d-0094] c.e.s.teacher.TeacherMapper.findByNo - ==>  Preparing: SELECT id, teacher_no AS teacherNo, name FROM teacher WHERE teacher_no = ?
+2026-12-30 13:59:37.713 DEBUG [req-1603ce5d-0094] c.e.s.teacher.TeacherMapper.findByNo - ==> Parameters: T01(String)
+2026-12-30 13:59:37.714 DEBUG [req-1603ce5d-0094] c.e.s.teacher.TeacherMapper.findByNo - <==      Total: 1
+2026-12-30 13:59:37.714 DEBUG [req-1603ce5d-0094] c.e.s.s.SectionMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM section WHERE (term_id = ? AND code = ?)
+2026-12-30 13:59:37.714 DEBUG [req-1603ce5d-0094] c.e.s.s.SectionMapper.selectCount - ==> Parameters: 2(Long), M09(String)
+2026-12-30 13:59:37.715 DEBUG [req-1603ce5d-0094] c.e.s.s.SectionMapper.selectCount - <==      Total: 1
+2026-12-30 13:59:37.715 DEBUG [req-1603ce5d-0094] c.e.s.c.C.findByTermAndCode - ==>  Preparing: SELECT id, term_id AS termId, cohort_code AS cohortCode, name FROM cohort WHERE term_id = ? AND cohort_code = ?
+2026-12-30 13:59:37.715 DEBUG [req-1603ce5d-0094] c.e.s.c.C.findByTermAndCode - ==> Parameters: 2(Long), G01(String)
+2026-12-30 13:59:37.716 DEBUG [req-1603ce5d-0094] c.e.s.c.C.findByTermAndCode - <==      Total: 1
+2026-12-30 13:59:37.716 DEBUG [req-1603ce5d-0094] c.e.s.c.CohortMapper.countStudents - ==>  Preparing: SELECT COUNT(*) FROM student WHERE cohort_id = ?
+2026-12-30 13:59:37.716 DEBUG [req-1603ce5d-0094] c.e.s.c.CohortMapper.countStudents - ==> Parameters: 1(Long)
+2026-12-30 13:59:37.716 DEBUG [req-1603ce5d-0094] c.e.s.c.CohortMapper.countStudents - <==      Total: 1
+2026-12-30 13:59:37.717 DEBUG [req-1603ce5d-0094] c.e.s.s.SlotMapper.findByTermAndCode - ==>  Preparing: SELECT id, term_id AS termId, slot_code AS slotCode, day_of_week AS dayOfWeek, period_code AS periodCode, start_time AS startTime, end_time AS endTime FROM slot WHERE term_id = ? AND slot_code = ?
+2026-12-30 13:59:37.717 DEBUG [req-1603ce5d-0094] c.e.s.s.SlotMapper.findByTermAndCode - ==> Parameters: 2(Long), FRI-P1(String)
+2026-12-30 13:59:37.717 DEBUG [req-1603ce5d-0094] c.e.s.s.SlotMapper.findByTermAndCode - <==      Total: 1
+2026-12-30 13:59:37.718 DEBUG [req-1603ce5d-0094] c.e.s.section.SectionMapper.insert - ==>  Preparing: INSERT INTO section ( term_id, code, course_id, teacher_id, category, cohort_id, capacity, taken_count, room_type ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-12-30 13:59:37.718 DEBUG [req-1603ce5d-0094] c.e.s.section.SectionMapper.insert - ==> Parameters: 2(Long), M09(String), 2(Long), 1(Long), REQUIRED(String), 1(Long), 25(Integer), 0(Integer), NORMAL(String)
+2026-12-30 13:59:37.719 DEBUG [req-1603ce5d-0094] c.e.s.section.SectionMapper.insert - <==    Updates: 1
+2026-12-30 13:59:37.719 DEBUG [req-1603ce5d-0094] c.e.s.s.SectionSlotMapper.insert - ==>  Preparing: INSERT INTO section_slot ( section_id, slot_id, penalty ) VALUES ( ?, ?, ? )
+2026-12-30 13:59:37.720 DEBUG [req-1603ce5d-0094] c.e.s.s.SectionSlotMapper.insert - ==> Parameters: 20(Long), 17(Long), 0(Integer)
+2026-12-30 13:59:37.720 DEBUG [req-1603ce5d-0094] c.e.s.s.SectionSlotMapper.insert - <==    Updates: 1
+2026-12-30 13:59:37.720 INFO  [req-1603ce5d-0094] c.e.scheduler.section.SectionService - section created term=T26F sectionId=20 code=M09 candidates=1
+2026-12-30 13:59:37.721 DEBUG [req-1603ce5d-0094] c.e.s.teacher.TeacherMapper.findById - ==>  Preparing: SELECT id, teacher_no AS teacherNo, name FROM teacher WHERE id = ?
+2026-12-30 13:59:37.721 DEBUG [req-1603ce5d-0094] c.e.s.teacher.TeacherMapper.findById - ==> Parameters: 1(Long)
+2026-12-30 13:59:37.722 DEBUG [req-1603ce5d-0094] c.e.s.teacher.TeacherMapper.findById - <==      Total: 1
+2026-12-30 13:59:37.722 DEBUG [req-1603ce5d-0094] c.e.s.cohort.CohortMapper.findById - ==>  Preparing: SELECT id, term_id AS termId, cohort_code AS cohortCode, name FROM cohort WHERE id = ?
+2026-12-30 13:59:37.722 DEBUG [req-1603ce5d-0094] c.e.s.cohort.CohortMapper.findById - ==> Parameters: 1(Long)
+2026-12-30 13:59:37.723 DEBUG [req-1603ce5d-0094] c.e.s.cohort.CohortMapper.findById - <==      Total: 1
+2026-12-30 13:59:37.723 DEBUG [req-1603ce5d-0094] c.e.s.s.S.findCandidatesBySectionId - ==>  Preparing: SELECT ss.slot_id AS slotId, sl.slot_code AS slotCode, sl.day_of_week AS dayOfWeek, sl.period_code AS periodCode, DATE_FORMAT(sl.start_time, '%H:%i') AS startTime, DATE_FORMAT(sl.end_time, '%H:%i') AS endTime, ss.penalty AS penalty FROM section_slot ss JOIN slot sl ON sl.id = ss.slot_id WHERE ss.section_id = ? ORDER BY sl.day_of_week, sl.start_time, sl.slot_code
+2026-12-30 13:59:37.723 DEBUG [req-1603ce5d-0094] c.e.s.s.S.findCandidatesBySectionId - ==> Parameters: 20(Long)
+2026-12-30 13:59:37.723 DEBUG [req-1603ce5d-0094] c.e.s.s.S.findCandidatesBySectionId - <==      Total: 1
+2026-12-30 13:59:37.726 INFO  [req-1603ce5d-0094] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=201 costMs=78
+[boundary] REQUIRED capacity=25 status=201 requestId=req-1603ce5d-0094 body={"id":20,"termCode":"T26F","code":"M09","courseCode":"C101","courseName":"高等数学","credits":2,"teacherNo":"T01","teacherName":"王伟","category":"REQUIRED","cohortCode":"G01","capacity":25,"takenCount":0,"roomType":"NORMAL","candidates":[{"slotId":17,"slotCode":"FRI-P1","dayOfWeek":5,"periodCode":"P1","startTime":"08:00","endTime":"09:40","penalty":0}]}
+2026-12-30 13:59:38.582 WARN  [req-57e6f574-0095] c.e.s.common.RestAccessDeniedHandler - forbidden requestId=req-57e6f574-0095 method=POST uri=/api/terms/T26F/sections reason=ROLE_DENIED detail=Access Denied
+2026-12-30 13:59:38.583 INFO  [req-57e6f574-0095] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=403 costMs=59
+2026-12-30 13:59:38.642 WARN  [req-ee26ca55-0096] c.e.s.common.RestAccessDeniedHandler - forbidden requestId=req-ee26ca55-0096 method=POST uri=/api/terms/T26F/sections reason=ROLE_DENIED detail=Access Denied
+2026-12-30 13:59:38.643 INFO  [req-ee26ca55-0096] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=403 costMs=60
+[D1-04] T09 valid E05 status=403 body={"code":"FORBIDDEN","message":"权限不足：该接口仅允许教务员（ADMIN）访问","requestId":"req-57e6f574-0095"}
+[D1-04] S001 valid E05 status=403 body={"code":"FORBIDDEN","message":"权限不足：该接口仅允许教务员（ADMIN）访问","requestId":"req-ee26ca55-0096"}
+2026-12-30 13:59:39.508 DEBUG [req-10512c32-0097] c.e.s.t.T.selectByCodeForUpdate - ==>  Preparing: SELECT * FROM term WHERE term_code = ? FOR UPDATE
+2026-12-30 13:59:39.509 DEBUG [req-10512c32-0097] c.e.s.t.T.selectByCodeForUpdate - ==> Parameters: T99X(String)
+2026-12-30 13:59:39.509 DEBUG [req-10512c32-0097] c.e.s.t.T.selectByCodeForUpdate - <==      Total: 0
+2026-12-30 13:59:39.510 WARN  [req-10512c32-0097] c.e.s.common.GlobalExceptionHandler - business error requestId=req-10512c32-0097 code=TERM_NOT_FOUND status=404 message=学期不存在：T99X field=null
+2026-12-30 13:59:39.510 INFO  [req-10512c32-0097] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T99X/sections status=404 costMs=64
+[boundary] unknown term status=404 body={"code":"TERM_NOT_FOUND","message":"学期不存在：T99X","requestId":"req-10512c32-0097"}
+2026-12-30 13:59:40.322 DEBUG [req-be54ce0e-0098] c.e.s.t.T.selectByCodeForUpdate - ==>  Preparing: SELECT * FROM term WHERE term_code = ? FOR UPDATE
+2026-12-30 13:59:40.322 DEBUG [req-be54ce0e-0098] c.e.s.t.T.selectByCodeForUpdate - ==> Parameters: T26F(String)
+2026-12-30 13:59:40.323 DEBUG [req-be54ce0e-0098] c.e.s.t.T.selectByCodeForUpdate - <==      Total: 1
+2026-12-30 13:59:40.324 DEBUG [req-be54ce0e-0098] c.e.s.teacher.TeacherMapper.findByNo - ==>  Preparing: SELECT id, teacher_no AS teacherNo, name FROM teacher WHERE teacher_no = ?
+2026-12-30 13:59:40.324 DEBUG [req-be54ce0e-0098] c.e.s.teacher.TeacherMapper.findByNo - ==> Parameters: T01(String)
+2026-12-30 13:59:40.325 DEBUG [req-be54ce0e-0098] c.e.s.teacher.TeacherMapper.findByNo - <==      Total: 1
+2026-12-30 13:59:40.325 DEBUG [req-be54ce0e-0098] c.e.s.s.SectionMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM section WHERE (term_id = ? AND code = ?)
+2026-12-30 13:59:40.325 DEBUG [req-be54ce0e-0098] c.e.s.s.SectionMapper.selectCount - ==> Parameters: 2(Long), M09(String)
+2026-12-30 13:59:40.326 DEBUG [req-be54ce0e-0098] c.e.s.s.SectionMapper.selectCount - <==      Total: 1
+2026-12-30 13:59:40.326 WARN  [req-be54ce0e-0098] c.e.s.common.GlobalExceptionHandler - business error requestId=req-be54ce0e-0098 code=REQUIRED_COHORT_MISSING status=400 message=必修班必须绑定行政班 field=cohortId
+2026-12-30 13:59:40.327 INFO  [req-be54ce0e-0098] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=66
+[D1-04] REQUIRED cohort=null status=400 requestId=req-be54ce0e-0098 body={"code":"REQUIRED_COHORT_MISSING","message":"必修班必须绑定行政班","requestId":"req-be54ce0e-0098","field":"cohortId"}
+2026-12-30 13:59:41.104 WARN  [req-c2804b03-0099] c.e.s.common.GlobalExceptionHandler - validation failed requestId=req-c2804b03-0099 uri=/api/terms/T26F/sections field=capacity message=容量必须大于零
+2026-12-30 13:59:41.105 INFO  [req-c2804b03-0099] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=62
+[D1-04] admin capacity=-1 status=400 requestId=req-c2804b03-0099 body={"code":"INVALID_FIELD","message":"容量必须大于零","requestId":"req-c2804b03-0099","field":"capacity"}
+2026-12-30 13:59:41.907 DEBUG [req-431536af-0100] c.e.s.t.T.selectByCodeForUpdate - ==>  Preparing: SELECT * FROM term WHERE term_code = ? FOR UPDATE
+2026-12-30 13:59:41.907 DEBUG [req-431536af-0100] c.e.s.t.T.selectByCodeForUpdate - ==> Parameters: T26F(String)
+2026-12-30 13:59:41.908 DEBUG [req-431536af-0100] c.e.s.t.T.selectByCodeForUpdate - <==      Total: 1
+2026-12-30 13:59:41.909 DEBUG [req-431536af-0100] c.e.s.teacher.TeacherMapper.findByNo - ==>  Preparing: SELECT id, teacher_no AS teacherNo, name FROM teacher WHERE teacher_no = ?
+2026-12-30 13:59:41.909 DEBUG [req-431536af-0100] c.e.s.teacher.TeacherMapper.findByNo - ==> Parameters: T11(String)
+2026-12-30 13:59:41.909 DEBUG [req-431536af-0100] c.e.s.teacher.TeacherMapper.findByNo - <==      Total: 1
+2026-12-30 13:59:41.910 DEBUG [req-431536af-0100] c.e.s.s.SectionMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM section WHERE (term_id = ? AND code = ?)
+2026-12-30 13:59:41.910 DEBUG [req-431536af-0100] c.e.s.s.SectionMapper.selectCount - ==> Parameters: 2(Long), E05(String)
+2026-12-30 13:59:41.910 DEBUG [req-431536af-0100] c.e.s.s.SectionMapper.selectCount - <==      Total: 1
+2026-12-30 13:59:41.911 WARN  [req-431536af-0100] c.e.s.common.GlobalExceptionHandler - business error requestId=req-431536af-0100 code=ELECTIVE_COHORT_FORBIDDEN status=400 message=选修班不能绑定行政班 field=cohortId
+2026-12-30 13:59:41.912 INFO  [req-431536af-0100] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=64
+[D1-04] ELECTIVE cohort=G01 status=400 requestId=req-431536af-0100 body={"code":"ELECTIVE_COHORT_FORBIDDEN","message":"选修班不能绑定行政班","requestId":"req-431536af-0100","field":"cohortId"}
+2026-12-30 13:59:42.722 WARN  [req-e22778cb-0101] c.e.s.common.GlobalExceptionHandler - validation failed requestId=req-e22778cb-0101 uri=/api/terms/T26F/sections field=candidates message=候选时段列表不能为空
+2026-12-30 13:59:42.723 INFO  [req-e22778cb-0101] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=59
+[boundary] empty candidates status=400 body={"code":"INVALID_FIELD","message":"候选时段列表不能为空","requestId":"req-e22778cb-0101","field":"candidates"}

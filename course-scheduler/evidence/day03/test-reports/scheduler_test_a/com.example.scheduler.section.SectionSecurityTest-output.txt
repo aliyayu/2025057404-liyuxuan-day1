@@ -1,0 +1,24 @@
+2026-12-30 13:58:23.494 INFO  [no-req] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.scheduler.section.SectionSecurityTest]: SectionSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-30 13:58:23.496 INFO  [no-req] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.scheduler.SchedulerApplication for test class com.example.scheduler.section.SectionSecurityTest
+2026-12-30 13:58:23.563 WARN  [req-075a7bb8-0081] c.e.s.c.RestAuthenticationEntryPoint - unauthorized requestId=req-075a7bb8-0081 method=GET uri=/api/csrf reason=Bad credentials
+2026-12-30 13:58:23.563 INFO  [req-075a7bb8-0081] c.e.scheduler.common.RequestIdFilter - request completed method=GET uri=/api/csrf status=401 costMs=62
+2026-12-30 13:58:23.569 WARN  [req-16de2978-0082] c.e.s.common.RestAccessDeniedHandler - forbidden requestId=req-16de2978-0082 method=POST uri=/api/terms/T26F/sections reason=CSRF_INVALID detail=Could not verify the provided CSRF token because no token was found to compare.
+2026-12-30 13:58:23.569 INFO  [req-16de2978-0082] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=403 costMs=0
+[T1][D1-04] admin without csrf status=403 body={"code":"FORBIDDEN","message":"CSRF 令牌缺失或无效","requestId":"req-16de2978-0082"}
+2026-12-30 13:58:23.574 WARN  [req-a8a27284-0083] c.e.s.c.RestAuthenticationEntryPoint - unauthorized requestId=req-a8a27284-0083 method=GET uri=/api/csrf reason=Full authentication is required to access this resource
+2026-12-30 13:58:23.574 INFO  [req-a8a27284-0083] c.e.scheduler.common.RequestIdFilter - request completed method=GET uri=/api/csrf status=401 costMs=1
+2026-12-30 13:58:23.642 INFO  [req-e71fefce-0084] c.e.scheduler.common.RequestIdFilter - request completed method=GET uri=/api/csrf status=200 costMs=62
+[T1][csrf] user=admin status=200 requestId=req-e71fefce-0084 headerName=X-CSRF-TOKEN tokenLength=36
+2026-12-30 13:58:23.704 INFO  [req-ffc7b645-0085] c.e.scheduler.common.RequestIdFilter - request completed method=GET uri=/api/csrf status=200 costMs=61
+[T1][csrf] user=T09 status=200 requestId=req-ffc7b645-0085 headerName=X-CSRF-TOKEN tokenLength=36
+2026-12-30 13:58:23.761 INFO  [req-0e437140-0086] c.e.scheduler.common.RequestIdFilter - request completed method=GET uri=/api/csrf status=200 costMs=56
+[T1][csrf] user=S001 status=200 requestId=req-0e437140-0086 headerName=X-CSRF-TOKEN tokenLength=36
+2026-12-30 13:58:23.825 WARN  [req-0c18cc6c-0087] c.e.s.common.GlobalExceptionHandler - validation failed requestId=req-0c18cc6c-0087 uri=/api/terms/T26F/sections field=capacity message=容量必须大于零
+2026-12-30 13:58:23.826 INFO  [req-0c18cc6c-0087] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=400 costMs=61
+[T1][D1-04] admin negative capacity status=400 body={"code":"INVALID_FIELD","message":"容量必须大于零","requestId":"req-0c18cc6c-0087","field":"capacity"}
+2026-12-30 13:58:23.882 WARN  [req-79abf8c6-0088] c.e.s.common.RestAccessDeniedHandler - forbidden requestId=req-79abf8c6-0088 method=POST uri=/api/terms/T26F/sections reason=ROLE_DENIED detail=Access Denied
+2026-12-30 13:58:23.882 INFO  [req-79abf8c6-0088] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=403 costMs=56
+[T1][D1-04] teacher negative capacity status=403 body={"code":"FORBIDDEN","message":"权限不足：该接口仅允许教务员（ADMIN）访问","requestId":"req-79abf8c6-0088"}
+2026-12-30 13:58:23.939 WARN  [req-73534557-0089] c.e.s.common.RestAccessDeniedHandler - forbidden requestId=req-73534557-0089 method=POST uri=/api/terms/T26F/sections reason=ROLE_DENIED detail=Access Denied
+2026-12-30 13:58:23.939 INFO  [req-73534557-0089] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=403 costMs=56
+[T1][D1-04] student role=ADMIN status=403 body={"code":"FORBIDDEN","message":"权限不足：该接口仅允许教务员（ADMIN）访问","requestId":"req-73534557-0089"}

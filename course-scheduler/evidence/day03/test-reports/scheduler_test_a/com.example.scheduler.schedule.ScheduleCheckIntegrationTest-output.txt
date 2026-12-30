@@ -1,0 +1,387 @@
+2026-12-30 13:57:57.248 INFO  [no-req] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.scheduler.schedule.ScheduleCheckIntegrationTest]: ScheduleCheckIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-30 13:57:57.304 INFO  [no-req] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.scheduler.SchedulerApplication for test class com.example.scheduler.schedule.ScheduleCheckIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-30 13:57:57.368 INFO  [no-req] c.e.s.s.ScheduleCheckIntegrationTest - Starting ScheduleCheckIntegrationTest using Java 21.0.2 with PID 24772 (started by 32703 in D:\Project\02-后端开发\实训作业\2025057404-李雨轩-day3\course-scheduler)
+2026-12-30 13:57:57.369 INFO  [no-req] c.e.s.s.ScheduleCheckIntegrationTest - The following 1 profile is active: "test"
+2026-12-30 13:57:58.386 INFO  [no-req] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-30 13:57:58.434 INFO  [no-req] c.b.m.s.MybatisPlusApplicationContextAware - Register ApplicationContext instances org.springframework.web.context.support.GenericWebApplicationContext@2aa65672
+2026-12-30 13:57:58.506 INFO  [no-req] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-30 13:57:58.506 INFO  [no-req] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-30 13:57:58.507 INFO  [no-req] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-30 13:57:58.524 INFO  [no-req] c.e.s.s.ScheduleCheckIntegrationTest - Started ScheduleCheckIntegrationTest in 1.214 seconds (process running for 8.438)
+2026-12-30 13:57:58.534 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Starting...
+2026-12-30 13:57:58.539 INFO  [no-req] com.zaxxer.hikari.pool.HikariPool - HikariPool-3 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3ae91bcc
+2026-12-30 13:57:58.539 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Start completed.
+2026-12-30 13:57:59.128 DEBUG [no-req] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:57:59.140 DEBUG [no-req] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:57:59.154 DEBUG [no-req] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:57:59.156 DEBUG [no-req] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ? AND code IN (?,?))
+2026-12-30 13:57:59.158 DEBUG [no-req] c.e.s.s.SectionMapper.selectList - ==> Parameters: 2(Long), E01(String), E03(String)
+2026-12-30 13:57:59.161 DEBUG [no-req] c.e.s.s.SectionMapper.selectList - <==      Total: 2
+2026-12-30 13:57:59.162 DEBUG [no-req] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? )
+2026-12-30 13:57:59.163 DEBUG [no-req] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 9(Long), 11(Long)
+2026-12-30 13:57:59.164 DEBUG [no-req] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 2
+2026-12-30 13:57:59.166 DEBUG [no-req] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?))
+2026-12-30 13:57:59.166 DEBUG [no-req] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 16(Long), 18(Long)
+2026-12-30 13:57:59.167 DEBUG [no-req] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 3
+2026-12-30 13:57:59.168 DEBUG [no-req] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:57:59.169 DEBUG [no-req] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 2(Long)
+2026-12-30 13:57:59.172 DEBUG [no-req] c.e.s.slot.SlotMapper.selectList - <==      Total: 20
+2026-12-30 13:57:59.173 DEBUG [no-req] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room WHERE (room_no IN (?,?))
+2026-12-30 13:57:59.174 DEBUG [no-req] c.e.s.room.RoomMapper.selectList - ==> Parameters: E201(String), E102(String)
+2026-12-30 13:57:59.175 DEBUG [no-req] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:57:59.180 INFO  [no-req] c.e.s.schedule.ScheduleContextLoader - schedule context loaded term=T26F requestedSections=2 loadedSections=2 loadedCandidates=3 loadedSlots=20 requestedRooms=2 loadedRooms=2 missingSections=[] missingSlots=[] missingRooms=[]
+2026-12-30 13:57:59.201 DEBUG [no-req] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:57:59.202 DEBUG [no-req] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:57:59.203 DEBUG [no-req] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:57:59.204 DEBUG [no-req] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ? AND code IN (?,?))
+2026-12-30 13:57:59.205 DEBUG [no-req] c.e.s.s.SectionMapper.selectList - ==> Parameters: 2(Long), E01(String), E03(String)
+2026-12-30 13:57:59.206 DEBUG [no-req] c.e.s.s.SectionMapper.selectList - <==      Total: 2
+2026-12-30 13:57:59.207 DEBUG [no-req] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? )
+2026-12-30 13:57:59.208 DEBUG [no-req] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 9(Long), 11(Long)
+2026-12-30 13:57:59.208 DEBUG [no-req] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 2
+2026-12-30 13:57:59.210 DEBUG [no-req] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?))
+2026-12-30 13:57:59.210 DEBUG [no-req] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 16(Long), 18(Long)
+2026-12-30 13:57:59.211 DEBUG [no-req] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 3
+2026-12-30 13:57:59.212 DEBUG [no-req] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:57:59.212 DEBUG [no-req] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 2(Long)
+2026-12-30 13:57:59.215 DEBUG [no-req] c.e.s.slot.SlotMapper.selectList - <==      Total: 20
+2026-12-30 13:57:59.215 DEBUG [no-req] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room WHERE (room_no IN (?,?))
+2026-12-30 13:57:59.215 DEBUG [no-req] c.e.s.room.RoomMapper.selectList - ==> Parameters: E201(String), E102(String)
+2026-12-30 13:57:59.217 DEBUG [no-req] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:57:59.217 INFO  [no-req] c.e.s.schedule.ScheduleContextLoader - schedule context loaded term=T26F requestedSections=2 loadedSections=2 loadedCandidates=3 loadedSlots=20 requestedRooms=2 loadedRooms=2 missingSections=[] missingSlots=[] missingRooms=[]
+2026-12-30 13:57:59.217 INFO  [no-req] c.e.s.schedule.ScheduleCheckService - schedule check term=T26F requestedItems=2 loadedSections=2 loadedCandidates=3 loadIssues=0 validatorConflicts=0 mergedConflicts=0 valid=true
+[D2-06][valid-group] loadSql=6 serviceSql=6 checkAddSql=0 checkAllSql=0 valid=true conflicts=[]
+2026-12-30 13:57:59.229 DEBUG [no-req] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:57:59.230 DEBUG [no-req] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:57:59.230 DEBUG [no-req] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:57:59.231 DEBUG [no-req] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ? AND code IN (?,?))
+2026-12-30 13:57:59.231 DEBUG [no-req] c.e.s.s.SectionMapper.selectList - ==> Parameters: 2(Long), E04(String), E01(String)
+2026-12-30 13:57:59.232 DEBUG [no-req] c.e.s.s.SectionMapper.selectList - <==      Total: 2
+2026-12-30 13:57:59.233 DEBUG [no-req] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? )
+2026-12-30 13:57:59.233 DEBUG [no-req] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 9(Long)
+2026-12-30 13:57:59.234 DEBUG [no-req] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 1
+2026-12-30 13:57:59.234 DEBUG [no-req] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?))
+2026-12-30 13:57:59.234 DEBUG [no-req] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 16(Long), 19(Long)
+2026-12-30 13:57:59.235 DEBUG [no-req] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 3
+2026-12-30 13:57:59.236 DEBUG [no-req] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:57:59.236 DEBUG [no-req] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 2(Long)
+2026-12-30 13:57:59.237 DEBUG [no-req] c.e.s.slot.SlotMapper.selectList - <==      Total: 20
+2026-12-30 13:57:59.239 DEBUG [no-req] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room WHERE (room_no IN (?,?))
+2026-12-30 13:57:59.239 DEBUG [no-req] c.e.s.room.RoomMapper.selectList - ==> Parameters: W101(String), E201(String)
+2026-12-30 13:57:59.240 DEBUG [no-req] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:57:59.240 INFO  [no-req] c.e.s.schedule.ScheduleContextLoader - schedule context loaded term=T26F requestedSections=2 loadedSections=2 loadedCandidates=3 loadedSlots=20 requestedRooms=2 loadedRooms=2 missingSections=[] missingSlots=[] missingRooms=[]
+2026-12-30 13:57:59.245 DEBUG [no-req] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:57:59.245 DEBUG [no-req] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:57:59.247 DEBUG [no-req] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:57:59.248 DEBUG [no-req] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ? AND code IN (?,?))
+2026-12-30 13:57:59.248 DEBUG [no-req] c.e.s.s.SectionMapper.selectList - ==> Parameters: 2(Long), E04(String), E01(String)
+2026-12-30 13:57:59.250 DEBUG [no-req] c.e.s.s.SectionMapper.selectList - <==      Total: 2
+2026-12-30 13:57:59.251 DEBUG [no-req] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? )
+2026-12-30 13:57:59.251 DEBUG [no-req] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 9(Long)
+2026-12-30 13:57:59.251 DEBUG [no-req] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 1
+2026-12-30 13:57:59.252 DEBUG [no-req] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?))
+2026-12-30 13:57:59.252 DEBUG [no-req] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 16(Long), 19(Long)
+2026-12-30 13:57:59.253 DEBUG [no-req] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 3
+2026-12-30 13:57:59.254 DEBUG [no-req] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:57:59.254 DEBUG [no-req] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 2(Long)
+2026-12-30 13:57:59.256 DEBUG [no-req] c.e.s.slot.SlotMapper.selectList - <==      Total: 20
+2026-12-30 13:57:59.256 DEBUG [no-req] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room WHERE (room_no IN (?,?))
+2026-12-30 13:57:59.257 DEBUG [no-req] c.e.s.room.RoomMapper.selectList - ==> Parameters: W101(String), E201(String)
+2026-12-30 13:57:59.257 DEBUG [no-req] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:57:59.258 INFO  [no-req] c.e.s.schedule.ScheduleContextLoader - schedule context loaded term=T26F requestedSections=2 loadedSections=2 loadedCandidates=3 loadedSlots=20 requestedRooms=2 loadedRooms=2 missingSections=[] missingSlots=[] missingRooms=[]
+2026-12-30 13:57:59.258 INFO  [no-req] c.e.s.schedule.ScheduleCheckService - schedule check term=T26F requestedItems=2 loadedSections=2 loadedCandidates=3 loadIssues=0 validatorConflicts=1 mergedConflicts=1 valid=false
+[D2-06][conflict-group] loadSql=6 serviceSql=6 checkAddSql=0 checkAllSql=0 valid=false conflicts=[Conflict[code=TRAVEL_GAP, sections=[E01, E04], resource=T09, actualMinutes=20, requiredMinutes=30]]
+[D2-06][sql-during-validator] checkAddSql=0 checkAllSql=0 (expected 0 / 0)
+[D2-06][db-before-after] database=scheduler_test_a rows={section=12, section_slot=13, slot=20, room=5} unchanged=true
+2026-12-30 13:58:00.539 DEBUG [req-96ac5679-0001] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:58:00.539 DEBUG [req-96ac5679-0001] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:58:00.540 DEBUG [req-96ac5679-0001] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:58:00.540 DEBUG [req-96ac5679-0001] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ? AND code IN (?,?))
+2026-12-30 13:58:00.541 DEBUG [req-96ac5679-0001] c.e.s.s.SectionMapper.selectList - ==> Parameters: 2(Long), E04(String), E01(String)
+2026-12-30 13:58:00.542 DEBUG [req-96ac5679-0001] c.e.s.s.SectionMapper.selectList - <==      Total: 2
+2026-12-30 13:58:00.542 DEBUG [req-96ac5679-0001] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? )
+2026-12-30 13:58:00.542 DEBUG [req-96ac5679-0001] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 9(Long)
+2026-12-30 13:58:00.543 DEBUG [req-96ac5679-0001] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 1
+2026-12-30 13:58:00.543 DEBUG [req-96ac5679-0001] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?))
+2026-12-30 13:58:00.544 DEBUG [req-96ac5679-0001] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 16(Long), 19(Long)
+2026-12-30 13:58:00.544 DEBUG [req-96ac5679-0001] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 3
+2026-12-30 13:58:00.545 DEBUG [req-96ac5679-0001] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:58:00.546 DEBUG [req-96ac5679-0001] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 2(Long)
+2026-12-30 13:58:00.547 DEBUG [req-96ac5679-0001] c.e.s.slot.SlotMapper.selectList - <==      Total: 20
+2026-12-30 13:58:00.548 DEBUG [req-96ac5679-0001] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room WHERE (room_no IN (?,?))
+2026-12-30 13:58:00.548 DEBUG [req-96ac5679-0001] c.e.s.room.RoomMapper.selectList - ==> Parameters: W101(String), E201(String)
+2026-12-30 13:58:00.550 DEBUG [req-96ac5679-0001] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:58:00.550 INFO  [req-96ac5679-0001] c.e.s.schedule.ScheduleContextLoader - schedule context loaded term=T26F requestedSections=2 loadedSections=2 loadedCandidates=3 loadedSlots=20 requestedRooms=2 loadedRooms=2 missingSections=[] missingSlots=[] missingRooms=[]
+2026-12-30 13:58:00.550 INFO  [req-96ac5679-0001] c.e.s.schedule.ScheduleCheckService - schedule check term=T26F requestedItems=2 loadedSections=2 loadedCandidates=3 loadIssues=0 validatorConflicts=1 mergedConflicts=1 valid=false
+2026-12-30 13:58:00.585 INFO  [req-96ac5679-0001] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=200 costMs=361
+2026-12-30 13:58:00.693 DEBUG [req-98d41d9c-0002] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:58:00.694 DEBUG [req-98d41d9c-0002] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:58:00.694 DEBUG [req-98d41d9c-0002] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:58:00.695 DEBUG [req-98d41d9c-0002] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ? AND code IN (?,?))
+2026-12-30 13:58:00.695 DEBUG [req-98d41d9c-0002] c.e.s.s.SectionMapper.selectList - ==> Parameters: 2(Long), E01(String), E04(String)
+2026-12-30 13:58:00.696 DEBUG [req-98d41d9c-0002] c.e.s.s.SectionMapper.selectList - <==      Total: 2
+2026-12-30 13:58:00.696 DEBUG [req-98d41d9c-0002] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? )
+2026-12-30 13:58:00.696 DEBUG [req-98d41d9c-0002] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 9(Long)
+2026-12-30 13:58:00.697 DEBUG [req-98d41d9c-0002] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 1
+2026-12-30 13:58:00.698 DEBUG [req-98d41d9c-0002] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?))
+2026-12-30 13:58:00.698 DEBUG [req-98d41d9c-0002] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 16(Long), 19(Long)
+2026-12-30 13:58:00.699 DEBUG [req-98d41d9c-0002] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 3
+2026-12-30 13:58:00.700 DEBUG [req-98d41d9c-0002] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:58:00.700 DEBUG [req-98d41d9c-0002] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 2(Long)
+2026-12-30 13:58:00.701 DEBUG [req-98d41d9c-0002] c.e.s.slot.SlotMapper.selectList - <==      Total: 20
+2026-12-30 13:58:00.701 DEBUG [req-98d41d9c-0002] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room WHERE (room_no IN (?,?))
+2026-12-30 13:58:00.702 DEBUG [req-98d41d9c-0002] c.e.s.room.RoomMapper.selectList - ==> Parameters: E201(String), W101(String)
+2026-12-30 13:58:00.702 DEBUG [req-98d41d9c-0002] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:58:00.702 INFO  [req-98d41d9c-0002] c.e.s.schedule.ScheduleContextLoader - schedule context loaded term=T26F requestedSections=2 loadedSections=2 loadedCandidates=3 loadedSlots=20 requestedRooms=2 loadedRooms=2 missingSections=[] missingSlots=[] missingRooms=[]
+2026-12-30 13:58:00.702 INFO  [req-98d41d9c-0002] c.e.s.schedule.ScheduleCheckService - schedule check term=T26F requestedItems=2 loadedSections=2 loadedCandidates=3 loadIssues=0 validatorConflicts=1 mergedConflicts=1 valid=false
+2026-12-30 13:58:00.705 INFO  [req-98d41d9c-0002] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=200 costMs=72
+[D2-03][20min-forward] requestId=req-96ac5679-0001 body={"valid":false,"conflicts":[{"code":"TRAVEL_GAP","sections":["E01","E04"],"resource":"T09","actualMinutes":20,"requiredMinutes":30}]}
+[D2-03][20min-reversed] requestId=req-98d41d9c-0002 body={"valid":false,"conflicts":[{"code":"TRAVEL_GAP","sections":["E01","E04"],"resource":"T09","actualMinutes":20,"requiredMinutes":30}]}
+2026-12-30 13:58:00.776 DEBUG [req-66ebace1-0003] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:58:00.777 DEBUG [req-66ebace1-0003] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:58:00.778 DEBUG [req-66ebace1-0003] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:58:00.778 DEBUG [req-66ebace1-0003] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ? AND code IN (?,?))
+2026-12-30 13:58:00.778 DEBUG [req-66ebace1-0003] c.e.s.s.SectionMapper.selectList - ==> Parameters: 2(Long), E04(String), E01(String)
+2026-12-30 13:58:00.779 DEBUG [req-66ebace1-0003] c.e.s.s.SectionMapper.selectList - <==      Total: 2
+2026-12-30 13:58:00.780 DEBUG [req-66ebace1-0003] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? )
+2026-12-30 13:58:00.780 DEBUG [req-66ebace1-0003] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 9(Long)
+2026-12-30 13:58:00.780 DEBUG [req-66ebace1-0003] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 1
+2026-12-30 13:58:00.781 DEBUG [req-66ebace1-0003] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?))
+2026-12-30 13:58:00.781 DEBUG [req-66ebace1-0003] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 16(Long), 19(Long)
+2026-12-30 13:58:00.782 DEBUG [req-66ebace1-0003] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 3
+2026-12-30 13:58:00.783 DEBUG [req-66ebace1-0003] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:58:00.783 DEBUG [req-66ebace1-0003] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 2(Long)
+2026-12-30 13:58:00.785 DEBUG [req-66ebace1-0003] c.e.s.slot.SlotMapper.selectList - <==      Total: 20
+2026-12-30 13:58:00.786 DEBUG [req-66ebace1-0003] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room WHERE (room_no IN (?,?))
+2026-12-30 13:58:00.786 DEBUG [req-66ebace1-0003] c.e.s.room.RoomMapper.selectList - ==> Parameters: W101(String), E201(String)
+2026-12-30 13:58:00.787 DEBUG [req-66ebace1-0003] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:58:00.787 INFO  [req-66ebace1-0003] c.e.s.schedule.ScheduleContextLoader - schedule context loaded term=T26F requestedSections=2 loadedSections=2 loadedCandidates=3 loadedSlots=20 requestedRooms=2 loadedRooms=2 missingSections=[] missingSlots=[] missingRooms=[]
+2026-12-30 13:58:00.787 INFO  [req-66ebace1-0003] c.e.s.schedule.ScheduleCheckService - schedule check term=T26F requestedItems=2 loadedSections=2 loadedCandidates=3 loadIssues=0 validatorConflicts=1 mergedConflicts=1 valid=false
+2026-12-30 13:58:00.788 INFO  [req-66ebace1-0003] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=200 costMs=72
+[D2-03][29min] requestId=req-66ebace1-0003 body={"valid":false,"conflicts":[{"code":"TRAVEL_GAP","sections":["E01","E04"],"resource":"T09","actualMinutes":29,"requiredMinutes":30}]}
+2026-12-30 13:58:00.853 DEBUG [req-64f3eca1-0004] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:58:00.853 DEBUG [req-64f3eca1-0004] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:58:00.854 DEBUG [req-64f3eca1-0004] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:58:00.854 DEBUG [req-64f3eca1-0004] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ? AND code IN (?,?))
+2026-12-30 13:58:00.854 DEBUG [req-64f3eca1-0004] c.e.s.s.SectionMapper.selectList - ==> Parameters: 2(Long), E04(String), E01(String)
+2026-12-30 13:58:00.855 DEBUG [req-64f3eca1-0004] c.e.s.s.SectionMapper.selectList - <==      Total: 2
+2026-12-30 13:58:00.856 DEBUG [req-64f3eca1-0004] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? )
+2026-12-30 13:58:00.856 DEBUG [req-64f3eca1-0004] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 9(Long)
+2026-12-30 13:58:00.856 DEBUG [req-64f3eca1-0004] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 1
+2026-12-30 13:58:00.857 DEBUG [req-64f3eca1-0004] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?))
+2026-12-30 13:58:00.857 DEBUG [req-64f3eca1-0004] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 16(Long), 19(Long)
+2026-12-30 13:58:00.857 DEBUG [req-64f3eca1-0004] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 3
+2026-12-30 13:58:00.858 DEBUG [req-64f3eca1-0004] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:58:00.858 DEBUG [req-64f3eca1-0004] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 2(Long)
+2026-12-30 13:58:00.860 DEBUG [req-64f3eca1-0004] c.e.s.slot.SlotMapper.selectList - <==      Total: 20
+2026-12-30 13:58:00.861 DEBUG [req-64f3eca1-0004] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room WHERE (room_no IN (?,?))
+2026-12-30 13:58:00.861 DEBUG [req-64f3eca1-0004] c.e.s.room.RoomMapper.selectList - ==> Parameters: W101(String), E201(String)
+2026-12-30 13:58:00.862 DEBUG [req-64f3eca1-0004] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:58:00.862 INFO  [req-64f3eca1-0004] c.e.s.schedule.ScheduleContextLoader - schedule context loaded term=T26F requestedSections=2 loadedSections=2 loadedCandidates=3 loadedSlots=20 requestedRooms=2 loadedRooms=2 missingSections=[] missingSlots=[] missingRooms=[]
+2026-12-30 13:58:00.862 INFO  [req-64f3eca1-0004] c.e.s.schedule.ScheduleCheckService - schedule check term=T26F requestedItems=2 loadedSections=2 loadedCandidates=3 loadIssues=0 validatorConflicts=0 mergedConflicts=0 valid=true
+2026-12-30 13:58:00.864 INFO  [req-64f3eca1-0004] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=200 costMs=72
+[D2-03][30min] requestId=req-64f3eca1-0004 body={"valid":true,"conflicts":[]}
+2026-12-30 13:58:00.927 DEBUG [req-07742e5f-0005] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:58:00.928 DEBUG [req-07742e5f-0005] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:58:00.929 DEBUG [req-07742e5f-0005] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:58:00.929 DEBUG [req-07742e5f-0005] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ? AND code IN (?,?))
+2026-12-30 13:58:00.929 DEBUG [req-07742e5f-0005] c.e.s.s.SectionMapper.selectList - ==> Parameters: 2(Long), E04(String), E01(String)
+2026-12-30 13:58:00.930 DEBUG [req-07742e5f-0005] c.e.s.s.SectionMapper.selectList - <==      Total: 2
+2026-12-30 13:58:00.930 DEBUG [req-07742e5f-0005] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? )
+2026-12-30 13:58:00.931 DEBUG [req-07742e5f-0005] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 9(Long)
+2026-12-30 13:58:00.931 DEBUG [req-07742e5f-0005] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 1
+2026-12-30 13:58:00.932 DEBUG [req-07742e5f-0005] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?))
+2026-12-30 13:58:00.933 DEBUG [req-07742e5f-0005] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 16(Long), 19(Long)
+2026-12-30 13:58:00.934 DEBUG [req-07742e5f-0005] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 3
+2026-12-30 13:58:00.935 DEBUG [req-07742e5f-0005] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:58:00.935 DEBUG [req-07742e5f-0005] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 2(Long)
+2026-12-30 13:58:00.938 DEBUG [req-07742e5f-0005] c.e.s.slot.SlotMapper.selectList - <==      Total: 20
+2026-12-30 13:58:00.939 DEBUG [req-07742e5f-0005] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room WHERE (room_no IN (?,?))
+2026-12-30 13:58:00.940 DEBUG [req-07742e5f-0005] c.e.s.room.RoomMapper.selectList - ==> Parameters: W101(String), E201(String)
+2026-12-30 13:58:00.940 DEBUG [req-07742e5f-0005] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:58:00.941 INFO  [req-07742e5f-0005] c.e.s.schedule.ScheduleContextLoader - schedule context loaded term=T26F requestedSections=2 loadedSections=2 loadedCandidates=3 loadedSlots=20 requestedRooms=2 loadedRooms=2 missingSections=[] missingSlots=[] missingRooms=[]
+2026-12-30 13:58:00.941 INFO  [req-07742e5f-0005] c.e.s.schedule.ScheduleCheckService - schedule check term=T26F requestedItems=2 loadedSections=2 loadedCandidates=3 loadIssues=0 validatorConflicts=0 mergedConflicts=0 valid=true
+2026-12-30 13:58:00.942 INFO  [req-07742e5f-0005] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=200 costMs=75
+[D2-03][different-day] requestId=req-07742e5f-0005 body={"valid":true,"conflicts":[]}
+2026-12-30 13:58:01.826 WARN  [req-a011f7ee-0006] c.e.s.common.GlobalExceptionHandler - validation failed requestId=req-a011f7ee-0006 uri=/api/terms/T26F/schedule/check field=items[1].roomId message=教室不能为空
+2026-12-30 13:58:01.832 INFO  [req-a011f7ee-0006] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=400 costMs=74
+[D2-04][missing-field] status=400 requestId=req-a011f7ee-0006 body={"code":"INVALID_FIELD","message":"教室不能为空","requestId":"req-a011f7ee-0006","field":"items[1].roomId"}
+2026-12-30 13:58:01.889 WARN  [req-f8100cb7-0007] c.e.s.common.GlobalExceptionHandler - validation failed requestId=req-f8100cb7-0007 uri=/api/terms/T26F/schedule/check field=items message=试排条目不能为空
+2026-12-30 13:58:01.890 INFO  [req-f8100cb7-0007] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=400 costMs=57
+[D2-04][empty-items] status=400 requestId=req-f8100cb7-0007 body={"code":"INVALID_FIELD","message":"试排条目不能为空","requestId":"req-f8100cb7-0007","field":"items"}
+2026-12-30 13:58:02.721 WARN  [req-f4869ac8-0008] c.e.s.common.RestAccessDeniedHandler - forbidden requestId=req-f4869ac8-0008 method=POST uri=/api/terms/T26F/schedule/check reason=ROLE_DENIED detail=Access Denied
+2026-12-30 13:58:02.721 INFO  [req-f4869ac8-0008] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=403 costMs=57
+2026-12-30 13:58:02.783 WARN  [req-addc779b-0009] c.e.s.common.RestAccessDeniedHandler - forbidden requestId=req-addc779b-0009 method=POST uri=/api/terms/T26F/schedule/check reason=ROLE_DENIED detail=Access Denied
+2026-12-30 13:58:02.784 INFO  [req-addc779b-0009] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=403 costMs=62
+2026-12-30 13:58:02.785 WARN  [req-6475206e-0010] c.e.s.c.RestAuthenticationEntryPoint - unauthorized requestId=req-6475206e-0010 method=POST uri=/api/terms/T26F/schedule/check reason=Full authentication is required to access this resource
+2026-12-30 13:58:02.785 INFO  [req-6475206e-0010] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=401 costMs=1
+2026-12-30 13:58:02.786 WARN  [req-14e405b2-0011] c.e.s.common.RestAccessDeniedHandler - forbidden requestId=req-14e405b2-0011 method=POST uri=/api/terms/T26F/schedule/check reason=CSRF_INVALID detail=Could not verify the provided CSRF token because no token was found to compare.
+2026-12-30 13:58:02.787 INFO  [req-14e405b2-0011] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=403 costMs=1
+[PERM][teacher] status=403 requestId=req-f4869ac8-0008 body={"code":"FORBIDDEN","message":"权限不足：该接口仅允许教务员（ADMIN）访问","requestId":"req-f4869ac8-0008"}
+[PERM][student-spoof-role] status=403 requestId=req-addc779b-0009 body={"code":"FORBIDDEN","message":"权限不足：该接口仅允许教务员（ADMIN）访问","requestId":"req-addc779b-0009"}
+[PERM][anonymous] status=401
+[PERM][admin-no-csrf] status=403 body={"code":"FORBIDDEN","message":"CSRF 令牌缺失或无效","requestId":"req-14e405b2-0011"}
+2026-12-30 13:58:03.679 DEBUG [req-15f72651-0012] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:58:03.679 DEBUG [req-15f72651-0012] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:58:03.680 DEBUG [req-15f72651-0012] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:58:03.680 DEBUG [req-15f72651-0012] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ? AND code IN (?,?))
+2026-12-30 13:58:03.680 DEBUG [req-15f72651-0012] c.e.s.s.SectionMapper.selectList - ==> Parameters: 2(Long), E01(String), E03(String)
+2026-12-30 13:58:03.681 DEBUG [req-15f72651-0012] c.e.s.s.SectionMapper.selectList - <==      Total: 2
+2026-12-30 13:58:03.681 DEBUG [req-15f72651-0012] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? )
+2026-12-30 13:58:03.681 DEBUG [req-15f72651-0012] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 9(Long), 11(Long)
+2026-12-30 13:58:03.682 DEBUG [req-15f72651-0012] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 2
+2026-12-30 13:58:03.682 DEBUG [req-15f72651-0012] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?))
+2026-12-30 13:58:03.683 DEBUG [req-15f72651-0012] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 16(Long), 18(Long)
+2026-12-30 13:58:03.683 DEBUG [req-15f72651-0012] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 3
+2026-12-30 13:58:03.684 DEBUG [req-15f72651-0012] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:58:03.684 DEBUG [req-15f72651-0012] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 2(Long)
+2026-12-30 13:58:03.685 DEBUG [req-15f72651-0012] c.e.s.slot.SlotMapper.selectList - <==      Total: 20
+2026-12-30 13:58:03.685 DEBUG [req-15f72651-0012] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room WHERE (room_no IN (?,?))
+2026-12-30 13:58:03.685 DEBUG [req-15f72651-0012] c.e.s.room.RoomMapper.selectList - ==> Parameters: E201(String), E102(String)
+2026-12-30 13:58:03.686 DEBUG [req-15f72651-0012] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:58:03.686 INFO  [req-15f72651-0012] c.e.s.schedule.ScheduleContextLoader - schedule context loaded term=T26F requestedSections=2 loadedSections=2 loadedCandidates=3 loadedSlots=20 requestedRooms=2 loadedRooms=2 missingSections=[] missingSlots=[] missingRooms=[]
+2026-12-30 13:58:03.686 INFO  [req-15f72651-0012] c.e.s.schedule.ScheduleCheckService - schedule check term=T26F requestedItems=2 loadedSections=2 loadedCandidates=3 loadIssues=0 validatorConflicts=0 mergedConflicts=0 valid=true
+2026-12-30 13:58:03.687 INFO  [req-15f72651-0012] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=200 costMs=70
+[D2-06][valid] status=200 requestId=req-15f72651-0012 body={"valid":true,"conflicts":[]}
+2026-12-30 13:58:04.603 DEBUG [req-5867756e-0013] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:58:04.603 DEBUG [req-5867756e-0013] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:58:04.604 DEBUG [req-5867756e-0013] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:58:04.605 DEBUG [req-5867756e-0013] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ? AND code IN (?))
+2026-12-30 13:58:04.605 DEBUG [req-5867756e-0013] c.e.s.s.SectionMapper.selectList - ==> Parameters: 2(Long), E01(String)
+2026-12-30 13:58:04.605 DEBUG [req-5867756e-0013] c.e.s.s.SectionMapper.selectList - <==      Total: 1
+2026-12-30 13:58:04.606 DEBUG [req-5867756e-0013] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? )
+2026-12-30 13:58:04.606 DEBUG [req-5867756e-0013] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 9(Long)
+2026-12-30 13:58:04.608 DEBUG [req-5867756e-0013] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 1
+2026-12-30 13:58:04.609 DEBUG [req-5867756e-0013] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?))
+2026-12-30 13:58:04.609 DEBUG [req-5867756e-0013] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 16(Long)
+2026-12-30 13:58:04.610 DEBUG [req-5867756e-0013] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 2
+2026-12-30 13:58:04.610 DEBUG [req-5867756e-0013] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:58:04.610 DEBUG [req-5867756e-0013] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 2(Long)
+2026-12-30 13:58:04.611 DEBUG [req-5867756e-0013] c.e.s.slot.SlotMapper.selectList - <==      Total: 20
+2026-12-30 13:58:04.611 DEBUG [req-5867756e-0013] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room WHERE (room_no IN (?))
+2026-12-30 13:58:04.611 DEBUG [req-5867756e-0013] c.e.s.room.RoomMapper.selectList - ==> Parameters: E201(String)
+2026-12-30 13:58:04.612 DEBUG [req-5867756e-0013] c.e.s.room.RoomMapper.selectList - <==      Total: 1
+2026-12-30 13:58:04.612 INFO  [req-5867756e-0013] c.e.s.schedule.ScheduleContextLoader - schedule context loaded term=T26F requestedSections=1 loadedSections=1 loadedCandidates=2 loadedSlots=20 requestedRooms=1 loadedRooms=1 missingSections=[] missingSlots=[] missingRooms=[]
+2026-12-30 13:58:04.612 INFO  [req-5867756e-0013] c.e.s.schedule.ScheduleCheckService - schedule check term=T26F requestedItems=2 loadedSections=1 loadedCandidates=2 loadIssues=0 validatorConflicts=1 mergedConflicts=1 valid=false
+2026-12-30 13:58:04.613 INFO  [req-5867756e-0013] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=200 costMs=70
+[D2-04][duplicate-E01] requestId=req-5867756e-0013 body={"valid":false,"conflicts":[{"code":"INVALID_ASSIGNMENT","sections":["E01"],"resource":"E01"}]}
+2026-12-30 13:58:04.677 DEBUG [req-b80e8362-0014] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:58:04.677 DEBUG [req-b80e8362-0014] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:58:04.678 DEBUG [req-b80e8362-0014] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:58:04.679 DEBUG [req-b80e8362-0014] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ? AND code IN (?,?,?))
+2026-12-30 13:58:04.680 DEBUG [req-b80e8362-0014] c.e.s.s.SectionMapper.selectList - ==> Parameters: 2(Long), E01(String), E99(String), E03(String)
+2026-12-30 13:58:04.681 DEBUG [req-b80e8362-0014] c.e.s.s.SectionMapper.selectList - <==      Total: 2
+2026-12-30 13:58:04.682 DEBUG [req-b80e8362-0014] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? )
+2026-12-30 13:58:04.682 DEBUG [req-b80e8362-0014] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 9(Long), 11(Long)
+2026-12-30 13:58:04.683 DEBUG [req-b80e8362-0014] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 2
+2026-12-30 13:58:04.684 DEBUG [req-b80e8362-0014] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?))
+2026-12-30 13:58:04.684 DEBUG [req-b80e8362-0014] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 16(Long), 18(Long)
+2026-12-30 13:58:04.685 DEBUG [req-b80e8362-0014] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 3
+2026-12-30 13:58:04.685 DEBUG [req-b80e8362-0014] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:58:04.686 DEBUG [req-b80e8362-0014] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 2(Long)
+2026-12-30 13:58:04.686 DEBUG [req-b80e8362-0014] c.e.s.slot.SlotMapper.selectList - <==      Total: 20
+2026-12-30 13:58:04.687 DEBUG [req-b80e8362-0014] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room WHERE (room_no IN (?,?,?))
+2026-12-30 13:58:04.687 DEBUG [req-b80e8362-0014] c.e.s.room.RoomMapper.selectList - ==> Parameters: E201(String), W201(String), E102(String)
+2026-12-30 13:58:04.688 DEBUG [req-b80e8362-0014] c.e.s.room.RoomMapper.selectList - <==      Total: 3
+2026-12-30 13:58:04.688 INFO  [req-b80e8362-0014] c.e.s.schedule.ScheduleContextLoader - schedule context loaded term=T26F requestedSections=3 loadedSections=2 loadedCandidates=3 loadedSlots=20 requestedRooms=3 loadedRooms=3 missingSections=[E99] missingSlots=[] missingRooms=[]
+2026-12-30 13:58:04.688 INFO  [req-b80e8362-0014] c.e.s.schedule.ScheduleCheckService - schedule check term=T26F requestedItems=3 loadedSections=2 loadedCandidates=3 loadIssues=1 validatorConflicts=1 mergedConflicts=1 valid=false
+2026-12-30 13:58:04.690 INFO  [req-b80e8362-0014] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=200 costMs=75
+[D2-04][missing-ref-E99] requestId=req-b80e8362-0014 body={"valid":false,"conflicts":[{"code":"INVALID_ASSIGNMENT","sections":["E99"],"resource":"E99"}]}
+2026-12-30 13:58:05.631 DEBUG [req-3c1077a0-0015] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:58:05.631 DEBUG [req-3c1077a0-0015] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:58:05.632 DEBUG [req-3c1077a0-0015] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:58:05.632 DEBUG [req-3c1077a0-0015] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ? AND code IN (?))
+2026-12-30 13:58:05.633 DEBUG [req-3c1077a0-0015] c.e.s.s.SectionMapper.selectList - ==> Parameters: 2(Long), E01(String)
+2026-12-30 13:58:05.633 DEBUG [req-3c1077a0-0015] c.e.s.s.SectionMapper.selectList - <==      Total: 1
+2026-12-30 13:58:05.634 DEBUG [req-3c1077a0-0015] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? )
+2026-12-30 13:58:05.634 DEBUG [req-3c1077a0-0015] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 9(Long)
+2026-12-30 13:58:05.634 DEBUG [req-3c1077a0-0015] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 1
+2026-12-30 13:58:05.634 DEBUG [req-3c1077a0-0015] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?))
+2026-12-30 13:58:05.635 DEBUG [req-3c1077a0-0015] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 16(Long)
+2026-12-30 13:58:05.636 DEBUG [req-3c1077a0-0015] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 2
+2026-12-30 13:58:05.636 DEBUG [req-3c1077a0-0015] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:58:05.636 DEBUG [req-3c1077a0-0015] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 2(Long)
+2026-12-30 13:58:05.637 DEBUG [req-3c1077a0-0015] c.e.s.slot.SlotMapper.selectList - <==      Total: 20
+2026-12-30 13:58:05.638 DEBUG [req-3c1077a0-0015] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room WHERE (room_no IN (?))
+2026-12-30 13:58:05.638 DEBUG [req-3c1077a0-0015] c.e.s.room.RoomMapper.selectList - ==> Parameters: E102(String)
+2026-12-30 13:58:05.638 DEBUG [req-3c1077a0-0015] c.e.s.room.RoomMapper.selectList - <==      Total: 1
+2026-12-30 13:58:05.638 INFO  [req-3c1077a0-0015] c.e.s.schedule.ScheduleContextLoader - schedule context loaded term=T26F requestedSections=1 loadedSections=1 loadedCandidates=2 loadedSlots=20 requestedRooms=1 loadedRooms=1 missingSections=[] missingSlots=[] missingRooms=[]
+2026-12-30 13:58:05.639 INFO  [req-3c1077a0-0015] c.e.s.schedule.ScheduleCheckService - schedule check term=T26F requestedItems=1 loadedSections=1 loadedCandidates=2 loadIssues=0 validatorConflicts=1 mergedConflicts=1 valid=false
+2026-12-30 13:58:05.640 INFO  [req-3c1077a0-0015] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=200 costMs=69
+[D2-04][ROOM_TYPE] requestId=req-3c1077a0-0015 body={"valid":false,"conflicts":[{"code":"ROOM_TYPE","sections":["E01"],"resource":"E102"}]}
+2026-12-30 13:58:05.701 DEBUG [req-fd7f2931-0016] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:58:05.701 DEBUG [req-fd7f2931-0016] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:58:05.702 DEBUG [req-fd7f2931-0016] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:58:05.703 DEBUG [req-fd7f2931-0016] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ? AND code IN (?))
+2026-12-30 13:58:05.703 DEBUG [req-fd7f2931-0016] c.e.s.s.SectionMapper.selectList - ==> Parameters: 2(Long), E01(String)
+2026-12-30 13:58:05.703 DEBUG [req-fd7f2931-0016] c.e.s.s.SectionMapper.selectList - <==      Total: 1
+2026-12-30 13:58:05.704 DEBUG [req-fd7f2931-0016] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? )
+2026-12-30 13:58:05.704 DEBUG [req-fd7f2931-0016] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 9(Long)
+2026-12-30 13:58:05.704 DEBUG [req-fd7f2931-0016] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 1
+2026-12-30 13:58:05.704 DEBUG [req-fd7f2931-0016] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?))
+2026-12-30 13:58:05.705 DEBUG [req-fd7f2931-0016] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 16(Long)
+2026-12-30 13:58:05.705 DEBUG [req-fd7f2931-0016] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 2
+2026-12-30 13:58:05.706 DEBUG [req-fd7f2931-0016] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:58:05.706 DEBUG [req-fd7f2931-0016] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 2(Long)
+2026-12-30 13:58:05.707 DEBUG [req-fd7f2931-0016] c.e.s.slot.SlotMapper.selectList - <==      Total: 20
+2026-12-30 13:58:05.708 DEBUG [req-fd7f2931-0016] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room WHERE (room_no IN (?))
+2026-12-30 13:58:05.708 DEBUG [req-fd7f2931-0016] c.e.s.room.RoomMapper.selectList - ==> Parameters: TEMP29(String)
+2026-12-30 13:58:05.708 DEBUG [req-fd7f2931-0016] c.e.s.room.RoomMapper.selectList - <==      Total: 1
+2026-12-30 13:58:05.708 INFO  [req-fd7f2931-0016] c.e.s.schedule.ScheduleContextLoader - schedule context loaded term=T26F requestedSections=1 loadedSections=1 loadedCandidates=2 loadedSlots=20 requestedRooms=1 loadedRooms=1 missingSections=[] missingSlots=[] missingRooms=[]
+2026-12-30 13:58:05.708 INFO  [req-fd7f2931-0016] c.e.s.schedule.ScheduleCheckService - schedule check term=T26F requestedItems=1 loadedSections=1 loadedCandidates=2 loadIssues=0 validatorConflicts=1 mergedConflicts=1 valid=false
+2026-12-30 13:58:05.710 INFO  [req-fd7f2931-0016] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=200 costMs=69
+[D2-04][ROOM_CAPACITY] requestId=req-fd7f2931-0016 body={"valid":false,"conflicts":[{"code":"ROOM_CAPACITY","sections":["E01"],"resource":"TEMP29"}]}
+2026-12-30 13:58:05.771 DEBUG [req-8ff2e413-0017] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:58:05.771 DEBUG [req-8ff2e413-0017] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:58:05.772 DEBUG [req-8ff2e413-0017] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:58:05.772 DEBUG [req-8ff2e413-0017] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ? AND code IN (?))
+2026-12-30 13:58:05.772 DEBUG [req-8ff2e413-0017] c.e.s.s.SectionMapper.selectList - ==> Parameters: 2(Long), E01(String)
+2026-12-30 13:58:05.773 DEBUG [req-8ff2e413-0017] c.e.s.s.SectionMapper.selectList - <==      Total: 1
+2026-12-30 13:58:05.773 DEBUG [req-8ff2e413-0017] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? )
+2026-12-30 13:58:05.773 DEBUG [req-8ff2e413-0017] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 9(Long)
+2026-12-30 13:58:05.774 DEBUG [req-8ff2e413-0017] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 1
+2026-12-30 13:58:05.774 DEBUG [req-8ff2e413-0017] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?))
+2026-12-30 13:58:05.775 DEBUG [req-8ff2e413-0017] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 16(Long)
+2026-12-30 13:58:05.775 DEBUG [req-8ff2e413-0017] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 2
+2026-12-30 13:58:05.776 DEBUG [req-8ff2e413-0017] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:58:05.776 DEBUG [req-8ff2e413-0017] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 2(Long)
+2026-12-30 13:58:05.777 DEBUG [req-8ff2e413-0017] c.e.s.slot.SlotMapper.selectList - <==      Total: 20
+2026-12-30 13:58:05.777 DEBUG [req-8ff2e413-0017] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room WHERE (room_no IN (?))
+2026-12-30 13:58:05.777 DEBUG [req-8ff2e413-0017] c.e.s.room.RoomMapper.selectList - ==> Parameters: W201(String)
+2026-12-30 13:58:05.778 DEBUG [req-8ff2e413-0017] c.e.s.room.RoomMapper.selectList - <==      Total: 1
+2026-12-30 13:58:05.778 INFO  [req-8ff2e413-0017] c.e.s.schedule.ScheduleContextLoader - schedule context loaded term=T26F requestedSections=1 loadedSections=1 loadedCandidates=2 loadedSlots=20 requestedRooms=1 loadedRooms=1 missingSections=[] missingSlots=[] missingRooms=[]
+2026-12-30 13:58:05.778 INFO  [req-8ff2e413-0017] c.e.s.schedule.ScheduleCheckService - schedule check term=T26F requestedItems=1 loadedSections=1 loadedCandidates=2 loadIssues=0 validatorConflicts=0 mergedConflicts=0 valid=true
+2026-12-30 13:58:05.779 INFO  [req-8ff2e413-0017] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=200 costMs=68
+[D2-04][PASS] requestId=req-8ff2e413-0017 body={"valid":true,"conflicts":[]}
+2026-12-30 13:58:05.838 DEBUG [req-2ad42f02-0018] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:58:05.838 DEBUG [req-2ad42f02-0018] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:58:05.838 DEBUG [req-2ad42f02-0018] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:58:05.838 DEBUG [req-2ad42f02-0018] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ? AND code IN (?))
+2026-12-30 13:58:05.838 DEBUG [req-2ad42f02-0018] c.e.s.s.SectionMapper.selectList - ==> Parameters: 2(Long), E01(String)
+2026-12-30 13:58:05.840 DEBUG [req-2ad42f02-0018] c.e.s.s.SectionMapper.selectList - <==      Total: 1
+2026-12-30 13:58:05.840 DEBUG [req-2ad42f02-0018] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? )
+2026-12-30 13:58:05.841 DEBUG [req-2ad42f02-0018] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 9(Long)
+2026-12-30 13:58:05.841 DEBUG [req-2ad42f02-0018] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 1
+2026-12-30 13:58:05.841 DEBUG [req-2ad42f02-0018] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?))
+2026-12-30 13:58:05.841 DEBUG [req-2ad42f02-0018] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 16(Long)
+2026-12-30 13:58:05.842 DEBUG [req-2ad42f02-0018] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 2
+2026-12-30 13:58:05.842 DEBUG [req-2ad42f02-0018] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:58:05.842 DEBUG [req-2ad42f02-0018] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 2(Long)
+2026-12-30 13:58:05.843 DEBUG [req-2ad42f02-0018] c.e.s.slot.SlotMapper.selectList - <==      Total: 20
+2026-12-30 13:58:05.844 DEBUG [req-2ad42f02-0018] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room WHERE (room_no IN (?))
+2026-12-30 13:58:05.844 DEBUG [req-2ad42f02-0018] c.e.s.room.RoomMapper.selectList - ==> Parameters: W201(String)
+2026-12-30 13:58:05.845 DEBUG [req-2ad42f02-0018] c.e.s.room.RoomMapper.selectList - <==      Total: 1
+2026-12-30 13:58:05.845 INFO  [req-2ad42f02-0018] c.e.s.schedule.ScheduleContextLoader - schedule context loaded term=T26F requestedSections=1 loadedSections=1 loadedCandidates=2 loadedSlots=20 requestedRooms=1 loadedRooms=1 missingSections=[] missingSlots=[] missingRooms=[]
+2026-12-30 13:58:05.845 INFO  [req-2ad42f02-0018] c.e.s.schedule.ScheduleCheckService - schedule check term=T26F requestedItems=1 loadedSections=1 loadedCandidates=2 loadIssues=0 validatorConflicts=1 mergedConflicts=1 valid=false
+2026-12-30 13:58:05.846 INFO  [req-2ad42f02-0018] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/schedule/check status=200 costMs=67
+[D2-04][INVALID_ASSIGNMENT] requestId=req-2ad42f02-0018 body={"valid":false,"conflicts":[{"code":"INVALID_ASSIGNMENT","sections":["E01"],"resource":"TUE-P3"}]}

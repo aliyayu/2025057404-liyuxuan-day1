@@ -1,0 +1,43 @@
+==== 重建 four -> scheduler_day03_four ====
+current_database	server_version
+scheduler_day03_four	8.0.46
+term_code	phase	frozen
+T26F	PREPARING	1
+term_code	phase	frozen	section_count	candidate_count	candidates_per_section	rooms
+T26F	PREPARING	1	4	8	A:3,B:1,C:2,D:2	E101:东区/NORMAL/40,E201:东区/LAB/40
+==== 重建 lab39 -> scheduler_day03_lab39 ====
+current_database	server_version
+scheduler_day03_lab39	8.0.46
+term_code	phase	frozen
+T26F	PREPARING	1
+term_code	phase	frozen	section_count	candidate_count	candidates_per_section	rooms
+T26F	PREPARING	1	4	8	A:3,B:1,C:2,D:2	E101:东区/NORMAL/40,E201:东区/LAB/39
+==== 重建 infeasible -> scheduler_day03_infeasible ====
+current_database	server_version
+scheduler_day03_infeasible	8.0.46
+term_code	phase	frozen
+T26F	PREPARING	1
+term_code	phase	frozen	section_count	candidate_count	candidates_per_section	rooms
+T26F	PREPARING	1	4	6	A:3,B:1,C:1,D:1	E101:东区/NORMAL/40,E201:东区/LAB/40
+==== 重建 travel -> scheduler_day03_travel ====
+current_database	server_version
+scheduler_day03_travel	8.0.46
+term_code	phase	frozen
+T26F	PREPARING	1
+term_code	phase	frozen	section_count	candidate_count	candidates_per_section	rooms
+T26F	PREPARING	1	4	6	A:1,B:1,C:2,D:2	E101:东区/NORMAL/40,E201:西区/LAB/40
+==== 重建 boundary -> scheduler_day03_boundary ====
+current_database	server_version
+scheduler_day03_boundary	8.0.46
+term_code	phase	frozen
+T26F	PREPARING	1
+term_code	phase	frozen	section_count	candidate_count	candidates_per_section	rooms
+T26F	PREPARING	1	4	6	A:1,B:1,C:2,D:2	E101:东区/NORMAL/40,E201:东区/LAB/40
+==== 重建 reordered -> scheduler_day03_reordered ====
+current_database	server_version
+scheduler_day03_reordered	8.0.46
+term_code	phase	frozen
+T26F	PREPARING	1
+term_code	phase	frozen	section_count	candidate_count	candidates_per_section	rooms
+T26F	PREPARING	1	4	8	A:3,B:1,C:2,D:2	E101:东区/NORMAL/40,E201:东区/LAB/40
+==== Day3 变体库重建完成 ====

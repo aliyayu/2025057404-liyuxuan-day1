@@ -1,0 +1,9 @@
+01-03A-four | db=scheduler_day03_four | folder=01 四班原始库 · 03A 两次最优 / 预算耗尽 / 恢复默认（scheduler_day03_four） | before(plan/item)=0/0 | after=3/12 | newmanExit=0
+03-boundary-four | db=scheduler_day03_four | folder=03 自建反例与边界 · maxNodes=0/1.0/6/7（scheduler_day03_four） | before(plan/item)=3/12 | after=4/16 | newmanExit=0
+04-permissions | db=scheduler_day03_four | folder=04 权限自测 · 教师 / 学生 / 匿名 / 缺 CSRF / 伪造 role（scheduler_day03_four） | before(plan/item)=4/16 | after=5/20 | newmanExit=0
+05-anonymous | db=scheduler_day03_four | folder=05 匿名访问（独立运行，全新 Cookie 会话；scheduler_day03_four） | before(plan/item)=5/20 | after=5/20 | newmanExit=0
+02-03B-infeasible | db=scheduler_day03_infeasible | folder=02 四班无解快照 · 03B D3-02 无解证据与预算对照（scheduler_day03_infeasible） | before(plan/item)=0/0 | after=0/0 | newmanExit=0
+06-lab39 | db=scheduler_day03_lab39 | folder=06 容量不足 39 座 · D3-04 ROOM_CAPACITY（scheduler_day03_lab39） | before(plan/item)=0/0 | after=0/0 | newmanExit=0
+07-travel | db=scheduler_day03_travel | folder=07 跨区通勤 20 分钟 · D3-04 TRAVEL_GAP（scheduler_day03_travel） | before(plan/item)=0/0 | after=0/0 | newmanExit=0
+08-boundary | db=scheduler_day03_boundary | folder=08 同校区边界 · D3-04 20 分钟不跨区（scheduler_day03_boundary） | before(plan/item)=0/0 | after=1/4 | newmanExit=0
+09-reordered | db=scheduler_day03_reordered | folder=09 调换输入顺序 · D3-01 倒序插入等价库（scheduler_day03_reordered） | before(plan/item)=0/0 | after=2/8 | newmanExit=0

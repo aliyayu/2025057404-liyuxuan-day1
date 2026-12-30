@@ -1,0 +1,47 @@
+newman
+
+Day03-排课求解与草稿落库
+
+□ 03 自建反例与边界 · maxNodes=0/1.0/6/7（scheduler_day03_four）
+└ 3.1 教务员获取 CSRF 令牌
+  GET http://127.0.0.1:18083/api/csrf [200 OK, 518B, 102ms]
+  √  教务员 GET /api/csrf 返回 200 并拿到 X-CSRF-TOKEN
+
+└ 3.2 自建反例 maxNodes=0：400 INVALID_FIELD，field=maxNodes（参数非法，先于数据库）
+  POST http://127.0.0.1:18083/api/terms/T26F/solve [400 Bad Request, 462B, 11ms]
+  √  3.2 maxNodes=0 返回 HTTP 400，code=INVALID_FIELD，field=maxNodes
+  √  3.2 maxNodes=0 不会进入求解或落库：响应没有 status/planId
+
+└ 3.3 自选参数边界 maxNodes=1.0（JSON 小数）：400 INVALID_FIELD，不截断成 1
+  POST http://127.0.0.1:18083/api/terms/T26F/solve [400 Bad Request, 462B, 9ms]
+  √  3.3 maxNodes=1.0 返回 HTTP 400（保留 JSON 原始数字类型，不截断为整数 1）
+
+└ 3.4 自选预算边界 maxNodes=6：200 BUDGET_EXHAUSTED，已找到 bestPenalty=4 但未证明最优，不写库
+  POST http://127.0.0.1:18083/api/terms/T26F/solve [200 OK, 445B, 34ms]
+  √  3.4 maxNodes=6 返回 HTTP 200 BUDGET_EXHAUSTED
+  √  3.4 maxNodes=6 已找到完整解 bestPenalty=4，访问 6 个节点但未证明最优
+
+└ 3.5 自选预算边界 maxNodes=7：恰好在最后一个必要节点用完预算仍 201 OPTIMAL，4 分并写草稿
+  POST http://127.0.0.1:18083/api/terms/T26F/solve [201 Created, 903B, 51ms]
+  √  3.5 maxNodes=7 恰好足够：HTTP 201 OPTIMAL，visitedNodes=7、prunedNodes=1、totalPenalty=4
+  √  3.5 maxNodes=7 草稿明细为最优课表 B=P1, C=P2, D=P2, A=P3
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                 5 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                 5 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                 8 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 597ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 915B (approx)                             │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 41ms [min: 9ms, max: 102ms, s.d.: 34ms] │
+└────────────────────────────────────────────────────────────────┘

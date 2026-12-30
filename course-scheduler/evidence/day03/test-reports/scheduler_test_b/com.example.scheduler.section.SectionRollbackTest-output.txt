@@ -1,0 +1,286 @@
+2026-12-30 13:59:32.131 INFO  [no-req] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.scheduler.SchedulerApplication for test class com.example.scheduler.section.SectionRollbackTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-30 13:59:32.175 INFO  [no-req] c.e.s.section.SectionRollbackTest - Starting SectionRollbackTest using Java 21.0.2 with PID 27540 (started by 32703 in D:\Project\02-后端开发\实训作业\2025057404-李雨轩-day3\course-scheduler)
+2026-12-30 13:59:32.175 INFO  [no-req] c.e.s.section.SectionRollbackTest - The following 1 profile is active: "test"
+2026-12-30 13:59:32.981 INFO  [no-req] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-30 13:59:33.020 INFO  [no-req] c.b.m.s.MybatisPlusApplicationContextAware - Register ApplicationContext instances org.springframework.web.context.support.GenericWebApplicationContext@7671922b
+2026-12-30 13:59:33.038 INFO  [no-req] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-30 13:59:33.038 INFO  [no-req] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-30 13:59:33.038 INFO  [no-req] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-30 13:59:33.049 INFO  [no-req] c.e.s.section.SectionRollbackTest - Started SectionRollbackTest in 0.915 seconds (process running for 33.068)
+2026-12-30 13:59:33.053 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Starting...
+2026-12-30 13:59:33.057 INFO  [no-req] com.zaxxer.hikari.pool.HikariPool - HikariPool-4 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1635e239
+2026-12-30 13:59:33.059 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Start completed.
+2026-12-30 13:59:33.591 DEBUG [req-62bcdb8f-0079] c.e.s.t.T.selectByCodeForUpdate - ==>  Preparing: SELECT * FROM term WHERE term_code = ? FOR UPDATE
+2026-12-30 13:59:33.592 DEBUG [req-62bcdb8f-0079] c.e.s.t.T.selectByCodeForUpdate - ==> Parameters: T26F(String)
+2026-12-30 13:59:33.593 DEBUG [req-62bcdb8f-0079] c.e.s.t.T.selectByCodeForUpdate - <==      Total: 1
+2026-12-30 13:59:33.594 DEBUG [req-62bcdb8f-0079] c.e.s.teacher.TeacherMapper.findByNo - ==>  Preparing: SELECT id, teacher_no AS teacherNo, name FROM teacher WHERE teacher_no = ?
+2026-12-30 13:59:33.594 DEBUG [req-62bcdb8f-0079] c.e.s.teacher.TeacherMapper.findByNo - ==> Parameters: T11(String)
+2026-12-30 13:59:33.595 DEBUG [req-62bcdb8f-0079] c.e.s.teacher.TeacherMapper.findByNo - <==      Total: 1
+2026-12-30 13:59:33.596 DEBUG [req-62bcdb8f-0079] c.e.s.s.SectionMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM section WHERE (term_id = ? AND code = ?)
+2026-12-30 13:59:33.596 DEBUG [req-62bcdb8f-0079] c.e.s.s.SectionMapper.selectCount - ==> Parameters: 2(Long), E05(String)
+2026-12-30 13:59:33.597 DEBUG [req-62bcdb8f-0079] c.e.s.s.SectionMapper.selectCount - <==      Total: 1
+2026-12-30 13:59:33.597 DEBUG [req-62bcdb8f-0079] c.e.s.s.SlotMapper.findByTermAndCode - ==>  Preparing: SELECT id, term_id AS termId, slot_code AS slotCode, day_of_week AS dayOfWeek, period_code AS periodCode, start_time AS startTime, end_time AS endTime FROM slot WHERE term_id = ? AND slot_code = ?
+2026-12-30 13:59:33.597 DEBUG [req-62bcdb8f-0079] c.e.s.s.SlotMapper.findByTermAndCode - ==> Parameters: 2(Long), FRI-P1(String)
+2026-12-30 13:59:33.598 DEBUG [req-62bcdb8f-0079] c.e.s.s.SlotMapper.findByTermAndCode - <==      Total: 1
+2026-12-30 13:59:33.598 DEBUG [req-62bcdb8f-0079] c.e.s.s.SlotMapper.findByTermAndCode - ==>  Preparing: SELECT id, term_id AS termId, slot_code AS slotCode, day_of_week AS dayOfWeek, period_code AS periodCode, start_time AS startTime, end_time AS endTime FROM slot WHERE term_id = ? AND slot_code = ?
+2026-12-30 13:59:33.598 DEBUG [req-62bcdb8f-0079] c.e.s.s.SlotMapper.findByTermAndCode - ==> Parameters: 2(Long), FRI-P2(String)
+2026-12-30 13:59:33.598 DEBUG [req-62bcdb8f-0079] c.e.s.s.SlotMapper.findByTermAndCode - <==      Total: 1
+2026-12-30 13:59:33.598 DEBUG [req-62bcdb8f-0079] c.e.s.section.SectionMapper.insert - ==>  Preparing: INSERT INTO section ( term_id, code, course_id, teacher_id, category, capacity, taken_count, room_type ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ? )
+2026-12-30 13:59:33.598 DEBUG [req-62bcdb8f-0079] c.e.s.section.SectionMapper.insert - ==> Parameters: 2(Long), E05(String), 4(Long), 11(Long), ELECTIVE(String), 30(Integer), 0(Integer), NORMAL(String)
+2026-12-30 13:59:33.600 DEBUG [req-62bcdb8f-0079] c.e.s.section.SectionMapper.insert - <==    Updates: 1
+[D1-03] 拦截 SectionSlotMapper.insert 第 1 次调用 parameter=com.example.scheduler.section.SectionSlot@71662b15
+2026-12-30 13:59:33.600 DEBUG [req-62bcdb8f-0079] c.e.s.s.SectionSlotMapper.insert - ==>  Preparing: INSERT INTO section_slot ( section_id, slot_id, penalty ) VALUES ( ?, ?, ? )
+2026-12-30 13:59:33.600 DEBUG [req-62bcdb8f-0079] c.e.s.s.SectionSlotMapper.insert - ==> Parameters: 20(Long), 17(Long), 0(Integer)
+2026-12-30 13:59:33.601 DEBUG [req-62bcdb8f-0079] c.e.s.s.SectionSlotMapper.insert - <==    Updates: 1
+[D1-03] 拦截 SectionSlotMapper.insert 第 2 次调用 parameter=com.example.scheduler.section.SectionSlot@6107b3cb
+2026-12-30 13:59:33.605 ERROR [req-62bcdb8f-0079] c.e.s.common.GlobalExceptionHandler - unexpected error requestId=req-62bcdb8f-0079 uri=/api/terms/T26F/sections
+org.mybatis.spring.MyBatisSystemException: 
+### Error updating database.  Cause: java.lang.IllegalStateException: INJECTED_FAULT: 第二条候选写入失败
+### Cause: java.lang.IllegalStateException: INJECTED_FAULT: 第二条候选写入失败
+	at org.mybatis.spring.MyBatisExceptionTranslator.translateExceptionIfPossible(MyBatisExceptionTranslator.java:101)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:347)
+	at jdk.proxy2/jdk.proxy2.$Proxy93.insert(Unknown Source)
+	at org.mybatis.spring.SqlSessionTemplate.insert(SqlSessionTemplate.java:224)
+	at com.baomidou.mybatisplus.core.override.MybatisMapperMethod.execute(MybatisMapperMethod.java:81)
+	at com.baomidou.mybatisplus.core.override.MybatisMapperProxy$PlainMethodInvoker.invoke(MybatisMapperProxy.java:156)
+	at com.baomidou.mybatisplus.core.override.MybatisMapperProxy.invoke(MybatisMapperProxy.java:93)
+	at jdk.proxy2/jdk.proxy2.$Proxy101.insert(Unknown Source)
+	at com.example.scheduler.section.SectionService.createSection(SectionService.java:181)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at com.example.scheduler.section.SectionService$$SpringCGLIB$$0.createSection(<generated>)
+	at com.example.scheduler.section.SectionController.create(SectionController.java:33)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:165)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:370)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:125)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:119)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.authentication.www.BasicAuthenticationFilter.doFilterInternal(BasicAuthenticationFilter.java:213)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.csrf.CsrfFilter.doFilterInternal(CsrfFilter.java:134)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:319)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$4(HandlerMappingIntrospector.java:267)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:240)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at com.example.scheduler.common.RequestIdFilter.doFilterInternal(RequestIdFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:201)
+	at com.example.scheduler.section.SectionRollbackTest.secondCandidateInsertFailsAndRollsBackWholeTransaction(SectionRollbackTest.java:85)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: org.apache.ibatis.exceptions.PersistenceException: 
+### Error updating database.  Cause: java.lang.IllegalStateException: INJECTED_FAULT: 第二条候选写入失败
+### Cause: java.lang.IllegalStateException: INJECTED_FAULT: 第二条候选写入失败
+	at org.apache.ibatis.exceptions.ExceptionFactory.wrapException(ExceptionFactory.java:30)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.update(DefaultSqlSession.java:199)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.insert(DefaultSqlSession.java:184)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:333)
+	... 182 common frames omitted
+Caused by: java.lang.IllegalStateException: INJECTED_FAULT: 第二条候选写入失败
+	at com.example.scheduler.section.SectionRollbackTest$CandidateFaultInterceptor.intercept(SectionRollbackTest.java:175)
+	at org.apache.ibatis.plugin.Plugin.invoke(Plugin.java:59)
+	at jdk.proxy2/jdk.proxy2.$Proxy161.update(Unknown Source)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.update(DefaultSqlSession.java:197)
+	... 186 common frames omitted
+2026-12-30 13:59:33.611 INFO  [req-62bcdb8f-0079] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=500 costMs=159
+[D1-03] 注入故障后请求 requestId=req-62bcdb8f-0079 status=500 body={"code":"INTERNAL_ERROR","message":"服务器内部错误：\r\n### Error updating database.  Cause: java.lang.IllegalStateException: INJECTED_FAULT: 第二条候选写入失败\r\n### Cause: java.lang.IllegalStateException: INJECTED_FAULT: 第二条候选写入失败","requestId":"req-62bcdb8f-0079"}
+[D1-03] SectionSlotMapper.insert 调用次数（第 2 次抛出 INJECTED_FAULT）=2
+[D1-03] 独立连接核对 database=scheduler_test_b section=12 section_slot=13 e05=0
+2026-12-30 13:59:33.686 DEBUG [req-a0d2b48c-0080] c.e.s.t.T.selectByCodeForUpdate - ==>  Preparing: SELECT * FROM term WHERE term_code = ? FOR UPDATE
+2026-12-30 13:59:33.686 DEBUG [req-a0d2b48c-0080] c.e.s.t.T.selectByCodeForUpdate - ==> Parameters: T26F(String)
+2026-12-30 13:59:33.687 DEBUG [req-a0d2b48c-0080] c.e.s.t.T.selectByCodeForUpdate - <==      Total: 1
+2026-12-30 13:59:33.688 DEBUG [req-a0d2b48c-0080] c.e.s.teacher.TeacherMapper.findByNo - ==>  Preparing: SELECT id, teacher_no AS teacherNo, name FROM teacher WHERE teacher_no = ?
+2026-12-30 13:59:33.688 DEBUG [req-a0d2b48c-0080] c.e.s.teacher.TeacherMapper.findByNo - ==> Parameters: T11(String)
+2026-12-30 13:59:33.688 DEBUG [req-a0d2b48c-0080] c.e.s.teacher.TeacherMapper.findByNo - <==      Total: 1
+2026-12-30 13:59:33.688 DEBUG [req-a0d2b48c-0080] c.e.s.s.SectionMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM section WHERE (term_id = ? AND code = ?)
+2026-12-30 13:59:33.689 DEBUG [req-a0d2b48c-0080] c.e.s.s.SectionMapper.selectCount - ==> Parameters: 2(Long), E05(String)
+2026-12-30 13:59:33.689 DEBUG [req-a0d2b48c-0080] c.e.s.s.SectionMapper.selectCount - <==      Total: 1
+2026-12-30 13:59:33.689 DEBUG [req-a0d2b48c-0080] c.e.s.s.SlotMapper.findByTermAndCode - ==>  Preparing: SELECT id, term_id AS termId, slot_code AS slotCode, day_of_week AS dayOfWeek, period_code AS periodCode, start_time AS startTime, end_time AS endTime FROM slot WHERE term_id = ? AND slot_code = ?
+2026-12-30 13:59:33.689 DEBUG [req-a0d2b48c-0080] c.e.s.s.SlotMapper.findByTermAndCode - ==> Parameters: 2(Long), FRI-P1(String)
+2026-12-30 13:59:33.690 DEBUG [req-a0d2b48c-0080] c.e.s.s.SlotMapper.findByTermAndCode - <==      Total: 1
+2026-12-30 13:59:33.690 DEBUG [req-a0d2b48c-0080] c.e.s.s.SlotMapper.findByTermAndCode - ==>  Preparing: SELECT id, term_id AS termId, slot_code AS slotCode, day_of_week AS dayOfWeek, period_code AS periodCode, start_time AS startTime, end_time AS endTime FROM slot WHERE term_id = ? AND slot_code = ?
+2026-12-30 13:59:33.690 DEBUG [req-a0d2b48c-0080] c.e.s.s.SlotMapper.findByTermAndCode - ==> Parameters: 2(Long), FRI-P2(String)
+2026-12-30 13:59:33.691 DEBUG [req-a0d2b48c-0080] c.e.s.s.SlotMapper.findByTermAndCode - <==      Total: 1
+2026-12-30 13:59:33.691 DEBUG [req-a0d2b48c-0080] c.e.s.section.SectionMapper.insert - ==>  Preparing: INSERT INTO section ( term_id, code, course_id, teacher_id, category, capacity, taken_count, room_type ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ? )
+2026-12-30 13:59:33.691 DEBUG [req-a0d2b48c-0080] c.e.s.section.SectionMapper.insert - ==> Parameters: 2(Long), E05(String), 4(Long), 11(Long), ELECTIVE(String), 30(Integer), 0(Integer), NORMAL(String)
+2026-12-30 13:59:33.692 DEBUG [req-a0d2b48c-0080] c.e.s.section.SectionMapper.insert - <==    Updates: 1
+2026-12-30 13:59:33.692 DEBUG [req-a0d2b48c-0080] c.e.s.s.SectionSlotMapper.insert - ==>  Preparing: INSERT INTO section_slot ( section_id, slot_id, penalty ) VALUES ( ?, ?, ? )
+2026-12-30 13:59:33.692 DEBUG [req-a0d2b48c-0080] c.e.s.s.SectionSlotMapper.insert - ==> Parameters: 21(Long), 17(Long), 0(Integer)
+2026-12-30 13:59:33.693 DEBUG [req-a0d2b48c-0080] c.e.s.s.SectionSlotMapper.insert - <==    Updates: 1
+2026-12-30 13:59:33.693 DEBUG [req-a0d2b48c-0080] c.e.s.s.SectionSlotMapper.insert - ==>  Preparing: INSERT INTO section_slot ( section_id, slot_id, penalty ) VALUES ( ?, ?, ? )
+2026-12-30 13:59:33.693 DEBUG [req-a0d2b48c-0080] c.e.s.s.SectionSlotMapper.insert - ==> Parameters: 21(Long), 18(Long), 2(Integer)
+2026-12-30 13:59:33.693 DEBUG [req-a0d2b48c-0080] c.e.s.s.SectionSlotMapper.insert - <==    Updates: 1
+2026-12-30 13:59:33.693 INFO  [req-a0d2b48c-0080] c.e.scheduler.section.SectionService - section created term=T26F sectionId=21 code=E05 candidates=2
+2026-12-30 13:59:33.694 DEBUG [req-a0d2b48c-0080] c.e.s.teacher.TeacherMapper.findById - ==>  Preparing: SELECT id, teacher_no AS teacherNo, name FROM teacher WHERE id = ?
+2026-12-30 13:59:33.694 DEBUG [req-a0d2b48c-0080] c.e.s.teacher.TeacherMapper.findById - ==> Parameters: 11(Long)
+2026-12-30 13:59:33.695 DEBUG [req-a0d2b48c-0080] c.e.s.teacher.TeacherMapper.findById - <==      Total: 1
+2026-12-30 13:59:33.695 DEBUG [req-a0d2b48c-0080] c.e.s.s.S.findCandidatesBySectionId - ==>  Preparing: SELECT ss.slot_id AS slotId, sl.slot_code AS slotCode, sl.day_of_week AS dayOfWeek, sl.period_code AS periodCode, DATE_FORMAT(sl.start_time, '%H:%i') AS startTime, DATE_FORMAT(sl.end_time, '%H:%i') AS endTime, ss.penalty AS penalty FROM section_slot ss JOIN slot sl ON sl.id = ss.slot_id WHERE ss.section_id = ? ORDER BY sl.day_of_week, sl.start_time, sl.slot_code
+2026-12-30 13:59:33.695 DEBUG [req-a0d2b48c-0080] c.e.s.s.S.findCandidatesBySectionId - ==> Parameters: 21(Long)
+2026-12-30 13:59:33.695 DEBUG [req-a0d2b48c-0080] c.e.s.s.S.findCandidatesBySectionId - <==      Total: 2
+2026-12-30 13:59:33.703 INFO  [req-a0d2b48c-0080] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=201 costMs=77
+[D1-03] 关闭故障后重试 requestId=req-a0d2b48c-0080 status=201 sectionId=21

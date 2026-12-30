@@ -1,0 +1,69 @@
+[D3-03][reverse-budget5] INIT term=T26F sections=4 placements=8 maxNodes=5 strategy=FEWEST_PLACEMENTS_FIRST
+[D3-03][reverse-budget5] ORDER [B, C, D, A] minPenaltySuffix=[0, 0, 0, 0, 0]
+[D3-03][reverse-budget5] node=2 ENTER section=B slot=MON-P1 room=E201 +penalty=0 currentPenalty=0 working=1 teacherUse={T01=1} roomUse={E201=1} cohortUse={G02=1}
+[D3-03][reverse-budget5] node=3 ENTER section=C slot=MON-P3 room=E201 +penalty=5 currentPenalty=5 working=2 teacherUse={T01=1, T02=1} roomUse={E201=2} cohortUse={G02=1, G01=1}
+[D3-03][reverse-budget5] node=4 ENTER section=D slot=MON-P3 room=E101 +penalty=1 currentPenalty=6 working=3 teacherUse={T01=1, T02=1, T03=1} roomUse={E201=2, E101=1} cohortUse={G02=2, G01=1}
+[D3-03][reverse-budget5] node=4 REJECT section=A slot=MON-P3 room=E101 codes=[COHORT_OVERLAP, ROOM_OVERLAP]
+[D3-03][reverse-budget5] node=5 ENTER section=A slot=MON-P2 room=E101 +penalty=1 currentPenalty=7 working=4 teacherUse={T01=2, T02=1, T03=1} roomUse={E201=2, E101=2} cohortUse={G02=2, G01=2}
+[D3-03][reverse-budget5] node=5 COMPLETE penalty=7 -> newBest=7 (foundAtNode=5)
+[D3-03][reverse-budget5] node=4 UNDO section=A fromNode=5 currentPenalty=6 workingSize=3 teacherUse={T01=1, T02=1, T03=1} roomUse={E201=2, E101=1}
+[D3-03][reverse-budget5] node=4 REJECT section=A slot=MON-P1 room=E101 codes=[TEACHER_OVERLAP]
+[D3-03][reverse-budget5] node=3 UNDO section=D fromNode=4 currentPenalty=5 workingSize=2 teacherUse={T01=1, T02=1} roomUse={E201=2}
+[D3-03][reverse-budget5] node=3 BUDGET_EXHAUSTED beforeChild section=D slot=MON-P2 room=E101 visitedNodes=5 maxNodes=5
+[D3-03][reverse-budget5] node=2 UNDO section=C fromNode=3 currentPenalty=0 workingSize=1 teacherUse={T01=1} roomUse={E201=1}
+[D3-03][reverse-budget5] node=1 UNDO section=B fromNode=2 currentPenalty=0 workingSize=0 teacherUse={} roomUse={}
+[D3-03][reverse-budget5] RESULT status=BUDGET_EXHAUSTED bestPenalty=7 visitedNodes=5 prunedNodes=0
+[D3-03][budget-boundary-reversed] status=BUDGET_EXHAUSTED bestPenalty=7 visitedNodes=5 prunedNodes=0
+[D3-04][boundary-same-campus] status=OPTIMAL bestPenalty=7 visitedNodes=5 prunedNodes=0 items=[A=MON-P2/E101(1), B=MON-P1/E201(0), C=MON-P3/E201(5), D=MON-P3/E101(1)]
+[D3-optional][order-compare] fewestFirst visited=7 pruned=1; codeOrder visited=10 pruned=0
+[D3-02][trace] INIT term=T26F sections=4 placements=6 maxNodes=100000 strategy=FEWEST_PLACEMENTS_FIRST
+[D3-02][trace] ORDER [B, C, D, A] minPenaltySuffix=[1, 1, 1, 0, 0]
+[D3-02][trace] node=2 ENTER section=B slot=MON-P1 room=E201 +penalty=0 currentPenalty=0 working=1 teacherUse={T01=1} roomUse={E201=1} cohortUse={G02=1}
+[D3-02][trace] node=3 ENTER section=C slot=MON-P2 room=E201 +penalty=0 currentPenalty=0 working=2 teacherUse={T01=1, T02=1} roomUse={E201=2} cohortUse={G02=1, G01=1}
+[D3-02][trace] node=4 ENTER section=D slot=MON-P3 room=E101 +penalty=1 currentPenalty=1 working=3 teacherUse={T01=1, T02=1, T03=1} roomUse={E201=2, E101=1} cohortUse={G02=2, G01=1}
+[D3-02][trace] node=4 REJECT section=A slot=MON-P1 room=E101 codes=[TEACHER_OVERLAP]
+[D3-02][trace] node=4 REJECT section=A slot=MON-P2 room=E101 codes=[COHORT_OVERLAP]
+[D3-02][trace] node=4 REJECT section=A slot=MON-P3 room=E101 codes=[ROOM_OVERLAP]
+[D3-02][trace] node=4 DEAD-END section=A candidates=3 conflictsRecorded=3
+[D3-02][trace] node=3 UNDO section=D fromNode=4 currentPenalty=0 workingSize=2 teacherUse={T01=1, T02=1} roomUse={E201=2}
+[D3-02][trace] node=2 UNDO section=C fromNode=3 currentPenalty=0 workingSize=1 teacherUse={T01=1} roomUse={E201=1}
+[D3-02][trace] node=1 UNDO section=B fromNode=2 currentPenalty=0 workingSize=0 teacherUse={} roomUse={}
+[D3-02][trace] RESULT status=INFEASIBLE visitedNodes=4 prunedNodes=0 conflicts=3
+[D3-02][infeasible] conflicts=[ConflictReport[sectionCode=A, slotCode=MON-P1, roomCode=E101, code=TEACHER_OVERLAP, otherSections=[B], resource=T01, actual=null, required=null], ConflictReport[sectionCode=A, slotCode=MON-P2, roomCode=E101, code=COHORT_OVERLAP, otherSections=[C], resource=G01, actual=null, required=null], ConflictReport[sectionCode=A, slotCode=MON-P3, roomCode=E101, code=ROOM_OVERLAP, otherSections=[D], resource=E101, actual=null, required=null]]
+[D3-01][variant A.P3=8] status=OPTIMAL bestPenalty=7 visitedNodes=10 prunedNodes=0 items=[A=MON-P2/E101(1), B=MON-P1/E201(0), C=MON-P3/E201(5), D=MON-P3/E101(1)]
+[D3-01][reversed] status=OPTIMAL bestPenalty=4 visitedNodes=10 prunedNodes=0 items=[A=MON-P3/E101(4), B=MON-P1/E201(0), C=MON-P2/E201(0), D=MON-P2/E101(0)]
+[D3-04][lab39] placements={A=3, B=0, C=0, D=2} conflicts=[ConflictReport[sectionCode=B, slotCode=MON-P1, roomCode=E101, code=ROOM_TYPE, otherSections=[], resource=E101, actual=NORMAL, required=LAB], ConflictReport[sectionCode=B, slotCode=MON-P1, roomCode=E201, code=ROOM_CAPACITY, otherSections=[], resource=E201, actual=39, required=40], ConflictReport[sectionCode=C, slotCode=MON-P2, roomCode=E101, code=ROOM_TYPE, otherSections=[], resource=E101, actual=NORMAL, required=LAB], ConflictReport[sectionCode=C, slotCode=MON-P2, roomCode=E201, code=ROOM_CAPACITY, otherSections=[], resource=E201, actual=39, required=40], ConflictReport[sectionCode=C, slotCode=MON-P3, roomCode=E101, code=ROOM_TYPE, otherSections=[], resource=E101, actual=NORMAL, required=LAB], ConflictReport[sectionCode=C, slotCode=MON-P3, roomCode=E201, code=ROOM_CAPACITY, otherSections=[], resource=E201, actual=39, required=40]]
+[D3-03][maxNodes=1] status=BUDGET_EXHAUSTED bestPenalty=null visitedNodes=1 prunedNodes=0
+[D3-03][budget-boundary] maxNodes=7 -> OPTIMAL best=4 visited=7 pruned=1; maxNodes=6 -> BUDGET_EXHAUSTED best=4 visited=6 pruned=0
+[D3-01][trace] INIT term=T26F sections=4 placements=8 maxNodes=100000 strategy=FEWEST_PLACEMENTS_FIRST
+[D3-01][trace] ORDER [B, C, D, A] minPenaltySuffix=[0, 0, 0, 0, 0]
+[D3-01][trace] node=2 ENTER section=B slot=MON-P1 room=E201 +penalty=0 currentPenalty=0 working=1 teacherUse={T01=1} roomUse={E201=1} cohortUse={G02=1}
+[D3-01][trace] node=3 ENTER section=C slot=MON-P2 room=E201 +penalty=0 currentPenalty=0 working=2 teacherUse={T01=1, T02=1} roomUse={E201=2} cohortUse={G02=1, G01=1}
+[D3-01][trace] node=4 ENTER section=D slot=MON-P2 room=E101 +penalty=0 currentPenalty=0 working=3 teacherUse={T01=1, T02=1, T03=1} roomUse={E201=2, E101=1} cohortUse={G02=2, G01=1}
+[D3-01][trace] node=4 REJECT section=A slot=MON-P1 room=E101 codes=[TEACHER_OVERLAP]
+[D3-01][trace] node=4 REJECT section=A slot=MON-P2 room=E101 codes=[COHORT_OVERLAP, ROOM_OVERLAP]
+[D3-01][trace] node=5 ENTER section=A slot=MON-P3 room=E101 +penalty=4 currentPenalty=4 working=4 teacherUse={T01=2, T02=1, T03=1} roomUse={E201=2, E101=2} cohortUse={G02=2, G01=2}
+[D3-01][trace] node=5 COMPLETE penalty=4 -> newBest=4 (foundAtNode=5)
+[D3-01][trace] node=4 UNDO section=A fromNode=5 currentPenalty=0 workingSize=3 teacherUse={T01=1, T02=1, T03=1} roomUse={E201=2, E101=1}
+[D3-01][trace] node=3 UNDO section=D fromNode=4 currentPenalty=0 workingSize=2 teacherUse={T01=1, T02=1} roomUse={E201=2}
+[D3-01][trace] node=6 ENTER section=D slot=MON-P3 room=E101 +penalty=1 currentPenalty=1 working=3 teacherUse={T01=1, T02=1, T03=1} roomUse={E201=2, E101=1} cohortUse={G02=2, G01=1}
+[D3-01][trace] node=6 REJECT section=A slot=MON-P1 room=E101 codes=[TEACHER_OVERLAP]
+[D3-01][trace] node=6 REJECT section=A slot=MON-P2 room=E101 codes=[COHORT_OVERLAP]
+[D3-01][trace] node=6 REJECT section=A slot=MON-P3 room=E101 codes=[ROOM_OVERLAP]
+[D3-01][trace] node=6 DEAD-END section=A candidates=3 conflictsRecorded=3
+[D3-01][trace] node=3 UNDO section=D fromNode=6 currentPenalty=0 workingSize=2 teacherUse={T01=1, T02=1} roomUse={E201=2}
+[D3-01][trace] node=2 UNDO section=C fromNode=3 currentPenalty=0 workingSize=1 teacherUse={T01=1} roomUse={E201=1}
+[D3-01][trace] node=7 ENTER section=C slot=MON-P3 room=E201 +penalty=5 currentPenalty=5 working=2 teacherUse={T01=1, T02=1} roomUse={E201=2} cohortUse={G02=1, G01=1}
+[D3-01][trace] node=7 PRUNE depth=2 currentPenalty=5 lowerBound=5 bestPenalty=4 (prunedNodes=1)
+[D3-01][trace] node=2 UNDO section=C fromNode=7 currentPenalty=0 workingSize=1 teacherUse={T01=1} roomUse={E201=1}
+[D3-01][trace] node=1 UNDO section=B fromNode=2 currentPenalty=0 workingSize=0 teacherUse={} roomUse={}
+[D3-01][trace] RESULT status=OPTIMAL bestPenalty=4 firstFoundAtNode=5 visitedNodes=7 prunedNodes=1
+[D3-01][original] status=OPTIMAL bestPenalty=4 visitedNodes=7 prunedNodes=1 items=[A=MON-P3/E101(4), B=MON-P1/E201(0), C=MON-P2/E201(0), D=MON-P2/E101(0)]
+[D3-04][travel] INIT term=T26F sections=4 placements=6 maxNodes=100000 strategy=FEWEST_PLACEMENTS_FIRST
+[D3-04][travel] ORDER [A, B, C, D] minPenaltySuffix=[1, 0, 0, 0, 0]
+[D3-04][travel] node=2 ENTER section=A slot=MON-P2 room=E101 +penalty=1 currentPenalty=1 working=1 teacherUse={T01=1} roomUse={E101=1} cohortUse={G01=1}
+[D3-04][travel] node=2 REJECT section=B slot=MON-P1 room=E201 codes=[TRAVEL_GAP]
+[D3-04][travel] node=2 DEAD-END section=B candidates=1 conflictsRecorded=1
+[D3-04][travel] node=1 UNDO section=A fromNode=2 currentPenalty=0 workingSize=0 teacherUse={} roomUse={}
+[D3-04][travel] RESULT status=INFEASIBLE visitedNodes=2 prunedNodes=0 conflicts=1
+[D3-04][travel] conflicts=[ConflictReport[sectionCode=B, slotCode=MON-P1, roomCode=E201, code=TRAVEL_GAP, otherSections=[A], resource=T01, actual=20, required=30]]

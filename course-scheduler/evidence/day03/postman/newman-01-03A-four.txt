@@ -1,0 +1,53 @@
+newman
+
+Day03-排课求解与草稿落库
+
+□ 01 四班原始库 · 03A 两次最优 / 预算耗尽 / 恢复默认（scheduler_day03_four）
+└ 1.1 教务员获取 CSRF 令牌
+  GET http://127.0.0.1:18083/api/csrf [200 OK, 518B, 208ms]
+  √  教务员 GET /api/csrf 返回 200 并拿到 X-CSRF-TOKEN
+
+└ 1.2 [03A-①] 首次求解 {}：201 OPTIMAL，totalPenalty=4，items=4，暂存首个 planId 与明细
+  POST http://127.0.0.1:18083/api/terms/T26F/solve [201 Created, 903B, 691ms]
+  √  1.2 03A-① 首次求解 HTTP 201 且 status=OPTIMAL
+  √  1.2 03A-① 首次求解 visitedNodes=7、prunedNodes=1、bestPenalty=totalPenalty=4
+  √  1.2 03A-① 首次求解 planId 为正整数、items 4 项且三段主键齐全；暂存 planId 与明细
+  √  1.2 03A-① 首次求解明细：A=MON-P3/E101(4), B=MON-P1/E201(0), C=MON-P2/E201(0), D=MON-P2/E101(0)
+
+└ 1.3 [03A-②] 第二次求解 {}：201 OPTIMAL，planId 与首次不同，明细与首次完全一致
+  POST http://127.0.0.1:18083/api/terms/T26F/solve [201 Created, 903B, 60ms]
+  √  1.3 03A-② 第二次求解 HTTP 201 OPTIMAL、totalPenalty=4、节点计数 7/1
+  √  1.3 03A-② 第二次求解生成不同的 planId（独立版本）
+  √  1.3 03A-② 第二次求解按教学班排序的明细与首次完全一致（忽略自增主键）
+
+└ 1.4 [03A-③ D3-03] 只减小预算 {"maxNodes":1}：200 BUDGET_EXHAUSTED，visitedNodes=1，bestPenalty=null，无 planId
+  POST http://127.0.0.1:18083/api/terms/T26F/solve [200 OK, 448B, 40ms]
+  √  1.4 D3-03 maxNodes=1 返回 HTTP 200 且 status=BUDGET_EXHAUSTED
+  √  1.4 D3-03 maxNodes=1 仅访问根节点 visitedNodes=1、prunedNodes=0、bestPenalty 为空
+  √  1.4 D3-03 预算耗尽不生成草稿：响应没有 planId/totalPenalty/items
+
+└ 1.5 [03A-④] 恢复默认预算 {}：201 OPTIMAL 4 分，额外成功单独记录（第三次不同 planId）
+  POST http://127.0.0.1:18083/api/terms/T26F/solve [201 Created, 903B, 53ms]
+  √  1.5 恢复默认预算 HTTP 201 OPTIMAL、totalPenalty=4、bestPenalty=4
+  √  1.5 恢复默认预算生成新的 planId（不同于前两次）且明细与首次一致
+  √  1.5 恢复默认预算不再返回 BUDGET_EXHAUSTED
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                  5 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                  5 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  0 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                 14 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 1464ms                                        │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 1.75kB (approx)                              │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 210ms [min: 40ms, max: 691ms, s.d.: 247ms] │
+└───────────────────────────────────────────────────────────────────┘

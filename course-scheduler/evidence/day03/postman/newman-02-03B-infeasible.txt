@@ -1,0 +1,42 @@
+newman
+
+Day03-排课求解与草稿落库
+
+□ 02 四班无解快照 · 03B D3-02 无解证据与预算对照（scheduler_day03_infeasible）
+└ 2.1 教务员获取 CSRF 令牌
+  GET http://127.0.0.1:18083/api/csrf [200 OK, 518B, 214ms]
+  √  教务员 GET /api/csrf 返回 200 并拿到 X-CSRF-TOKEN
+
+└ 2.2 [03B] 无解快照（C 仅 P2、D 仅 P3）{}：422 INFEASIBLE，冲突证据指出 A 三个位置分别被 B/C/D 挡住
+  POST http://127.0.0.1:18083/api/terms/T26F/solve [422 Unprocessable Entity (WebDAV) (RFC 4918), 1.01kB, 674ms]
+  √  2.2 03B 无解返回 HTTP 422 且 status=INFEASIBLE
+  √  2.2 03B 无解返回 code=SOLVE_INFEASIBLE、message、requestId 且与响应头一致
+  √  2.2 03B 无解 visitedNodes=4、prunedNodes=0、bestPenalty=null、无 planId/items
+  √  2.2 03B conflicts 恰好 3 条：A P1 撞 B 教师 T01（TEACHER_OVERLAP）
+  √  2.2 03B conflicts：A P2 撞 C 行政班 G01（COHORT_OVERLAP）
+  √  2.2 03B conflicts：A P3 撞 D 普通教室 E101（ROOM_OVERLAP）
+
+└ 2.3 同一无解快照只给 {"maxNodes":1}：200 BUDGET_EXHAUSTED（预算耗尽尚未判定，不等于已证明无解）
+  POST http://127.0.0.1:18083/api/terms/T26F/solve [200 OK, 448B, 50ms]
+  √  2.3 maxNodes=1 在无解快照上返回 HTTP 200 BUDGET_EXHAUSTED（不是 422 INFEASIBLE）
+  √  2.3 预算耗尽只访问根节点 1 个，bestPenalty=null，没有 conflicts 无解证据与 planId
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                  3 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                  3 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  0 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                  9 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 1140ms                                        │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 758B (approx)                                │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 312ms [min: 50ms, max: 674ms, s.d.: 264ms] │
+└───────────────────────────────────────────────────────────────────┘

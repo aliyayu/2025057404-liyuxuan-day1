@@ -1,0 +1,48 @@
+2026-12-30 13:59:16.797 INFO  [no-req] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.scheduler.section.SectionConcurrencyTest]: SectionConcurrencyTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-30 13:59:16.835 INFO  [no-req] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.scheduler.SchedulerApplication for test class com.example.scheduler.section.SectionConcurrencyTest
+2026-12-30 13:59:17.349 DEBUG [req-7a29b338-0020] c.e.s.t.T.selectByCodeForUpdate - ==>  Preparing: SELECT * FROM term WHERE term_code = ? FOR UPDATE
+2026-12-30 13:59:17.349 DEBUG [req-11911807-0019] c.e.s.t.T.selectByCodeForUpdate - ==>  Preparing: SELECT * FROM term WHERE term_code = ? FOR UPDATE
+2026-12-30 13:59:17.349 DEBUG [req-7a29b338-0020] c.e.s.t.T.selectByCodeForUpdate - ==> Parameters: T26F(String)
+2026-12-30 13:59:17.349 DEBUG [req-11911807-0019] c.e.s.t.T.selectByCodeForUpdate - ==> Parameters: T26F(String)
+2026-12-30 13:59:17.350 DEBUG [req-11911807-0019] c.e.s.t.T.selectByCodeForUpdate - <==      Total: 1
+2026-12-30 13:59:17.352 DEBUG [req-11911807-0019] c.e.s.teacher.TeacherMapper.findByNo - ==>  Preparing: SELECT id, teacher_no AS teacherNo, name FROM teacher WHERE teacher_no = ?
+2026-12-30 13:59:17.352 DEBUG [req-11911807-0019] c.e.s.teacher.TeacherMapper.findByNo - ==> Parameters: T11(String)
+2026-12-30 13:59:17.353 DEBUG [req-11911807-0019] c.e.s.teacher.TeacherMapper.findByNo - <==      Total: 1
+2026-12-30 13:59:17.355 DEBUG [req-11911807-0019] c.e.s.s.SectionMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM section WHERE (term_id = ? AND code = ?)
+2026-12-30 13:59:17.355 DEBUG [req-11911807-0019] c.e.s.s.SectionMapper.selectCount - ==> Parameters: 2(Long), E05(String)
+2026-12-30 13:59:17.356 DEBUG [req-11911807-0019] c.e.s.s.SectionMapper.selectCount - <==      Total: 1
+2026-12-30 13:59:17.356 DEBUG [req-11911807-0019] c.e.s.s.SlotMapper.findByTermAndCode - ==>  Preparing: SELECT id, term_id AS termId, slot_code AS slotCode, day_of_week AS dayOfWeek, period_code AS periodCode, start_time AS startTime, end_time AS endTime FROM slot WHERE term_id = ? AND slot_code = ?
+2026-12-30 13:59:17.357 DEBUG [req-11911807-0019] c.e.s.s.SlotMapper.findByTermAndCode - ==> Parameters: 2(Long), FRI-P1(String)
+2026-12-30 13:59:17.359 DEBUG [req-11911807-0019] c.e.s.s.SlotMapper.findByTermAndCode - <==      Total: 1
+2026-12-30 13:59:17.360 DEBUG [req-11911807-0019] c.e.s.s.SlotMapper.findByTermAndCode - ==>  Preparing: SELECT id, term_id AS termId, slot_code AS slotCode, day_of_week AS dayOfWeek, period_code AS periodCode, start_time AS startTime, end_time AS endTime FROM slot WHERE term_id = ? AND slot_code = ?
+2026-12-30 13:59:17.360 DEBUG [req-11911807-0019] c.e.s.s.SlotMapper.findByTermAndCode - ==> Parameters: 2(Long), FRI-P2(String)
+2026-12-30 13:59:17.360 DEBUG [req-11911807-0019] c.e.s.s.SlotMapper.findByTermAndCode - <==      Total: 1
+2026-12-30 13:59:17.365 DEBUG [req-11911807-0019] c.e.s.section.SectionMapper.insert - ==>  Preparing: INSERT INTO section ( term_id, code, course_id, teacher_id, category, capacity, taken_count, room_type ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ? )
+2026-12-30 13:59:17.367 DEBUG [req-11911807-0019] c.e.s.section.SectionMapper.insert - ==> Parameters: 2(Long), E05(String), 4(Long), 11(Long), ELECTIVE(String), 30(Integer), 0(Integer), NORMAL(String)
+2026-12-30 13:59:17.368 DEBUG [req-11911807-0019] c.e.s.section.SectionMapper.insert - <==    Updates: 1
+2026-12-30 13:59:17.372 DEBUG [req-11911807-0019] c.e.s.s.SectionSlotMapper.insert - ==>  Preparing: INSERT INTO section_slot ( section_id, slot_id, penalty ) VALUES ( ?, ?, ? )
+2026-12-30 13:59:17.373 DEBUG [req-11911807-0019] c.e.s.s.SectionSlotMapper.insert - ==> Parameters: 20(Long), 17(Long), 0(Integer)
+2026-12-30 13:59:17.374 DEBUG [req-11911807-0019] c.e.s.s.SectionSlotMapper.insert - <==    Updates: 1
+2026-12-30 13:59:17.375 DEBUG [req-11911807-0019] c.e.s.s.SectionSlotMapper.insert - ==>  Preparing: INSERT INTO section_slot ( section_id, slot_id, penalty ) VALUES ( ?, ?, ? )
+2026-12-30 13:59:17.375 DEBUG [req-11911807-0019] c.e.s.s.SectionSlotMapper.insert - ==> Parameters: 20(Long), 18(Long), 2(Integer)
+2026-12-30 13:59:17.375 DEBUG [req-11911807-0019] c.e.s.s.SectionSlotMapper.insert - <==    Updates: 1
+2026-12-30 13:59:17.376 INFO  [req-11911807-0019] c.e.scheduler.section.SectionService - section created term=T26F sectionId=20 code=E05 candidates=2
+2026-12-30 13:59:17.377 DEBUG [req-11911807-0019] c.e.s.teacher.TeacherMapper.findById - ==>  Preparing: SELECT id, teacher_no AS teacherNo, name FROM teacher WHERE id = ?
+2026-12-30 13:59:17.377 DEBUG [req-11911807-0019] c.e.s.teacher.TeacherMapper.findById - ==> Parameters: 11(Long)
+2026-12-30 13:59:17.377 DEBUG [req-11911807-0019] c.e.s.teacher.TeacherMapper.findById - <==      Total: 1
+2026-12-30 13:59:17.378 DEBUG [req-11911807-0019] c.e.s.s.S.findCandidatesBySectionId - ==>  Preparing: SELECT ss.slot_id AS slotId, sl.slot_code AS slotCode, sl.day_of_week AS dayOfWeek, sl.period_code AS periodCode, DATE_FORMAT(sl.start_time, '%H:%i') AS startTime, DATE_FORMAT(sl.end_time, '%H:%i') AS endTime, ss.penalty AS penalty FROM section_slot ss JOIN slot sl ON sl.id = ss.slot_id WHERE ss.section_id = ? ORDER BY sl.day_of_week, sl.start_time, sl.slot_code
+2026-12-30 13:59:17.378 DEBUG [req-11911807-0019] c.e.s.s.S.findCandidatesBySectionId - ==> Parameters: 20(Long)
+2026-12-30 13:59:17.380 DEBUG [req-11911807-0019] c.e.s.s.S.findCandidatesBySectionId - <==      Total: 2
+2026-12-30 13:59:17.383 DEBUG [req-7a29b338-0020] c.e.s.t.T.selectByCodeForUpdate - <==      Total: 1
+2026-12-30 13:59:17.384 DEBUG [req-7a29b338-0020] c.e.s.teacher.TeacherMapper.findByNo - ==>  Preparing: SELECT id, teacher_no AS teacherNo, name FROM teacher WHERE teacher_no = ?
+2026-12-30 13:59:17.384 DEBUG [req-7a29b338-0020] c.e.s.teacher.TeacherMapper.findByNo - ==> Parameters: T11(String)
+2026-12-30 13:59:17.385 DEBUG [req-7a29b338-0020] c.e.s.teacher.TeacherMapper.findByNo - <==      Total: 1
+2026-12-30 13:59:17.386 DEBUG [req-7a29b338-0020] c.e.s.s.SectionMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM section WHERE (term_id = ? AND code = ?)
+2026-12-30 13:59:17.386 DEBUG [req-7a29b338-0020] c.e.s.s.SectionMapper.selectCount - ==> Parameters: 2(Long), E05(String)
+2026-12-30 13:59:17.387 DEBUG [req-7a29b338-0020] c.e.s.s.SectionMapper.selectCount - <==      Total: 1
+2026-12-30 13:59:17.389 INFO  [req-11911807-0019] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=201 costMs=119
+2026-12-30 13:59:17.391 WARN  [req-7a29b338-0020] c.e.s.common.GlobalExceptionHandler - business error requestId=req-7a29b338-0020 code=DUPLICATE_SECTION_CODE status=409 message=学期 T26F 已存在编码为 E05 的教学班 field=null
+2026-12-30 13:59:17.392 INFO  [req-7a29b338-0020] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/sections status=409 costMs=122
+[D1-02] concurrent response status=201 requestId(header)=req-11911807-0019 requestId(body)=(success body has no error requestId) code=CREATED id=20
+[D1-02] concurrent response status=409 requestId(header)=req-7a29b338-0020 requestId(body)=req-7a29b338-0020 code=DUPLICATE_SECTION_CODE
+[D1-02] net increase section=1 section_slot=2 e05Rows=1 e05Candidates=2

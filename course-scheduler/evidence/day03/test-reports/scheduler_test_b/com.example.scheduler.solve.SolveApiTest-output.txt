@@ -1,0 +1,1046 @@
+2026-12-30 13:59:43.244 INFO  [no-req] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.scheduler.SchedulerApplication for test class com.example.scheduler.solve.SolveApiTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-30 13:59:43.300 INFO  [no-req] c.e.scheduler.solve.SolveApiTest - Starting SolveApiTest using Java 21.0.2 with PID 27540 (started by 32703 in D:\Project\02-后端开发\实训作业\2025057404-李雨轩-day3\course-scheduler)
+2026-12-30 13:59:43.300 INFO  [no-req] c.e.scheduler.solve.SolveApiTest - The following 1 profile is active: "test"
+2026-12-30 13:59:44.093 INFO  [no-req] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-30 13:59:44.126 INFO  [no-req] c.b.m.s.MybatisPlusApplicationContextAware - Register ApplicationContext instances org.springframework.web.context.support.GenericWebApplicationContext@67bf393c
+2026-12-30 13:59:44.135 INFO  [no-req] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-30 13:59:44.135 INFO  [no-req] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-30 13:59:44.136 INFO  [no-req] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-30 13:59:44.143 INFO  [no-req] c.e.scheduler.solve.SolveApiTest - Started SolveApiTest in 0.896 seconds (process running for 44.162)
+2026-12-30 13:59:44.149 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-5 - Starting...
+2026-12-30 13:59:44.152 INFO  [no-req] com.zaxxer.hikari.pool.HikariPool - HikariPool-5 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7d3a9061
+2026-12-30 13:59:44.152 INFO  [no-req] com.zaxxer.hikari.HikariDataSource - HikariPool-5 - Start completed.
+2026-12-30 13:59:44.644 WARN  [req-3fda78d0-0102] c.e.s.common.GlobalExceptionHandler - business error requestId=req-3fda78d0-0102 code=INVALID_FIELD status=400 message=maxNodes 必须是正整数 field=maxNodes
+2026-12-30 13:59:44.646 INFO  [req-3fda78d0-0102] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=400 costMs=121
+[D3-03][invalid-maxNodes] body={"maxNodes":0} -> http=400 code=INVALID_FIELD field=maxNodes message=maxNodes 必须是正整数 sql=0
+2026-12-30 13:59:44.708 WARN  [req-85a5733b-0103] c.e.s.common.GlobalExceptionHandler - business error requestId=req-85a5733b-0103 code=INVALID_FIELD status=400 message=maxNodes 必须是正整数 field=maxNodes
+2026-12-30 13:59:44.708 INFO  [req-85a5733b-0103] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=400 costMs=61
+[D3-03][invalid-maxNodes] body={"maxNodes":-1} -> http=400 code=INVALID_FIELD field=maxNodes message=maxNodes 必须是正整数 sql=0
+2026-12-30 13:59:44.767 WARN  [req-ad304eba-0104] c.e.s.common.GlobalExceptionHandler - business error requestId=req-ad304eba-0104 code=INVALID_FIELD status=400 message=maxNodes 必须是正整数 field=maxNodes
+2026-12-30 13:59:44.769 INFO  [req-ad304eba-0104] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=400 costMs=60
+[D3-03][invalid-maxNodes] body={"maxNodes":1.5} -> http=400 code=INVALID_FIELD field=maxNodes message=maxNodes 必须是正整数 sql=0
+2026-12-30 13:59:44.830 WARN  [req-7619cc48-0105] c.e.s.common.GlobalExceptionHandler - business error requestId=req-7619cc48-0105 code=INVALID_FIELD status=400 message=maxNodes 必须是正整数 field=maxNodes
+2026-12-30 13:59:44.831 INFO  [req-7619cc48-0105] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=400 costMs=61
+[D3-03][invalid-maxNodes] body={"maxNodes":1.0} -> http=400 code=INVALID_FIELD field=maxNodes message=maxNodes 必须是正整数 sql=0
+2026-12-30 13:59:44.892 WARN  [req-7112f415-0106] c.e.s.common.GlobalExceptionHandler - business error requestId=req-7112f415-0106 code=INVALID_FIELD status=400 message=maxNodes 必须是正整数 field=maxNodes
+2026-12-30 13:59:44.892 INFO  [req-7112f415-0106] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=400 costMs=60
+[D3-03][invalid-maxNodes] body={"maxNodes":"10"} -> http=400 code=INVALID_FIELD field=maxNodes message=maxNodes 必须是正整数 sql=0
+2026-12-30 13:59:44.954 WARN  [req-df665e0e-0107] c.e.s.common.GlobalExceptionHandler - business error requestId=req-df665e0e-0107 code=INVALID_FIELD status=400 message=maxNodes 必须是正整数 field=maxNodes
+2026-12-30 13:59:44.955 INFO  [req-df665e0e-0107] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=400 costMs=62
+[D3-03][invalid-maxNodes] body={"maxNodes":true} -> http=400 code=INVALID_FIELD field=maxNodes message=maxNodes 必须是正整数 sql=0
+2026-12-30 13:59:45.017 WARN  [req-a4f20919-0108] c.e.s.common.GlobalExceptionHandler - business error requestId=req-a4f20919-0108 code=INVALID_FIELD status=400 message=maxNodes 必须是正整数 field=maxNodes
+2026-12-30 13:59:45.018 INFO  [req-a4f20919-0108] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=400 costMs=63
+[D3-03][invalid-maxNodes] body={"maxNodes":2147483648} -> http=400 code=INVALID_FIELD field=maxNodes message=maxNodes 必须是正整数 sql=0
+2026-12-30 13:59:45.079 WARN  [req-f9ab66ce-0109] c.e.s.common.GlobalExceptionHandler - unreadable request body requestId=req-f9ab66ce-0109 uri=/api/terms/T26F/solve message=JSON parse error: Unexpected end-of-input within/between Object entries
+2026-12-30 13:59:45.081 INFO  [req-f9ab66ce-0109] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=400 costMs=62
+[D3-03][malformed-json] http=400 code=INVALID_REQUEST message=请求体缺失或不是合法的 JSON sql=0 plans=0 items=0
+2026-12-30 13:59:46.241 DEBUG [req-423fb6f6-0110] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-12-30 13:59:46.243 DEBUG [req-423fb6f6-0110] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@639015907 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:46.243 DEBUG [req-423fb6f6-0110] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@639015907 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:46.244 DEBUG [req-423fb6f6-0110] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:59:46.245 DEBUG [req-423fb6f6-0110] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:59:46.246 DEBUG [req-423fb6f6-0110] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:59:46.248 DEBUG [req-423fb6f6-0110] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+2026-12-30 13:59:46.248 DEBUG [req-423fb6f6-0110] c.e.s.s.SectionMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:46.250 DEBUG [req-423fb6f6-0110] c.e.s.s.SectionMapper.selectList - <==      Total: 4
+2026-12-30 13:59:46.250 DEBUG [req-423fb6f6-0110] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+2026-12-30 13:59:46.251 DEBUG [req-423fb6f6-0110] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 1(Long), 2(Long), 3(Long)
+2026-12-30 13:59:46.251 DEBUG [req-423fb6f6-0110] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 3
+2026-12-30 13:59:46.252 DEBUG [req-423fb6f6-0110] c.e.s.c.CohortMapper.selectByIds - ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+2026-12-30 13:59:46.252 DEBUG [req-423fb6f6-0110] c.e.s.c.CohortMapper.selectByIds - ==> Parameters: 1(Long), 2(Long)
+2026-12-30 13:59:46.252 DEBUG [req-423fb6f6-0110] c.e.s.c.CohortMapper.selectByIds - <==      Total: 2
+2026-12-30 13:59:46.254 DEBUG [req-423fb6f6-0110] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+2026-12-30 13:59:46.254 DEBUG [req-423fb6f6-0110] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 1(Long), 2(Long), 3(Long), 4(Long)
+2026-12-30 13:59:46.255 DEBUG [req-423fb6f6-0110] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 8
+2026-12-30 13:59:46.255 DEBUG [req-423fb6f6-0110] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:59:46.256 DEBUG [req-423fb6f6-0110] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:46.256 DEBUG [req-423fb6f6-0110] c.e.s.slot.SlotMapper.selectList - <==      Total: 3
+2026-12-30 13:59:46.257 DEBUG [req-423fb6f6-0110] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+2026-12-30 13:59:46.257 DEBUG [req-423fb6f6-0110] c.e.s.room.RoomMapper.selectList - ==> Parameters: 
+2026-12-30 13:59:46.257 DEBUG [req-423fb6f6-0110] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:59:46.261 INFO  [req-423fb6f6-0110] c.e.scheduler.solve.SolveInputLoader - solve input loaded term=T26F termId=1 sections=4 candidateRows=8 validCandidates=8 placements=5 excluded=16 slots=3 rooms=2 perSectionCandidates={A=3, B=1, C=2, D=2} perSectionPlacements={A=3, B=0, C=0, D=2}
+2026-12-30 13:59:46.261 DEBUG [req-423fb6f6-0110] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:46.261 DEBUG [req-423fb6f6-0110] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@639015907 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:46.262 DEBUG [req-423fb6f6-0110] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@639015907 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:46.262 INFO  [req-423fb6f6-0110] c.e.scheduler.solve.SolveService - solve finished term=T26F maxNodes=100000 status=INFEASIBLE bestPenalty=null visitedNodes=1 prunedNodes=0
+2026-12-30 13:59:46.271 INFO  [req-423fb6f6-0110] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=422 costMs=88
+[D3-04][lab39-http] http=422 status=INFEASIBLE code=SOLVE_INFEASIBLE visited=1 capacityConflicts=[B/MON-P1/E201/39/40, C/MON-P2/E201/39/40, C/MON-P3/E201/39/40] plans=0 items=0
+2026-12-30 13:59:47.515 DEBUG [req-5bfa785e-0111] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-12-30 13:59:47.515 DEBUG [req-5bfa785e-0111] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@943228473 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:47.515 DEBUG [req-5bfa785e-0111] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@943228473 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:47.516 DEBUG [req-5bfa785e-0111] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:59:47.517 DEBUG [req-5bfa785e-0111] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:59:47.518 DEBUG [req-5bfa785e-0111] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:59:47.518 DEBUG [req-5bfa785e-0111] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+2026-12-30 13:59:47.518 DEBUG [req-5bfa785e-0111] c.e.s.s.SectionMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:47.518 DEBUG [req-5bfa785e-0111] c.e.s.s.SectionMapper.selectList - <==      Total: 4
+2026-12-30 13:59:47.520 DEBUG [req-5bfa785e-0111] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+2026-12-30 13:59:47.520 DEBUG [req-5bfa785e-0111] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 1(Long), 2(Long), 3(Long)
+2026-12-30 13:59:47.520 DEBUG [req-5bfa785e-0111] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 3
+2026-12-30 13:59:47.520 DEBUG [req-5bfa785e-0111] c.e.s.c.CohortMapper.selectByIds - ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+2026-12-30 13:59:47.520 DEBUG [req-5bfa785e-0111] c.e.s.c.CohortMapper.selectByIds - ==> Parameters: 1(Long), 2(Long)
+2026-12-30 13:59:47.521 DEBUG [req-5bfa785e-0111] c.e.s.c.CohortMapper.selectByIds - <==      Total: 2
+2026-12-30 13:59:47.521 DEBUG [req-5bfa785e-0111] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+2026-12-30 13:59:47.521 DEBUG [req-5bfa785e-0111] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 1(Long), 2(Long), 3(Long), 4(Long)
+2026-12-30 13:59:47.521 DEBUG [req-5bfa785e-0111] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 6
+2026-12-30 13:59:47.522 DEBUG [req-5bfa785e-0111] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:59:47.522 DEBUG [req-5bfa785e-0111] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:47.522 DEBUG [req-5bfa785e-0111] c.e.s.slot.SlotMapper.selectList - <==      Total: 3
+2026-12-30 13:59:47.522 DEBUG [req-5bfa785e-0111] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+2026-12-30 13:59:47.522 DEBUG [req-5bfa785e-0111] c.e.s.room.RoomMapper.selectList - ==> Parameters: 
+2026-12-30 13:59:47.522 DEBUG [req-5bfa785e-0111] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:59:47.523 INFO  [req-5bfa785e-0111] c.e.scheduler.solve.SolveInputLoader - solve input loaded term=T26F termId=1 sections=4 candidateRows=6 validCandidates=6 placements=6 excluded=6 slots=3 rooms=2 perSectionCandidates={A=1, B=1, C=2, D=2} perSectionPlacements={A=1, B=1, C=2, D=2}
+2026-12-30 13:59:47.523 DEBUG [req-5bfa785e-0111] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:47.523 DEBUG [req-5bfa785e-0111] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@943228473 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:47.523 DEBUG [req-5bfa785e-0111] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@943228473 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:47.524 INFO  [req-5bfa785e-0111] c.e.scheduler.solve.SolveService - solve finished term=T26F maxNodes=100000 status=INFEASIBLE bestPenalty=null visitedNodes=2 prunedNodes=0
+2026-12-30 13:59:47.525 INFO  [req-5bfa785e-0111] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=422 costMs=67
+[D3-04][travel20-http] http=422 status=INFEASIBLE visited=2 conflict={"sectionCode":"B","slotCode":"MON-P1","roomCode":"E201","code":"TRAVEL_GAP","otherSections":["A"],"resource":"T01","actual":"20","required":"30"}
+2026-12-30 13:59:47.935 DEBUG [req-13d33810-0112] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-12-30 13:59:47.935 DEBUG [req-13d33810-0112] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@958914062 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:47.935 DEBUG [req-13d33810-0112] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@958914062 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:47.936 DEBUG [req-13d33810-0112] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:59:47.936 DEBUG [req-13d33810-0112] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:59:47.937 DEBUG [req-13d33810-0112] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:59:47.938 DEBUG [req-13d33810-0112] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+2026-12-30 13:59:47.938 DEBUG [req-13d33810-0112] c.e.s.s.SectionMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:47.938 DEBUG [req-13d33810-0112] c.e.s.s.SectionMapper.selectList - <==      Total: 4
+2026-12-30 13:59:47.938 DEBUG [req-13d33810-0112] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+2026-12-30 13:59:47.940 DEBUG [req-13d33810-0112] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 1(Long), 2(Long), 3(Long)
+2026-12-30 13:59:47.940 DEBUG [req-13d33810-0112] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 3
+2026-12-30 13:59:47.941 DEBUG [req-13d33810-0112] c.e.s.c.CohortMapper.selectByIds - ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+2026-12-30 13:59:47.941 DEBUG [req-13d33810-0112] c.e.s.c.CohortMapper.selectByIds - ==> Parameters: 1(Long), 2(Long)
+2026-12-30 13:59:47.942 DEBUG [req-13d33810-0112] c.e.s.c.CohortMapper.selectByIds - <==      Total: 2
+2026-12-30 13:59:47.942 DEBUG [req-13d33810-0112] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+2026-12-30 13:59:47.942 DEBUG [req-13d33810-0112] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 1(Long), 2(Long), 3(Long), 4(Long)
+2026-12-30 13:59:47.943 DEBUG [req-13d33810-0112] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 6
+2026-12-30 13:59:47.943 DEBUG [req-13d33810-0112] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:59:47.943 DEBUG [req-13d33810-0112] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:47.943 DEBUG [req-13d33810-0112] c.e.s.slot.SlotMapper.selectList - <==      Total: 3
+2026-12-30 13:59:47.944 DEBUG [req-13d33810-0112] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+2026-12-30 13:59:47.944 DEBUG [req-13d33810-0112] c.e.s.room.RoomMapper.selectList - ==> Parameters: 
+2026-12-30 13:59:47.944 DEBUG [req-13d33810-0112] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:59:47.944 INFO  [req-13d33810-0112] c.e.scheduler.solve.SolveInputLoader - solve input loaded term=T26F termId=1 sections=4 candidateRows=6 validCandidates=6 placements=6 excluded=6 slots=3 rooms=2 perSectionCandidates={A=1, B=1, C=2, D=2} perSectionPlacements={A=1, B=1, C=2, D=2}
+2026-12-30 13:59:47.944 DEBUG [req-13d33810-0112] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:47.944 DEBUG [req-13d33810-0112] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@958914062 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:47.945 DEBUG [req-13d33810-0112] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@958914062 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:47.945 INFO  [req-13d33810-0112] c.e.scheduler.solve.SolveService - solve finished term=T26F maxNodes=100000 status=OPTIMAL bestPenalty=7 visitedNodes=5 prunedNodes=0
+2026-12-30 13:59:47.946 DEBUG [req-13d33810-0112] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+2026-12-30 13:59:47.946 DEBUG [req-13d33810-0112] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@674913323 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:47.946 DEBUG [req-13d33810-0112] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@674913323 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:47.947 DEBUG [req-13d33810-0112] c.e.s.t.T.selectByIdForUpdate - ==>  Preparing: SELECT * FROM term WHERE id = ? FOR UPDATE
+2026-12-30 13:59:47.947 DEBUG [req-13d33810-0112] c.e.s.t.T.selectByIdForUpdate - ==> Parameters: 1(Long)
+2026-12-30 13:59:47.948 DEBUG [req-13d33810-0112] c.e.s.t.T.selectByIdForUpdate - <==      Total: 1
+2026-12-30 13:59:47.949 DEBUG [req-13d33810-0112] c.e.scheduler.plan.PlanMapper.insert - ==>  Preparing: INSERT INTO plan ( term_id, status, total_penalty ) VALUES ( ?, ?, ? )
+2026-12-30 13:59:47.949 DEBUG [req-13d33810-0112] c.e.scheduler.plan.PlanMapper.insert - ==> Parameters: 1(Long), DRAFT(String), 7(Integer)
+2026-12-30 13:59:47.951 DEBUG [req-13d33810-0112] c.e.scheduler.plan.PlanMapper.insert - <==    Updates: 1
+2026-12-30 13:59:47.951 DEBUG [req-13d33810-0112] c.e.s.p.PlanItemMapper.insertBatch - ==>  Preparing: INSERT INTO plan_item (plan_id, section_id, slot_id, room_id) VALUES (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?)
+2026-12-30 13:59:47.952 DEBUG [req-13d33810-0112] c.e.s.p.PlanItemMapper.insertBatch - ==> Parameters: 1(Long), 1(Long), 2(Long), 1(Long), 1(Long), 2(Long), 1(Long), 2(Long), 1(Long), 3(Long), 3(Long), 2(Long), 1(Long), 4(Long), 3(Long), 1(Long)
+2026-12-30 13:59:47.953 DEBUG [req-13d33810-0112] c.e.s.p.PlanItemMapper.insertBatch - <==    Updates: 4
+2026-12-30 13:59:47.953 INFO  [req-13d33810-0112] c.example.scheduler.plan.DraftWriter - draft plan written term=T26F planId=1 status=DRAFT totalPenalty=7 itemCount=4
+2026-12-30 13:59:47.953 DEBUG [req-13d33810-0112] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:47.953 DEBUG [req-13d33810-0112] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@674913323 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:47.955 DEBUG [req-13d33810-0112] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@674913323 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:47.955 INFO  [req-13d33810-0112] c.e.scheduler.solve.SolveService - solve optimal draft created term=T26F planId=1 totalPenalty=7 items=4
+2026-12-30 13:59:47.957 INFO  [req-13d33810-0112] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=201 costMs=77
+[D3-04][boundary-http] http=201 status=OPTIMAL bestPenalty=7 planId=1 items=[A=MON-P2/E101(1), B=MON-P1/E201(0), C=MON-P3/E201(5), D=MON-P3/E101(1)] plans=1 items=4
+2026-12-30 13:59:48.754 DEBUG [req-91a89e28-0113] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-12-30 13:59:48.754 DEBUG [req-91a89e28-0113] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@1360994809 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:48.754 DEBUG [req-91a89e28-0113] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@1360994809 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:48.756 DEBUG [req-91a89e28-0113] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:59:48.756 DEBUG [req-91a89e28-0113] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:59:48.756 DEBUG [req-91a89e28-0113] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:59:48.757 DEBUG [req-91a89e28-0113] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+2026-12-30 13:59:48.757 DEBUG [req-91a89e28-0113] c.e.s.s.SectionMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:48.758 DEBUG [req-91a89e28-0113] c.e.s.s.SectionMapper.selectList - <==      Total: 4
+2026-12-30 13:59:48.758 DEBUG [req-91a89e28-0113] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+2026-12-30 13:59:48.758 DEBUG [req-91a89e28-0113] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 1(Long), 2(Long), 3(Long)
+2026-12-30 13:59:48.759 DEBUG [req-91a89e28-0113] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 3
+2026-12-30 13:59:48.759 DEBUG [req-91a89e28-0113] c.e.s.c.CohortMapper.selectByIds - ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+2026-12-30 13:59:48.759 DEBUG [req-91a89e28-0113] c.e.s.c.CohortMapper.selectByIds - ==> Parameters: 1(Long), 2(Long)
+2026-12-30 13:59:48.759 DEBUG [req-91a89e28-0113] c.e.s.c.CohortMapper.selectByIds - <==      Total: 2
+2026-12-30 13:59:48.760 DEBUG [req-91a89e28-0113] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+2026-12-30 13:59:48.760 DEBUG [req-91a89e28-0113] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 1(Long), 2(Long), 3(Long), 4(Long)
+2026-12-30 13:59:48.760 DEBUG [req-91a89e28-0113] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 8
+2026-12-30 13:59:48.761 DEBUG [req-91a89e28-0113] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:59:48.761 DEBUG [req-91a89e28-0113] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:48.761 DEBUG [req-91a89e28-0113] c.e.s.slot.SlotMapper.selectList - <==      Total: 3
+2026-12-30 13:59:48.762 DEBUG [req-91a89e28-0113] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+2026-12-30 13:59:48.762 DEBUG [req-91a89e28-0113] c.e.s.room.RoomMapper.selectList - ==> Parameters: 
+2026-12-30 13:59:48.762 DEBUG [req-91a89e28-0113] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:59:48.762 INFO  [req-91a89e28-0113] c.e.scheduler.solve.SolveInputLoader - solve input loaded term=T26F termId=1 sections=4 candidateRows=8 validCandidates=8 placements=8 excluded=8 slots=3 rooms=2 perSectionCandidates={A=3, B=1, C=2, D=2} perSectionPlacements={A=3, B=1, C=2, D=2}
+2026-12-30 13:59:48.762 DEBUG [req-91a89e28-0113] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:48.762 DEBUG [req-91a89e28-0113] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@1360994809 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:48.763 DEBUG [req-91a89e28-0113] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@1360994809 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:48.763 INFO  [req-91a89e28-0113] c.e.scheduler.solve.SolveService - solve finished term=T26F maxNodes=6 status=BUDGET_EXHAUSTED bestPenalty=4 visitedNodes=6 prunedNodes=0
+2026-12-30 13:59:48.764 INFO  [req-91a89e28-0113] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=200 costMs=72
+[D3-03][budget-boundary-6] http=200 body={"status":"BUDGET_EXHAUSTED","visitedNodes":6,"prunedNodes":0,"bestPenalty":4}
+2026-12-30 13:59:48.825 DEBUG [req-902c5fa5-0114] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-12-30 13:59:48.825 DEBUG [req-902c5fa5-0114] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@901055854 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:48.827 DEBUG [req-902c5fa5-0114] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@901055854 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:48.828 DEBUG [req-902c5fa5-0114] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:59:48.828 DEBUG [req-902c5fa5-0114] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:59:48.829 DEBUG [req-902c5fa5-0114] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:59:48.829 DEBUG [req-902c5fa5-0114] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+2026-12-30 13:59:48.829 DEBUG [req-902c5fa5-0114] c.e.s.s.SectionMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:48.830 DEBUG [req-902c5fa5-0114] c.e.s.s.SectionMapper.selectList - <==      Total: 4
+2026-12-30 13:59:48.831 DEBUG [req-902c5fa5-0114] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+2026-12-30 13:59:48.831 DEBUG [req-902c5fa5-0114] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 1(Long), 2(Long), 3(Long)
+2026-12-30 13:59:48.831 DEBUG [req-902c5fa5-0114] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 3
+2026-12-30 13:59:48.832 DEBUG [req-902c5fa5-0114] c.e.s.c.CohortMapper.selectByIds - ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+2026-12-30 13:59:48.832 DEBUG [req-902c5fa5-0114] c.e.s.c.CohortMapper.selectByIds - ==> Parameters: 1(Long), 2(Long)
+2026-12-30 13:59:48.833 DEBUG [req-902c5fa5-0114] c.e.s.c.CohortMapper.selectByIds - <==      Total: 2
+2026-12-30 13:59:48.833 DEBUG [req-902c5fa5-0114] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+2026-12-30 13:59:48.833 DEBUG [req-902c5fa5-0114] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 1(Long), 2(Long), 3(Long), 4(Long)
+2026-12-30 13:59:48.834 DEBUG [req-902c5fa5-0114] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 8
+2026-12-30 13:59:48.834 DEBUG [req-902c5fa5-0114] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:59:48.834 DEBUG [req-902c5fa5-0114] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:48.835 DEBUG [req-902c5fa5-0114] c.e.s.slot.SlotMapper.selectList - <==      Total: 3
+2026-12-30 13:59:48.835 DEBUG [req-902c5fa5-0114] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+2026-12-30 13:59:48.835 DEBUG [req-902c5fa5-0114] c.e.s.room.RoomMapper.selectList - ==> Parameters: 
+2026-12-30 13:59:48.835 DEBUG [req-902c5fa5-0114] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:59:48.835 INFO  [req-902c5fa5-0114] c.e.scheduler.solve.SolveInputLoader - solve input loaded term=T26F termId=1 sections=4 candidateRows=8 validCandidates=8 placements=8 excluded=8 slots=3 rooms=2 perSectionCandidates={A=3, B=1, C=2, D=2} perSectionPlacements={A=3, B=1, C=2, D=2}
+2026-12-30 13:59:48.836 DEBUG [req-902c5fa5-0114] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:48.836 DEBUG [req-902c5fa5-0114] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@901055854 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:48.836 DEBUG [req-902c5fa5-0114] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@901055854 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:48.837 INFO  [req-902c5fa5-0114] c.e.scheduler.solve.SolveService - solve finished term=T26F maxNodes=7 status=OPTIMAL bestPenalty=4 visitedNodes=7 prunedNodes=1
+2026-12-30 13:59:48.837 DEBUG [req-902c5fa5-0114] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+2026-12-30 13:59:48.837 DEBUG [req-902c5fa5-0114] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@868841137 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:48.837 DEBUG [req-902c5fa5-0114] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@868841137 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:48.837 DEBUG [req-902c5fa5-0114] c.e.s.t.T.selectByIdForUpdate - ==>  Preparing: SELECT * FROM term WHERE id = ? FOR UPDATE
+2026-12-30 13:59:48.837 DEBUG [req-902c5fa5-0114] c.e.s.t.T.selectByIdForUpdate - ==> Parameters: 1(Long)
+2026-12-30 13:59:48.838 DEBUG [req-902c5fa5-0114] c.e.s.t.T.selectByIdForUpdate - <==      Total: 1
+2026-12-30 13:59:48.838 DEBUG [req-902c5fa5-0114] c.e.scheduler.plan.PlanMapper.insert - ==>  Preparing: INSERT INTO plan ( term_id, status, total_penalty ) VALUES ( ?, ?, ? )
+2026-12-30 13:59:48.839 DEBUG [req-902c5fa5-0114] c.e.scheduler.plan.PlanMapper.insert - ==> Parameters: 1(Long), DRAFT(String), 4(Integer)
+2026-12-30 13:59:48.839 DEBUG [req-902c5fa5-0114] c.e.scheduler.plan.PlanMapper.insert - <==    Updates: 1
+2026-12-30 13:59:48.839 DEBUG [req-902c5fa5-0114] c.e.s.p.PlanItemMapper.insertBatch - ==>  Preparing: INSERT INTO plan_item (plan_id, section_id, slot_id, room_id) VALUES (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?)
+2026-12-30 13:59:48.839 DEBUG [req-902c5fa5-0114] c.e.s.p.PlanItemMapper.insertBatch - ==> Parameters: 1(Long), 1(Long), 3(Long), 1(Long), 1(Long), 2(Long), 1(Long), 2(Long), 1(Long), 3(Long), 2(Long), 2(Long), 1(Long), 4(Long), 2(Long), 1(Long)
+2026-12-30 13:59:48.840 DEBUG [req-902c5fa5-0114] c.e.s.p.PlanItemMapper.insertBatch - <==    Updates: 4
+2026-12-30 13:59:48.840 INFO  [req-902c5fa5-0114] c.example.scheduler.plan.DraftWriter - draft plan written term=T26F planId=1 status=DRAFT totalPenalty=4 itemCount=4
+2026-12-30 13:59:48.841 DEBUG [req-902c5fa5-0114] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:48.841 DEBUG [req-902c5fa5-0114] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@868841137 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:48.843 DEBUG [req-902c5fa5-0114] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@868841137 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:48.843 INFO  [req-902c5fa5-0114] c.e.scheduler.solve.SolveService - solve optimal draft created term=T26F planId=1 totalPenalty=4 items=4
+2026-12-30 13:59:48.844 INFO  [req-902c5fa5-0114] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=201 costMs=78
+[D3-03][budget-boundary-7] http=201 status=OPTIMAL visited=7 pruned=1 bestPenalty=4 planId=1
+2026-12-30 13:59:49.664 DEBUG [req-0362e6d9-0115] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-12-30 13:59:49.664 DEBUG [req-0362e6d9-0115] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@781593836 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:49.665 DEBUG [req-0362e6d9-0115] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@781593836 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:49.665 DEBUG [req-0362e6d9-0115] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:59:49.665 DEBUG [req-0362e6d9-0115] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:59:49.666 DEBUG [req-0362e6d9-0115] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:59:49.667 DEBUG [req-0362e6d9-0115] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+2026-12-30 13:59:49.667 DEBUG [req-0362e6d9-0115] c.e.s.s.SectionMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:49.668 DEBUG [req-0362e6d9-0115] c.e.s.s.SectionMapper.selectList - <==      Total: 4
+2026-12-30 13:59:49.668 DEBUG [req-0362e6d9-0115] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+2026-12-30 13:59:49.668 DEBUG [req-0362e6d9-0115] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 1(Long), 2(Long), 3(Long)
+2026-12-30 13:59:49.669 DEBUG [req-0362e6d9-0115] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 3
+2026-12-30 13:59:49.669 DEBUG [req-0362e6d9-0115] c.e.s.c.CohortMapper.selectByIds - ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+2026-12-30 13:59:49.670 DEBUG [req-0362e6d9-0115] c.e.s.c.CohortMapper.selectByIds - ==> Parameters: 1(Long), 2(Long)
+2026-12-30 13:59:49.670 DEBUG [req-0362e6d9-0115] c.e.s.c.CohortMapper.selectByIds - <==      Total: 2
+2026-12-30 13:59:49.671 DEBUG [req-0362e6d9-0115] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+2026-12-30 13:59:49.671 DEBUG [req-0362e6d9-0115] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 1(Long), 2(Long), 3(Long), 4(Long)
+2026-12-30 13:59:49.672 DEBUG [req-0362e6d9-0115] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 8
+2026-12-30 13:59:49.672 DEBUG [req-0362e6d9-0115] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:59:49.672 DEBUG [req-0362e6d9-0115] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:49.673 DEBUG [req-0362e6d9-0115] c.e.s.slot.SlotMapper.selectList - <==      Total: 3
+2026-12-30 13:59:49.673 DEBUG [req-0362e6d9-0115] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+2026-12-30 13:59:49.673 DEBUG [req-0362e6d9-0115] c.e.s.room.RoomMapper.selectList - ==> Parameters: 
+2026-12-30 13:59:49.674 DEBUG [req-0362e6d9-0115] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:59:49.674 INFO  [req-0362e6d9-0115] c.e.scheduler.solve.SolveInputLoader - solve input loaded term=T26F termId=1 sections=4 candidateRows=8 validCandidates=8 placements=8 excluded=8 slots=3 rooms=2 perSectionCandidates={A=3, B=1, C=2, D=2} perSectionPlacements={A=3, B=1, C=2, D=2}
+2026-12-30 13:59:49.674 DEBUG [req-0362e6d9-0115] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:49.674 DEBUG [req-0362e6d9-0115] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@781593836 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:49.675 DEBUG [req-0362e6d9-0115] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@781593836 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:49.675 INFO  [req-0362e6d9-0115] c.e.scheduler.solve.SolveService - solve finished term=T26F maxNodes=100000 status=OPTIMAL bestPenalty=4 visitedNodes=7 prunedNodes=1
+2026-12-30 13:59:49.675 DEBUG [req-0362e6d9-0115] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+2026-12-30 13:59:49.675 DEBUG [req-0362e6d9-0115] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@363475076 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:49.675 DEBUG [req-0362e6d9-0115] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@363475076 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:49.676 DEBUG [req-0362e6d9-0115] c.e.s.t.T.selectByIdForUpdate - ==>  Preparing: SELECT * FROM term WHERE id = ? FOR UPDATE
+2026-12-30 13:59:49.676 DEBUG [req-0362e6d9-0115] c.e.s.t.T.selectByIdForUpdate - ==> Parameters: 1(Long)
+2026-12-30 13:59:49.676 DEBUG [req-0362e6d9-0115] c.e.s.t.T.selectByIdForUpdate - <==      Total: 1
+2026-12-30 13:59:49.676 DEBUG [req-0362e6d9-0115] c.e.scheduler.plan.PlanMapper.insert - ==>  Preparing: INSERT INTO plan ( term_id, status, total_penalty ) VALUES ( ?, ?, ? )
+2026-12-30 13:59:49.677 DEBUG [req-0362e6d9-0115] c.e.scheduler.plan.PlanMapper.insert - ==> Parameters: 1(Long), DRAFT(String), 4(Integer)
+2026-12-30 13:59:49.679 DEBUG [req-0362e6d9-0115] c.e.scheduler.plan.PlanMapper.insert - <==    Updates: 1
+2026-12-30 13:59:49.679 DEBUG [req-0362e6d9-0115] c.e.s.p.PlanItemMapper.insertBatch - ==>  Preparing: INSERT INTO plan_item (plan_id, section_id, slot_id, room_id) VALUES (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?)
+2026-12-30 13:59:49.679 DEBUG [req-0362e6d9-0115] c.e.s.p.PlanItemMapper.insertBatch - ==> Parameters: 1(Long), 1(Long), 3(Long), 1(Long), 1(Long), 2(Long), 1(Long), 2(Long), 1(Long), 3(Long), 2(Long), 2(Long), 1(Long), 4(Long), 2(Long), 1(Long)
+2026-12-30 13:59:49.680 DEBUG [req-0362e6d9-0115] c.e.s.p.PlanItemMapper.insertBatch - <==    Updates: 4
+2026-12-30 13:59:49.681 INFO  [req-0362e6d9-0115] c.example.scheduler.plan.DraftWriter - draft plan written term=T26F planId=1 status=DRAFT totalPenalty=4 itemCount=4
+2026-12-30 13:59:49.681 DEBUG [req-0362e6d9-0115] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:49.681 DEBUG [req-0362e6d9-0115] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@363475076 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:49.682 DEBUG [req-0362e6d9-0115] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@363475076 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:49.683 INFO  [req-0362e6d9-0115] c.e.scheduler.solve.SolveService - solve optimal draft created term=T26F planId=1 totalPenalty=4 items=4
+2026-12-30 13:59:49.683 INFO  [req-0362e6d9-0115] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=201 costMs=77
+2026-12-30 13:59:49.748 DEBUG [req-ee9753f7-0116] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-12-30 13:59:49.748 DEBUG [req-ee9753f7-0116] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@1767198298 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:49.749 DEBUG [req-ee9753f7-0116] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@1767198298 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:49.750 DEBUG [req-ee9753f7-0116] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:59:49.750 DEBUG [req-ee9753f7-0116] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:59:49.750 DEBUG [req-ee9753f7-0116] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:59:49.750 DEBUG [req-ee9753f7-0116] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+2026-12-30 13:59:49.751 DEBUG [req-ee9753f7-0116] c.e.s.s.SectionMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:49.751 DEBUG [req-ee9753f7-0116] c.e.s.s.SectionMapper.selectList - <==      Total: 4
+2026-12-30 13:59:49.751 DEBUG [req-ee9753f7-0116] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+2026-12-30 13:59:49.751 DEBUG [req-ee9753f7-0116] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 1(Long), 2(Long), 3(Long)
+2026-12-30 13:59:49.752 DEBUG [req-ee9753f7-0116] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 3
+2026-12-30 13:59:49.752 DEBUG [req-ee9753f7-0116] c.e.s.c.CohortMapper.selectByIds - ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+2026-12-30 13:59:49.752 DEBUG [req-ee9753f7-0116] c.e.s.c.CohortMapper.selectByIds - ==> Parameters: 1(Long), 2(Long)
+2026-12-30 13:59:49.753 DEBUG [req-ee9753f7-0116] c.e.s.c.CohortMapper.selectByIds - <==      Total: 2
+2026-12-30 13:59:49.753 DEBUG [req-ee9753f7-0116] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+2026-12-30 13:59:49.753 DEBUG [req-ee9753f7-0116] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 1(Long), 2(Long), 3(Long), 4(Long)
+2026-12-30 13:59:49.754 DEBUG [req-ee9753f7-0116] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 8
+2026-12-30 13:59:49.754 DEBUG [req-ee9753f7-0116] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:59:49.754 DEBUG [req-ee9753f7-0116] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:49.755 DEBUG [req-ee9753f7-0116] c.e.s.slot.SlotMapper.selectList - <==      Total: 3
+2026-12-30 13:59:49.755 DEBUG [req-ee9753f7-0116] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+2026-12-30 13:59:49.755 DEBUG [req-ee9753f7-0116] c.e.s.room.RoomMapper.selectList - ==> Parameters: 
+2026-12-30 13:59:49.756 DEBUG [req-ee9753f7-0116] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:59:49.756 INFO  [req-ee9753f7-0116] c.e.scheduler.solve.SolveInputLoader - solve input loaded term=T26F termId=1 sections=4 candidateRows=8 validCandidates=8 placements=8 excluded=8 slots=3 rooms=2 perSectionCandidates={A=3, B=1, C=2, D=2} perSectionPlacements={A=3, B=1, C=2, D=2}
+2026-12-30 13:59:49.756 DEBUG [req-ee9753f7-0116] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:49.756 DEBUG [req-ee9753f7-0116] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@1767198298 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:49.757 DEBUG [req-ee9753f7-0116] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@1767198298 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:49.757 INFO  [req-ee9753f7-0116] c.e.scheduler.solve.SolveService - solve finished term=T26F maxNodes=100000 status=OPTIMAL bestPenalty=4 visitedNodes=7 prunedNodes=1
+2026-12-30 13:59:49.757 DEBUG [req-ee9753f7-0116] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+2026-12-30 13:59:49.757 DEBUG [req-ee9753f7-0116] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@870357935 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:49.757 DEBUG [req-ee9753f7-0116] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@870357935 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:49.758 DEBUG [req-ee9753f7-0116] o.s.j.support.JdbcTransactionManager - Suspending current transaction, creating new transaction with name [null]
+2026-12-30 13:59:49.758 DEBUG [req-ee9753f7-0116] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@668401548 wrapping com.mysql.cj.jdbc.ConnectionImpl@105c253a] for JDBC transaction
+2026-12-30 13:59:49.758 DEBUG [req-ee9753f7-0116] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@668401548 wrapping com.mysql.cj.jdbc.ConnectionImpl@105c253a] to manual commit
+2026-12-30 13:59:49.761 DEBUG [req-ee9753f7-0116] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:49.761 DEBUG [req-ee9753f7-0116] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@668401548 wrapping com.mysql.cj.jdbc.ConnectionImpl@105c253a]
+2026-12-30 13:59:49.762 DEBUG [req-ee9753f7-0116] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@668401548 wrapping com.mysql.cj.jdbc.ConnectionImpl@105c253a] after transaction
+2026-12-30 13:59:49.762 DEBUG [req-ee9753f7-0116] o.s.j.support.JdbcTransactionManager - Resuming suspended transaction after completion of inner transaction
+2026-12-30 13:59:49.762 INFO  [req-ee9753f7-0116] c.e.s.s.SolveApiTest$FaultyDraftWriter - D3-04 fault injection: committed term phase=CLOSED in REQUIRES_NEW before write lock
+2026-12-30 13:59:49.762 DEBUG [req-ee9753f7-0116] c.e.s.t.T.selectByIdForUpdate - ==>  Preparing: SELECT * FROM term WHERE id = ? FOR UPDATE
+2026-12-30 13:59:49.763 DEBUG [req-ee9753f7-0116] c.e.s.t.T.selectByIdForUpdate - ==> Parameters: 1(Long)
+2026-12-30 13:59:49.763 DEBUG [req-ee9753f7-0116] c.e.s.t.T.selectByIdForUpdate - <==      Total: 1
+2026-12-30 13:59:49.763 DEBUG [req-ee9753f7-0116] o.s.j.support.JdbcTransactionManager - Initiating transaction rollback
+2026-12-30 13:59:49.764 DEBUG [req-ee9753f7-0116] o.s.j.support.JdbcTransactionManager - Rolling back JDBC transaction on Connection [HikariProxyConnection@870357935 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:49.764 DEBUG [req-ee9753f7-0116] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@870357935 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:49.764 WARN  [req-ee9753f7-0116] c.e.s.common.GlobalExceptionHandler - business error requestId=req-ee9753f7-0116 code=TERM_NOT_EDITABLE status=409 message=学期 T26F 状态已变化（当前阶段 CLOSED），拒绝生成草稿 field=null
+2026-12-30 13:59:49.764 INFO  [req-ee9753f7-0116] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=409 costMs=76
+[D3-04][fault-2-tx] Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+[D3-04][fault-2-tx] Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[D3-04][fault-2-tx] Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+[D3-04][fault-2-tx] Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[D3-04][fault-2-tx] Rolling back JDBC transaction on Connection [HikariProxyConnection@870357935 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+[D3-04][fault-2-term-closed] requestId=req-ee9753f7-0116 http=409 code=TERM_NOT_EDITABLE message=学期 T26F 状态已变化（当前阶段 CLOSED），拒绝生成草稿 plans=1 planItems=4 oldPlan=1 unchanged=true insertPlanExecuted=false
+[D3-04][fault-2-trace] solve finished term=T26F maxNodes=100000 status=OPTIMAL bestPenalty=4 visitedNodes=7 prunedNodes=1
+[D3-04][fault-2-trace] D3-04 fault injection: committed term phase=CLOSED in REQUIRES_NEW before write lock
+[D3-04][fault-2-trace] ==>  Preparing: SELECT * FROM term WHERE id = ? FOR UPDATE
+[D3-04][fault-2-trace] business error requestId=req-ee9753f7-0116 code=TERM_NOT_EDITABLE status=409 message=学期 T26F 状态已变化（当前阶段 CLOSED），拒绝生成草稿 field=null
+2026-12-30 13:59:50.548 DEBUG [req-96cd1b37-0117] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-12-30 13:59:50.548 DEBUG [req-96cd1b37-0117] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@1135353760 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:50.548 DEBUG [req-96cd1b37-0117] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@1135353760 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:50.550 DEBUG [req-96cd1b37-0117] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:59:50.550 DEBUG [req-96cd1b37-0117] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:59:50.551 DEBUG [req-96cd1b37-0117] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:59:50.551 DEBUG [req-96cd1b37-0117] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+2026-12-30 13:59:50.552 DEBUG [req-96cd1b37-0117] c.e.s.s.SectionMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:50.552 DEBUG [req-96cd1b37-0117] c.e.s.s.SectionMapper.selectList - <==      Total: 4
+2026-12-30 13:59:50.553 DEBUG [req-96cd1b37-0117] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+2026-12-30 13:59:50.553 DEBUG [req-96cd1b37-0117] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 1(Long), 2(Long), 3(Long)
+2026-12-30 13:59:50.554 DEBUG [req-96cd1b37-0117] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 3
+2026-12-30 13:59:50.554 DEBUG [req-96cd1b37-0117] c.e.s.c.CohortMapper.selectByIds - ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+2026-12-30 13:59:50.554 DEBUG [req-96cd1b37-0117] c.e.s.c.CohortMapper.selectByIds - ==> Parameters: 1(Long), 2(Long)
+2026-12-30 13:59:50.555 DEBUG [req-96cd1b37-0117] c.e.s.c.CohortMapper.selectByIds - <==      Total: 2
+2026-12-30 13:59:50.555 DEBUG [req-96cd1b37-0117] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+2026-12-30 13:59:50.555 DEBUG [req-96cd1b37-0117] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 1(Long), 2(Long), 3(Long), 4(Long)
+2026-12-30 13:59:50.555 DEBUG [req-96cd1b37-0117] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 8
+2026-12-30 13:59:50.556 DEBUG [req-96cd1b37-0117] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:59:50.556 DEBUG [req-96cd1b37-0117] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:50.556 DEBUG [req-96cd1b37-0117] c.e.s.slot.SlotMapper.selectList - <==      Total: 3
+2026-12-30 13:59:50.556 DEBUG [req-96cd1b37-0117] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+2026-12-30 13:59:50.561 DEBUG [req-96cd1b37-0117] c.e.s.room.RoomMapper.selectList - ==> Parameters: 
+2026-12-30 13:59:50.563 DEBUG [req-96cd1b37-0117] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:59:50.563 INFO  [req-96cd1b37-0117] c.e.scheduler.solve.SolveInputLoader - solve input loaded term=T26F termId=1 sections=4 candidateRows=8 validCandidates=8 placements=8 excluded=8 slots=3 rooms=2 perSectionCandidates={A=3, B=1, C=2, D=2} perSectionPlacements={A=3, B=1, C=2, D=2}
+2026-12-30 13:59:50.563 DEBUG [req-96cd1b37-0117] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:50.564 DEBUG [req-96cd1b37-0117] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@1135353760 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:50.565 DEBUG [req-96cd1b37-0117] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@1135353760 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:50.566 INFO  [req-96cd1b37-0117] c.e.scheduler.solve.SolveService - solve finished term=T26F maxNodes=100000 status=OPTIMAL bestPenalty=4 visitedNodes=7 prunedNodes=1
+2026-12-30 13:59:50.566 DEBUG [req-96cd1b37-0117] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+2026-12-30 13:59:50.566 DEBUG [req-96cd1b37-0117] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@1092349269 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:50.566 DEBUG [req-96cd1b37-0117] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@1092349269 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:50.567 DEBUG [req-96cd1b37-0117] c.e.s.t.T.selectByIdForUpdate - ==>  Preparing: SELECT * FROM term WHERE id = ? FOR UPDATE
+2026-12-30 13:59:50.567 DEBUG [req-96cd1b37-0117] c.e.s.t.T.selectByIdForUpdate - ==> Parameters: 1(Long)
+2026-12-30 13:59:50.568 DEBUG [req-96cd1b37-0117] c.e.s.t.T.selectByIdForUpdate - <==      Total: 1
+2026-12-30 13:59:50.568 DEBUG [req-96cd1b37-0117] c.e.scheduler.plan.PlanMapper.insert - ==>  Preparing: INSERT INTO plan ( term_id, status, total_penalty ) VALUES ( ?, ?, ? )
+2026-12-30 13:59:50.568 DEBUG [req-96cd1b37-0117] c.e.scheduler.plan.PlanMapper.insert - ==> Parameters: 1(Long), DRAFT(String), 4(Integer)
+2026-12-30 13:59:50.569 DEBUG [req-96cd1b37-0117] c.e.scheduler.plan.PlanMapper.insert - <==    Updates: 1
+2026-12-30 13:59:50.570 DEBUG [req-96cd1b37-0117] c.e.s.p.PlanItemMapper.insertBatch - ==>  Preparing: INSERT INTO plan_item (plan_id, section_id, slot_id, room_id) VALUES (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?)
+2026-12-30 13:59:50.570 DEBUG [req-96cd1b37-0117] c.e.s.p.PlanItemMapper.insertBatch - ==> Parameters: 1(Long), 1(Long), 3(Long), 1(Long), 1(Long), 2(Long), 1(Long), 2(Long), 1(Long), 3(Long), 2(Long), 2(Long), 1(Long), 4(Long), 2(Long), 1(Long)
+2026-12-30 13:59:50.571 DEBUG [req-96cd1b37-0117] c.e.s.p.PlanItemMapper.insertBatch - <==    Updates: 4
+2026-12-30 13:59:50.571 INFO  [req-96cd1b37-0117] c.example.scheduler.plan.DraftWriter - draft plan written term=T26F planId=1 status=DRAFT totalPenalty=4 itemCount=4
+2026-12-30 13:59:50.571 DEBUG [req-96cd1b37-0117] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:50.571 DEBUG [req-96cd1b37-0117] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@1092349269 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:50.572 DEBUG [req-96cd1b37-0117] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@1092349269 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:50.574 INFO  [req-96cd1b37-0117] c.e.scheduler.solve.SolveService - solve optimal draft created term=T26F planId=1 totalPenalty=4 items=4
+2026-12-30 13:59:50.574 INFO  [req-96cd1b37-0117] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=201 costMs=85
+2026-12-30 13:59:50.649 DEBUG [req-91fe5218-0118] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-12-30 13:59:50.649 DEBUG [req-91fe5218-0118] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@1191377646 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:50.650 DEBUG [req-91fe5218-0118] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@1191377646 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:50.651 DEBUG [req-91fe5218-0118] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:59:50.651 DEBUG [req-91fe5218-0118] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:59:50.652 DEBUG [req-91fe5218-0118] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:59:50.652 DEBUG [req-91fe5218-0118] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+2026-12-30 13:59:50.652 DEBUG [req-91fe5218-0118] c.e.s.s.SectionMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:50.653 DEBUG [req-91fe5218-0118] c.e.s.s.SectionMapper.selectList - <==      Total: 4
+2026-12-30 13:59:50.653 DEBUG [req-91fe5218-0118] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+2026-12-30 13:59:50.653 DEBUG [req-91fe5218-0118] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 1(Long), 2(Long), 3(Long)
+2026-12-30 13:59:50.654 DEBUG [req-91fe5218-0118] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 3
+2026-12-30 13:59:50.654 DEBUG [req-91fe5218-0118] c.e.s.c.CohortMapper.selectByIds - ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+2026-12-30 13:59:50.654 DEBUG [req-91fe5218-0118] c.e.s.c.CohortMapper.selectByIds - ==> Parameters: 1(Long), 2(Long)
+2026-12-30 13:59:50.654 DEBUG [req-91fe5218-0118] c.e.s.c.CohortMapper.selectByIds - <==      Total: 2
+2026-12-30 13:59:50.654 DEBUG [req-91fe5218-0118] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+2026-12-30 13:59:50.655 DEBUG [req-91fe5218-0118] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 1(Long), 2(Long), 3(Long), 4(Long)
+2026-12-30 13:59:50.655 DEBUG [req-91fe5218-0118] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 8
+2026-12-30 13:59:50.656 DEBUG [req-91fe5218-0118] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:59:50.656 DEBUG [req-91fe5218-0118] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:50.656 DEBUG [req-91fe5218-0118] c.e.s.slot.SlotMapper.selectList - <==      Total: 3
+2026-12-30 13:59:50.657 DEBUG [req-91fe5218-0118] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+2026-12-30 13:59:50.657 DEBUG [req-91fe5218-0118] c.e.s.room.RoomMapper.selectList - ==> Parameters: 
+2026-12-30 13:59:50.657 DEBUG [req-91fe5218-0118] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:59:50.658 INFO  [req-91fe5218-0118] c.e.scheduler.solve.SolveInputLoader - solve input loaded term=T26F termId=1 sections=4 candidateRows=8 validCandidates=8 placements=8 excluded=8 slots=3 rooms=2 perSectionCandidates={A=3, B=1, C=2, D=2} perSectionPlacements={A=3, B=1, C=2, D=2}
+2026-12-30 13:59:50.658 DEBUG [req-91fe5218-0118] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:50.658 DEBUG [req-91fe5218-0118] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@1191377646 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:50.658 DEBUG [req-91fe5218-0118] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@1191377646 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:50.659 INFO  [req-91fe5218-0118] c.e.scheduler.solve.SolveService - solve finished term=T26F maxNodes=100000 status=OPTIMAL bestPenalty=4 visitedNodes=7 prunedNodes=1
+2026-12-30 13:59:50.659 DEBUG [req-91fe5218-0118] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+2026-12-30 13:59:50.659 DEBUG [req-91fe5218-0118] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@1393726476 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:50.659 DEBUG [req-91fe5218-0118] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@1393726476 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:50.659 DEBUG [req-91fe5218-0118] c.e.s.t.T.selectByIdForUpdate - ==>  Preparing: SELECT * FROM term WHERE id = ? FOR UPDATE
+2026-12-30 13:59:50.659 DEBUG [req-91fe5218-0118] c.e.s.t.T.selectByIdForUpdate - ==> Parameters: 1(Long)
+2026-12-30 13:59:50.659 DEBUG [req-91fe5218-0118] c.e.s.t.T.selectByIdForUpdate - <==      Total: 1
+2026-12-30 13:59:50.660 DEBUG [req-91fe5218-0118] c.e.scheduler.plan.PlanMapper.insert - ==>  Preparing: INSERT INTO plan ( term_id, status, total_penalty ) VALUES ( ?, ?, ? )
+2026-12-30 13:59:50.660 DEBUG [req-91fe5218-0118] c.e.scheduler.plan.PlanMapper.insert - ==> Parameters: 1(Long), DRAFT(String), 4(Integer)
+2026-12-30 13:59:50.660 DEBUG [req-91fe5218-0118] c.e.scheduler.plan.PlanMapper.insert - <==    Updates: 1
+2026-12-30 13:59:50.660 DEBUG [req-91fe5218-0118] c.e.s.p.PlanItemMapper.insertBatch - ==>  Preparing: INSERT INTO plan_item (plan_id, section_id, slot_id, room_id) VALUES (?, ?, ?, ?) , (?, ?, ?, ?)
+2026-12-30 13:59:50.660 DEBUG [req-91fe5218-0118] c.e.s.p.PlanItemMapper.insertBatch - ==> Parameters: 2(Long), 1(Long), 3(Long), 1(Long), 2(Long), 2(Long), 1(Long), 2(Long)
+2026-12-30 13:59:50.661 DEBUG [req-91fe5218-0118] c.e.s.p.PlanItemMapper.insertBatch - <==    Updates: 2
+2026-12-30 13:59:50.661 INFO  [req-91fe5218-0118] c.e.s.s.SolveApiTest$FaultyDraftWriter - D3-04 fault injection: partial plan_item batch executed (2 of 4 items), now throwing
+2026-12-30 13:59:50.661 DEBUG [req-91fe5218-0118] o.s.j.support.JdbcTransactionManager - Initiating transaction rollback
+2026-12-30 13:59:50.661 DEBUG [req-91fe5218-0118] o.s.j.support.JdbcTransactionManager - Rolling back JDBC transaction on Connection [HikariProxyConnection@1393726476 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:50.662 DEBUG [req-91fe5218-0118] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@1393726476 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:50.663 ERROR [req-91fe5218-0118] c.e.s.common.GlobalExceptionHandler - unexpected error requestId=req-91fe5218-0118 uri=/api/terms/T26F/solve
+java.lang.IllegalStateException: D3-04 模拟明细写入中断：已写入 2 条明细后抛出异常
+	at com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeItems(SolveApiTest.java:860)
+	at com.example.scheduler.plan.DraftWriter.writeDraft(DraftWriter.java:91)
+	at com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft(SolveApiTest.java:850)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter$$SpringCGLIB$$0.writeDraft(<generated>)
+	at com.example.scheduler.solve.SolveService.writeOptimal(SolveService.java:76)
+	at com.example.scheduler.solve.SolveService.solve(SolveService.java:65)
+	at com.example.scheduler.solve.SolveController.solve(SolveController.java:34)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:165)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:370)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:125)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:119)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.authentication.www.BasicAuthenticationFilter.doFilterInternal(BasicAuthenticationFilter.java:213)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.csrf.CsrfFilter.doFilterInternal(CsrfFilter.java:134)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:379)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:319)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$4(HandlerMappingIntrospector.java:267)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:240)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at com.example.scheduler.common.RequestIdFilter.doFilterInternal(RequestIdFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:162)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:201)
+	at com.example.scheduler.solve.SolveApiTest.performSolve(SolveApiTest.java:717)
+	at com.example.scheduler.solve.SolveApiTest.postSolve(SolveApiTest.java:708)
+	at com.example.scheduler.solve.SolveApiTest.partialItemWriteFailureRollsBackWholeDraft(SolveApiTest.java:560)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-30 13:59:50.664 INFO  [req-91fe5218-0118] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=500 costMs=75
+[D3-04][fault-1-trace] ==>  Preparing: INSERT INTO plan ( term_id, status, total_penalty ) VALUES ( ?, ?, ? )
+[D3-04][fault-1-trace] ==>  Preparing: INSERT INTO plan_item (plan_id, section_id, slot_id, room_id) VALUES (?, ?, ?, ?) , (?, ?, ?, ?)
+[D3-04][fault-1-trace] D3-04 fault injection: partial plan_item batch executed (2 of 4 items), now throwing
+[D3-04][fault-1-tx] Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+[D3-04][fault-1-tx] Committing JDBC transaction on Connection [HikariProxyConnection@1135353760 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+[D3-04][fault-1-tx] Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[D3-04][fault-1-tx] Committing JDBC transaction on Connection [HikariProxyConnection@1092349269 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+[D3-04][fault-1-tx] Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+[D3-04][fault-1-tx] Committing JDBC transaction on Connection [HikariProxyConnection@1191377646 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+[D3-04][fault-1-tx] Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[D3-04][fault-1-tx] Rolling back JDBC transaction on Connection [HikariProxyConnection@1393726476 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+[D3-04][fault-1-partial-items] requestId=req-91fe5218-0118 http=500 code=INTERNAL_ERROR plans=1 planItems=4 oldPlan=1 unchanged=true insertedBeforeFailure=1plan+2items rolledBack=true
+2026-12-30 13:59:50.726 DEBUG [req-4d57020b-0119] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-12-30 13:59:50.726 DEBUG [req-4d57020b-0119] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@232590999 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:50.727 DEBUG [req-4d57020b-0119] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@232590999 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:50.728 DEBUG [req-4d57020b-0119] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:59:50.728 DEBUG [req-4d57020b-0119] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:59:50.728 DEBUG [req-4d57020b-0119] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:59:50.728 DEBUG [req-4d57020b-0119] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+2026-12-30 13:59:50.728 DEBUG [req-4d57020b-0119] c.e.s.s.SectionMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:50.730 DEBUG [req-4d57020b-0119] c.e.s.s.SectionMapper.selectList - <==      Total: 4
+2026-12-30 13:59:50.730 DEBUG [req-4d57020b-0119] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+2026-12-30 13:59:50.730 DEBUG [req-4d57020b-0119] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 1(Long), 2(Long), 3(Long)
+2026-12-30 13:59:50.730 DEBUG [req-4d57020b-0119] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 3
+2026-12-30 13:59:50.730 DEBUG [req-4d57020b-0119] c.e.s.c.CohortMapper.selectByIds - ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+2026-12-30 13:59:50.730 DEBUG [req-4d57020b-0119] c.e.s.c.CohortMapper.selectByIds - ==> Parameters: 1(Long), 2(Long)
+2026-12-30 13:59:50.731 DEBUG [req-4d57020b-0119] c.e.s.c.CohortMapper.selectByIds - <==      Total: 2
+2026-12-30 13:59:50.731 DEBUG [req-4d57020b-0119] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+2026-12-30 13:59:50.731 DEBUG [req-4d57020b-0119] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 1(Long), 2(Long), 3(Long), 4(Long)
+2026-12-30 13:59:50.732 DEBUG [req-4d57020b-0119] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 8
+2026-12-30 13:59:50.733 DEBUG [req-4d57020b-0119] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:59:50.733 DEBUG [req-4d57020b-0119] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:50.733 DEBUG [req-4d57020b-0119] c.e.s.slot.SlotMapper.selectList - <==      Total: 3
+2026-12-30 13:59:50.733 DEBUG [req-4d57020b-0119] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+2026-12-30 13:59:50.734 DEBUG [req-4d57020b-0119] c.e.s.room.RoomMapper.selectList - ==> Parameters: 
+2026-12-30 13:59:50.734 DEBUG [req-4d57020b-0119] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:59:50.734 INFO  [req-4d57020b-0119] c.e.scheduler.solve.SolveInputLoader - solve input loaded term=T26F termId=1 sections=4 candidateRows=8 validCandidates=8 placements=8 excluded=8 slots=3 rooms=2 perSectionCandidates={A=3, B=1, C=2, D=2} perSectionPlacements={A=3, B=1, C=2, D=2}
+2026-12-30 13:59:50.734 DEBUG [req-4d57020b-0119] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:50.734 DEBUG [req-4d57020b-0119] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@232590999 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:50.735 DEBUG [req-4d57020b-0119] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@232590999 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:50.735 INFO  [req-4d57020b-0119] c.e.scheduler.solve.SolveService - solve finished term=T26F maxNodes=100000 status=OPTIMAL bestPenalty=4 visitedNodes=7 prunedNodes=1
+2026-12-30 13:59:50.735 DEBUG [req-4d57020b-0119] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+2026-12-30 13:59:50.735 DEBUG [req-4d57020b-0119] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@802659014 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:50.735 DEBUG [req-4d57020b-0119] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@802659014 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:50.735 DEBUG [req-4d57020b-0119] c.e.s.t.T.selectByIdForUpdate - ==>  Preparing: SELECT * FROM term WHERE id = ? FOR UPDATE
+2026-12-30 13:59:50.735 DEBUG [req-4d57020b-0119] c.e.s.t.T.selectByIdForUpdate - ==> Parameters: 1(Long)
+2026-12-30 13:59:50.736 DEBUG [req-4d57020b-0119] c.e.s.t.T.selectByIdForUpdate - <==      Total: 1
+2026-12-30 13:59:50.736 DEBUG [req-4d57020b-0119] c.e.scheduler.plan.PlanMapper.insert - ==>  Preparing: INSERT INTO plan ( term_id, status, total_penalty ) VALUES ( ?, ?, ? )
+2026-12-30 13:59:50.736 DEBUG [req-4d57020b-0119] c.e.scheduler.plan.PlanMapper.insert - ==> Parameters: 1(Long), DRAFT(String), 4(Integer)
+2026-12-30 13:59:50.736 DEBUG [req-4d57020b-0119] c.e.scheduler.plan.PlanMapper.insert - <==    Updates: 1
+2026-12-30 13:59:50.737 DEBUG [req-4d57020b-0119] c.e.s.p.PlanItemMapper.insertBatch - ==>  Preparing: INSERT INTO plan_item (plan_id, section_id, slot_id, room_id) VALUES (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?)
+2026-12-30 13:59:50.737 DEBUG [req-4d57020b-0119] c.e.s.p.PlanItemMapper.insertBatch - ==> Parameters: 3(Long), 1(Long), 3(Long), 1(Long), 3(Long), 2(Long), 1(Long), 2(Long), 3(Long), 3(Long), 2(Long), 2(Long), 3(Long), 4(Long), 2(Long), 1(Long)
+2026-12-30 13:59:50.737 DEBUG [req-4d57020b-0119] c.e.s.p.PlanItemMapper.insertBatch - <==    Updates: 4
+2026-12-30 13:59:50.737 INFO  [req-4d57020b-0119] c.example.scheduler.plan.DraftWriter - draft plan written term=T26F planId=3 status=DRAFT totalPenalty=4 itemCount=4
+2026-12-30 13:59:50.737 DEBUG [req-4d57020b-0119] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:50.737 DEBUG [req-4d57020b-0119] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@802659014 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:50.738 DEBUG [req-4d57020b-0119] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@802659014 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:50.739 INFO  [req-4d57020b-0119] c.e.scheduler.solve.SolveService - solve optimal draft created term=T26F planId=3 totalPenalty=4 items=4
+2026-12-30 13:59:50.739 INFO  [req-4d57020b-0119] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=201 costMs=68
+[D3-04][fault-1-recovered] newPlanId=3 plans=2 planItems=8 oldPlanIntact=true
+2026-12-30 13:59:51.896 DEBUG [req-da1d43dd-0120] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-12-30 13:59:51.896 DEBUG [req-da1d43dd-0120] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@831518857 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:51.897 DEBUG [req-da1d43dd-0120] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@831518857 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:51.898 DEBUG [req-da1d43dd-0120] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:59:51.898 DEBUG [req-da1d43dd-0120] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:59:51.900 DEBUG [req-da1d43dd-0120] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:59:51.901 DEBUG [req-da1d43dd-0120] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+2026-12-30 13:59:51.901 DEBUG [req-da1d43dd-0120] c.e.s.s.SectionMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:51.902 DEBUG [req-da1d43dd-0120] c.e.s.s.SectionMapper.selectList - <==      Total: 4
+2026-12-30 13:59:51.902 DEBUG [req-da1d43dd-0120] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+2026-12-30 13:59:51.902 DEBUG [req-da1d43dd-0120] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 1(Long), 2(Long), 3(Long)
+2026-12-30 13:59:51.903 DEBUG [req-da1d43dd-0120] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 3
+2026-12-30 13:59:51.903 DEBUG [req-da1d43dd-0120] c.e.s.c.CohortMapper.selectByIds - ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+2026-12-30 13:59:51.903 DEBUG [req-da1d43dd-0120] c.e.s.c.CohortMapper.selectByIds - ==> Parameters: 1(Long), 2(Long)
+2026-12-30 13:59:51.904 DEBUG [req-da1d43dd-0120] c.e.s.c.CohortMapper.selectByIds - <==      Total: 2
+2026-12-30 13:59:51.904 DEBUG [req-da1d43dd-0120] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+2026-12-30 13:59:51.904 DEBUG [req-da1d43dd-0120] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 1(Long), 2(Long), 3(Long), 4(Long)
+2026-12-30 13:59:51.904 DEBUG [req-da1d43dd-0120] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 6
+2026-12-30 13:59:51.905 DEBUG [req-da1d43dd-0120] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:59:51.905 DEBUG [req-da1d43dd-0120] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:51.905 DEBUG [req-da1d43dd-0120] c.e.s.slot.SlotMapper.selectList - <==      Total: 3
+2026-12-30 13:59:51.906 DEBUG [req-da1d43dd-0120] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+2026-12-30 13:59:51.906 DEBUG [req-da1d43dd-0120] c.e.s.room.RoomMapper.selectList - ==> Parameters: 
+2026-12-30 13:59:51.907 DEBUG [req-da1d43dd-0120] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:59:51.907 INFO  [req-da1d43dd-0120] c.e.scheduler.solve.SolveInputLoader - solve input loaded term=T26F termId=1 sections=4 candidateRows=6 validCandidates=6 placements=6 excluded=6 slots=3 rooms=2 perSectionCandidates={A=3, B=1, C=1, D=1} perSectionPlacements={A=3, B=1, C=1, D=1}
+2026-12-30 13:59:51.907 DEBUG [req-da1d43dd-0120] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:51.907 DEBUG [req-da1d43dd-0120] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@831518857 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:51.907 DEBUG [req-da1d43dd-0120] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@831518857 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:51.908 INFO  [req-da1d43dd-0120] c.e.scheduler.solve.SolveService - solve finished term=T26F maxNodes=100000 status=INFEASIBLE bestPenalty=null visitedNodes=4 prunedNodes=0
+2026-12-30 13:59:51.908 INFO  [req-da1d43dd-0120] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=422 costMs=76
+[D3-02][http-422] requestId=req-da1d43dd-0120 http=422 body={"status":"INFEASIBLE","visitedNodes":4,"prunedNodes":0,"bestPenalty":null,"conflicts":[{"sectionCode":"A","slotCode":"MON-P1","roomCode":"E101","code":"TEACHER_OVERLAP","otherSections":["B"],"resource":"T01"},{"sectionCode":"A","slotCode":"MON-P2","roomCode":"E101","code":"COHORT_OVERLAP","otherSections":["C"],"resource":"G01"},{"sectionCode":"A","slotCode":"MON-P3","roomCode":"E101","code":"ROOM_OVERLAP","otherSections":["D"],"resource":"E101"}],"code":"SOLVE_INFEASIBLE","message":"学期 T26F 在冻结候选下无可行排课方案（已排除全部可能）","requestId":"req-da1d43dd-0120"} sql=7 plans=0 items=0
+2026-12-30 13:59:52.732 WARN  [req-12b25ab9-0121] c.e.s.common.RestAccessDeniedHandler - forbidden requestId=req-12b25ab9-0121 method=POST uri=/api/terms/T26F/solve reason=ROLE_DENIED detail=Access Denied
+2026-12-30 13:59:52.732 INFO  [req-12b25ab9-0121] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=403 costMs=56
+[D3-perm][teacher] http=403 requestId=req-12b25ab9-0121 body={"code":"FORBIDDEN","message":"权限不足：该接口仅允许教务员（ADMIN）访问","requestId":"req-12b25ab9-0121"} sql=0 plans=0 items=0
+2026-12-30 13:59:52.791 WARN  [req-5baed6f1-0122] c.e.s.common.RestAccessDeniedHandler - forbidden requestId=req-5baed6f1-0122 method=POST uri=/api/terms/T26F/solve reason=ROLE_DENIED detail=Access Denied
+2026-12-30 13:59:52.791 INFO  [req-5baed6f1-0122] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=403 costMs=58
+[D3-perm][student] http=403 requestId=req-5baed6f1-0122 body={"code":"FORBIDDEN","message":"权限不足：该接口仅允许教务员（ADMIN）访问","requestId":"req-5baed6f1-0122"} sql=0 plans=0 items=0
+2026-12-30 13:59:52.792 WARN  [req-210a95a4-0123] c.e.s.c.RestAuthenticationEntryPoint - unauthorized requestId=req-210a95a4-0123 method=POST uri=/api/terms/T26F/solve reason=Full authentication is required to access this resource
+2026-12-30 13:59:52.792 INFO  [req-210a95a4-0123] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=401 costMs=1
+[D3-perm][anonymous] http=401 requestId=req-210a95a4-0123 body={"code":"UNAUTHORIZED","message":"未认证：请先登录或提供有效的 HTTP Basic 凭据","requestId":"req-210a95a4-0123"} sql=0 plans=0 items=0
+2026-12-30 13:59:52.792 WARN  [req-b907e2f9-0124] c.e.s.common.RestAccessDeniedHandler - forbidden requestId=req-b907e2f9-0124 method=POST uri=/api/terms/T26F/solve reason=CSRF_INVALID detail=Could not verify the provided CSRF token because no token was found to compare.
+2026-12-30 13:59:52.792 INFO  [req-b907e2f9-0124] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=403 costMs=0
+[D3-perm][admin-no-csrf] http=403 requestId=req-b907e2f9-0124 body={"code":"FORBIDDEN","message":"CSRF 令牌缺失或无效","requestId":"req-b907e2f9-0124"} sql=0 plans=0 items=0
+2026-12-30 13:59:52.857 DEBUG [req-2530d3fe-0125] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-12-30 13:59:52.857 DEBUG [req-2530d3fe-0125] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@221175234 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:52.858 DEBUG [req-2530d3fe-0125] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@221175234 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:52.858 DEBUG [req-2530d3fe-0125] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:59:52.858 DEBUG [req-2530d3fe-0125] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:59:52.858 DEBUG [req-2530d3fe-0125] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:59:52.860 DEBUG [req-2530d3fe-0125] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+2026-12-30 13:59:52.860 DEBUG [req-2530d3fe-0125] c.e.s.s.SectionMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:52.860 DEBUG [req-2530d3fe-0125] c.e.s.s.SectionMapper.selectList - <==      Total: 4
+2026-12-30 13:59:52.861 DEBUG [req-2530d3fe-0125] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+2026-12-30 13:59:52.861 DEBUG [req-2530d3fe-0125] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 1(Long), 2(Long), 3(Long)
+2026-12-30 13:59:52.861 DEBUG [req-2530d3fe-0125] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 3
+2026-12-30 13:59:52.861 DEBUG [req-2530d3fe-0125] c.e.s.c.CohortMapper.selectByIds - ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+2026-12-30 13:59:52.862 DEBUG [req-2530d3fe-0125] c.e.s.c.CohortMapper.selectByIds - ==> Parameters: 1(Long), 2(Long)
+2026-12-30 13:59:52.862 DEBUG [req-2530d3fe-0125] c.e.s.c.CohortMapper.selectByIds - <==      Total: 2
+2026-12-30 13:59:52.862 DEBUG [req-2530d3fe-0125] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+2026-12-30 13:59:52.862 DEBUG [req-2530d3fe-0125] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 1(Long), 2(Long), 3(Long), 4(Long)
+2026-12-30 13:59:52.863 DEBUG [req-2530d3fe-0125] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 8
+2026-12-30 13:59:52.864 DEBUG [req-2530d3fe-0125] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:59:52.864 DEBUG [req-2530d3fe-0125] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:52.865 DEBUG [req-2530d3fe-0125] c.e.s.slot.SlotMapper.selectList - <==      Total: 3
+2026-12-30 13:59:52.865 DEBUG [req-2530d3fe-0125] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+2026-12-30 13:59:52.865 DEBUG [req-2530d3fe-0125] c.e.s.room.RoomMapper.selectList - ==> Parameters: 
+2026-12-30 13:59:52.866 DEBUG [req-2530d3fe-0125] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:59:52.866 INFO  [req-2530d3fe-0125] c.e.scheduler.solve.SolveInputLoader - solve input loaded term=T26F termId=1 sections=4 candidateRows=8 validCandidates=8 placements=8 excluded=8 slots=3 rooms=2 perSectionCandidates={A=3, B=1, C=2, D=2} perSectionPlacements={A=3, B=1, C=2, D=2}
+2026-12-30 13:59:52.866 DEBUG [req-2530d3fe-0125] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:52.866 DEBUG [req-2530d3fe-0125] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@221175234 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:52.867 DEBUG [req-2530d3fe-0125] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@221175234 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:52.867 INFO  [req-2530d3fe-0125] c.e.scheduler.solve.SolveService - solve finished term=T26F maxNodes=1 status=BUDGET_EXHAUSTED bestPenalty=null visitedNodes=1 prunedNodes=0
+2026-12-30 13:59:52.867 INFO  [req-2530d3fe-0125] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=200 costMs=72
+[D3-perm][admin-fake-role] body={"role":"STUDENT","maxNodes":1} -> http=200 status=BUDGET_EXHAUSTED visited=1
+2026-12-30 13:59:53.692 DEBUG [req-6ed069bf-0126] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-12-30 13:59:53.692 DEBUG [req-6ed069bf-0126] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@438759115 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:53.693 DEBUG [req-6ed069bf-0126] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@438759115 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:53.693 DEBUG [req-6ed069bf-0126] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:59:53.694 DEBUG [req-6ed069bf-0126] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:59:53.694 DEBUG [req-6ed069bf-0126] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:59:53.694 DEBUG [req-6ed069bf-0126] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+2026-12-30 13:59:53.694 DEBUG [req-6ed069bf-0126] c.e.s.s.SectionMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:53.695 DEBUG [req-6ed069bf-0126] c.e.s.s.SectionMapper.selectList - <==      Total: 4
+2026-12-30 13:59:53.695 DEBUG [req-6ed069bf-0126] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+2026-12-30 13:59:53.695 DEBUG [req-6ed069bf-0126] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 1(Long), 2(Long), 3(Long)
+2026-12-30 13:59:53.696 DEBUG [req-6ed069bf-0126] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 3
+2026-12-30 13:59:53.696 DEBUG [req-6ed069bf-0126] c.e.s.c.CohortMapper.selectByIds - ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+2026-12-30 13:59:53.696 DEBUG [req-6ed069bf-0126] c.e.s.c.CohortMapper.selectByIds - ==> Parameters: 1(Long), 2(Long)
+2026-12-30 13:59:53.697 DEBUG [req-6ed069bf-0126] c.e.s.c.CohortMapper.selectByIds - <==      Total: 2
+2026-12-30 13:59:53.697 DEBUG [req-6ed069bf-0126] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+2026-12-30 13:59:53.697 DEBUG [req-6ed069bf-0126] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 1(Long), 2(Long), 3(Long), 4(Long)
+2026-12-30 13:59:53.698 DEBUG [req-6ed069bf-0126] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 8
+2026-12-30 13:59:53.698 DEBUG [req-6ed069bf-0126] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:59:53.698 DEBUG [req-6ed069bf-0126] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:53.700 DEBUG [req-6ed069bf-0126] c.e.s.slot.SlotMapper.selectList - <==      Total: 3
+2026-12-30 13:59:53.700 DEBUG [req-6ed069bf-0126] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+2026-12-30 13:59:53.700 DEBUG [req-6ed069bf-0126] c.e.s.room.RoomMapper.selectList - ==> Parameters: 
+2026-12-30 13:59:53.701 DEBUG [req-6ed069bf-0126] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:59:53.701 INFO  [req-6ed069bf-0126] c.e.scheduler.solve.SolveInputLoader - solve input loaded term=T26F termId=1 sections=4 candidateRows=8 validCandidates=8 placements=8 excluded=8 slots=3 rooms=2 perSectionCandidates={A=3, B=1, C=2, D=2} perSectionPlacements={A=3, B=1, C=2, D=2}
+2026-12-30 13:59:53.701 DEBUG [req-6ed069bf-0126] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:53.701 DEBUG [req-6ed069bf-0126] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@438759115 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:53.702 DEBUG [req-6ed069bf-0126] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@438759115 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:53.702 INFO  [req-6ed069bf-0126] c.e.scheduler.solve.SolveService - solve finished term=T26F maxNodes=100000 status=OPTIMAL bestPenalty=4 visitedNodes=7 prunedNodes=1
+2026-12-30 13:59:53.702 DEBUG [req-6ed069bf-0126] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+2026-12-30 13:59:53.702 DEBUG [req-6ed069bf-0126] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@1682872659 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:53.703 DEBUG [req-6ed069bf-0126] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@1682872659 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:53.703 DEBUG [req-6ed069bf-0126] c.e.s.t.T.selectByIdForUpdate - ==>  Preparing: SELECT * FROM term WHERE id = ? FOR UPDATE
+2026-12-30 13:59:53.703 DEBUG [req-6ed069bf-0126] c.e.s.t.T.selectByIdForUpdate - ==> Parameters: 1(Long)
+2026-12-30 13:59:53.704 DEBUG [req-6ed069bf-0126] c.e.s.t.T.selectByIdForUpdate - <==      Total: 1
+2026-12-30 13:59:53.704 DEBUG [req-6ed069bf-0126] c.e.scheduler.plan.PlanMapper.insert - ==>  Preparing: INSERT INTO plan ( term_id, status, total_penalty ) VALUES ( ?, ?, ? )
+2026-12-30 13:59:53.704 DEBUG [req-6ed069bf-0126] c.e.scheduler.plan.PlanMapper.insert - ==> Parameters: 1(Long), DRAFT(String), 4(Integer)
+2026-12-30 13:59:53.705 DEBUG [req-6ed069bf-0126] c.e.scheduler.plan.PlanMapper.insert - <==    Updates: 1
+2026-12-30 13:59:53.705 DEBUG [req-6ed069bf-0126] c.e.s.p.PlanItemMapper.insertBatch - ==>  Preparing: INSERT INTO plan_item (plan_id, section_id, slot_id, room_id) VALUES (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?)
+2026-12-30 13:59:53.705 DEBUG [req-6ed069bf-0126] c.e.s.p.PlanItemMapper.insertBatch - ==> Parameters: 1(Long), 1(Long), 3(Long), 1(Long), 1(Long), 2(Long), 1(Long), 2(Long), 1(Long), 3(Long), 2(Long), 2(Long), 1(Long), 4(Long), 2(Long), 1(Long)
+2026-12-30 13:59:53.706 DEBUG [req-6ed069bf-0126] c.e.s.p.PlanItemMapper.insertBatch - <==    Updates: 4
+2026-12-30 13:59:53.706 INFO  [req-6ed069bf-0126] c.example.scheduler.plan.DraftWriter - draft plan written term=T26F planId=1 status=DRAFT totalPenalty=4 itemCount=4
+2026-12-30 13:59:53.706 DEBUG [req-6ed069bf-0126] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:53.706 DEBUG [req-6ed069bf-0126] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@1682872659 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:53.707 DEBUG [req-6ed069bf-0126] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@1682872659 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:53.707 INFO  [req-6ed069bf-0126] c.e.scheduler.solve.SolveService - solve optimal draft created term=T26F planId=1 totalPenalty=4 items=4
+2026-12-30 13:59:53.708 INFO  [req-6ed069bf-0126] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=201 costMs=78
+[D3-01][optimal#1] planId=1 status=OPTIMAL totalPenalty=4 visited=7 pruned=1 sql=10 items=[A=MON-P3/E101(4), B=MON-P1/E201(0), C=MON-P2/E201(0), D=MON-P2/E101(0)]
+[D3-01][trace#1] ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+[D3-01][trace#1] ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+[D3-01][trace#1] ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+[D3-01][trace#1] ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+[D3-01][trace#1] ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+[D3-01][trace#1] ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+[D3-01][trace#1] ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+[D3-01][trace#1] solve input loaded term=T26F termId=1 sections=4 candidateRows=8 validCandidates=8 placements=8 excluded=8 slots=3 rooms=2 perSectionCandidates={A=3, B=1, C=2, D=2} perSectionPlacements={A=3, B=1, C=2, D=2}
+[D3-01][trace#1] solve finished term=T26F maxNodes=100000 status=OPTIMAL bestPenalty=4 visitedNodes=7 prunedNodes=1
+[D3-01][trace#1] ==>  Preparing: SELECT * FROM term WHERE id = ? FOR UPDATE
+[D3-01][trace#1] ==>  Preparing: INSERT INTO plan ( term_id, status, total_penalty ) VALUES ( ?, ?, ? )
+[D3-01][trace#1] ==>  Preparing: INSERT INTO plan_item (plan_id, section_id, slot_id, room_id) VALUES (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?)
+[D3-01][trace#1] draft plan written term=T26F planId=1 status=DRAFT totalPenalty=4 itemCount=4
+2026-12-30 13:59:53.770 DEBUG [req-062b83f5-0127] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-12-30 13:59:53.770 DEBUG [req-062b83f5-0127] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@1813681683 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:53.771 DEBUG [req-062b83f5-0127] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@1813681683 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:53.772 DEBUG [req-062b83f5-0127] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:59:53.772 DEBUG [req-062b83f5-0127] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:59:53.773 DEBUG [req-062b83f5-0127] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:59:53.773 DEBUG [req-062b83f5-0127] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+2026-12-30 13:59:53.774 DEBUG [req-062b83f5-0127] c.e.s.s.SectionMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:53.775 DEBUG [req-062b83f5-0127] c.e.s.s.SectionMapper.selectList - <==      Total: 4
+2026-12-30 13:59:53.775 DEBUG [req-062b83f5-0127] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+2026-12-30 13:59:53.775 DEBUG [req-062b83f5-0127] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 1(Long), 2(Long), 3(Long)
+2026-12-30 13:59:53.776 DEBUG [req-062b83f5-0127] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 3
+2026-12-30 13:59:53.776 DEBUG [req-062b83f5-0127] c.e.s.c.CohortMapper.selectByIds - ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+2026-12-30 13:59:53.776 DEBUG [req-062b83f5-0127] c.e.s.c.CohortMapper.selectByIds - ==> Parameters: 1(Long), 2(Long)
+2026-12-30 13:59:53.776 DEBUG [req-062b83f5-0127] c.e.s.c.CohortMapper.selectByIds - <==      Total: 2
+2026-12-30 13:59:53.777 DEBUG [req-062b83f5-0127] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+2026-12-30 13:59:53.777 DEBUG [req-062b83f5-0127] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 1(Long), 2(Long), 3(Long), 4(Long)
+2026-12-30 13:59:53.778 DEBUG [req-062b83f5-0127] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 8
+2026-12-30 13:59:53.778 DEBUG [req-062b83f5-0127] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:59:53.778 DEBUG [req-062b83f5-0127] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:53.778 DEBUG [req-062b83f5-0127] c.e.s.slot.SlotMapper.selectList - <==      Total: 3
+2026-12-30 13:59:53.778 DEBUG [req-062b83f5-0127] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+2026-12-30 13:59:53.778 DEBUG [req-062b83f5-0127] c.e.s.room.RoomMapper.selectList - ==> Parameters: 
+2026-12-30 13:59:53.780 DEBUG [req-062b83f5-0127] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:59:53.780 INFO  [req-062b83f5-0127] c.e.scheduler.solve.SolveInputLoader - solve input loaded term=T26F termId=1 sections=4 candidateRows=8 validCandidates=8 placements=8 excluded=8 slots=3 rooms=2 perSectionCandidates={A=3, B=1, C=2, D=2} perSectionPlacements={A=3, B=1, C=2, D=2}
+2026-12-30 13:59:53.780 DEBUG [req-062b83f5-0127] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:53.780 DEBUG [req-062b83f5-0127] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@1813681683 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:53.781 DEBUG [req-062b83f5-0127] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@1813681683 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:53.782 INFO  [req-062b83f5-0127] c.e.scheduler.solve.SolveService - solve finished term=T26F maxNodes=100000 status=OPTIMAL bestPenalty=4 visitedNodes=7 prunedNodes=1
+2026-12-30 13:59:53.782 DEBUG [req-062b83f5-0127] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+2026-12-30 13:59:53.782 DEBUG [req-062b83f5-0127] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@45283535 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:53.782 DEBUG [req-062b83f5-0127] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@45283535 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:53.783 DEBUG [req-062b83f5-0127] c.e.s.t.T.selectByIdForUpdate - ==>  Preparing: SELECT * FROM term WHERE id = ? FOR UPDATE
+2026-12-30 13:59:53.783 DEBUG [req-062b83f5-0127] c.e.s.t.T.selectByIdForUpdate - ==> Parameters: 1(Long)
+2026-12-30 13:59:53.783 DEBUG [req-062b83f5-0127] c.e.s.t.T.selectByIdForUpdate - <==      Total: 1
+2026-12-30 13:59:53.784 DEBUG [req-062b83f5-0127] c.e.scheduler.plan.PlanMapper.insert - ==>  Preparing: INSERT INTO plan ( term_id, status, total_penalty ) VALUES ( ?, ?, ? )
+2026-12-30 13:59:53.784 DEBUG [req-062b83f5-0127] c.e.scheduler.plan.PlanMapper.insert - ==> Parameters: 1(Long), DRAFT(String), 4(Integer)
+2026-12-30 13:59:53.784 DEBUG [req-062b83f5-0127] c.e.scheduler.plan.PlanMapper.insert - <==    Updates: 1
+2026-12-30 13:59:53.785 DEBUG [req-062b83f5-0127] c.e.s.p.PlanItemMapper.insertBatch - ==>  Preparing: INSERT INTO plan_item (plan_id, section_id, slot_id, room_id) VALUES (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?)
+2026-12-30 13:59:53.785 DEBUG [req-062b83f5-0127] c.e.s.p.PlanItemMapper.insertBatch - ==> Parameters: 2(Long), 1(Long), 3(Long), 1(Long), 2(Long), 2(Long), 1(Long), 2(Long), 2(Long), 3(Long), 2(Long), 2(Long), 2(Long), 4(Long), 2(Long), 1(Long)
+2026-12-30 13:59:53.785 DEBUG [req-062b83f5-0127] c.e.s.p.PlanItemMapper.insertBatch - <==    Updates: 4
+2026-12-30 13:59:53.785 INFO  [req-062b83f5-0127] c.example.scheduler.plan.DraftWriter - draft plan written term=T26F planId=2 status=DRAFT totalPenalty=4 itemCount=4
+2026-12-30 13:59:53.785 DEBUG [req-062b83f5-0127] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:53.785 DEBUG [req-062b83f5-0127] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@45283535 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:53.787 DEBUG [req-062b83f5-0127] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@45283535 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:53.787 INFO  [req-062b83f5-0127] c.e.scheduler.solve.SolveService - solve optimal draft created term=T26F planId=2 totalPenalty=4 items=4
+2026-12-30 13:59:53.788 INFO  [req-062b83f5-0127] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=201 costMs=77
+[D3-01][optimal#2] planId=2 status=OPTIMAL totalPenalty=4 visited=7 pruned=1 sql=10 items=[A=MON-P3/E101(4), B=MON-P1/E201(0), C=MON-P2/E201(0), D=MON-P2/E101(0)] plans=2 planItems=8 oldPlanUnchanged=true
+[D3-01][trace#2] ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+[D3-01][trace#2] ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+[D3-01][trace#2] ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+[D3-01][trace#2] ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+[D3-01][trace#2] ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+[D3-01][trace#2] ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+[D3-01][trace#2] ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+[D3-01][trace#2] ==>  Preparing: SELECT * FROM term WHERE id = ? FOR UPDATE
+[D3-01][trace#2] ==>  Preparing: INSERT INTO plan ( term_id, status, total_penalty ) VALUES ( ?, ?, ? )
+[D3-01][trace#2] ==>  Preparing: INSERT INTO plan_item (plan_id, section_id, slot_id, room_id) VALUES (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?)
+[D3-01][trace#2] draft plan written term=T26F planId=2 status=DRAFT totalPenalty=4 itemCount=4
+2026-12-30 13:59:54.619 DEBUG [req-21727839-0128] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-12-30 13:59:54.619 DEBUG [req-21727839-0128] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@223212750 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:54.619 DEBUG [req-21727839-0128] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@223212750 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:54.620 DEBUG [req-21727839-0128] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:59:54.620 DEBUG [req-21727839-0128] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:59:54.621 DEBUG [req-21727839-0128] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:59:54.621 DEBUG [req-21727839-0128] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+2026-12-30 13:59:54.621 DEBUG [req-21727839-0128] c.e.s.s.SectionMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:54.622 DEBUG [req-21727839-0128] c.e.s.s.SectionMapper.selectList - <==      Total: 4
+2026-12-30 13:59:54.623 DEBUG [req-21727839-0128] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+2026-12-30 13:59:54.623 DEBUG [req-21727839-0128] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 1(Long), 2(Long), 3(Long)
+2026-12-30 13:59:54.623 DEBUG [req-21727839-0128] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 3
+2026-12-30 13:59:54.624 DEBUG [req-21727839-0128] c.e.s.c.CohortMapper.selectByIds - ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+2026-12-30 13:59:54.624 DEBUG [req-21727839-0128] c.e.s.c.CohortMapper.selectByIds - ==> Parameters: 1(Long), 2(Long)
+2026-12-30 13:59:54.624 DEBUG [req-21727839-0128] c.e.s.c.CohortMapper.selectByIds - <==      Total: 2
+2026-12-30 13:59:54.624 DEBUG [req-21727839-0128] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+2026-12-30 13:59:54.624 DEBUG [req-21727839-0128] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 1(Long), 2(Long), 3(Long), 4(Long)
+2026-12-30 13:59:54.625 DEBUG [req-21727839-0128] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 8
+2026-12-30 13:59:54.625 DEBUG [req-21727839-0128] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:59:54.625 DEBUG [req-21727839-0128] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:54.625 DEBUG [req-21727839-0128] c.e.s.slot.SlotMapper.selectList - <==      Total: 3
+2026-12-30 13:59:54.625 DEBUG [req-21727839-0128] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+2026-12-30 13:59:54.625 DEBUG [req-21727839-0128] c.e.s.room.RoomMapper.selectList - ==> Parameters: 
+2026-12-30 13:59:54.626 DEBUG [req-21727839-0128] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:59:54.626 INFO  [req-21727839-0128] c.e.scheduler.solve.SolveInputLoader - solve input loaded term=T26F termId=1 sections=4 candidateRows=8 validCandidates=8 placements=8 excluded=8 slots=3 rooms=2 perSectionCandidates={A=3, B=1, C=2, D=2} perSectionPlacements={A=3, B=1, C=2, D=2}
+2026-12-30 13:59:54.626 DEBUG [req-21727839-0128] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:54.626 DEBUG [req-21727839-0128] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@223212750 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:54.627 DEBUG [req-21727839-0128] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@223212750 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:54.627 INFO  [req-21727839-0128] c.e.scheduler.solve.SolveService - solve finished term=T26F maxNodes=1 status=BUDGET_EXHAUSTED bestPenalty=null visitedNodes=1 prunedNodes=0
+2026-12-30 13:59:54.627 INFO  [req-21727839-0128] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=200 costMs=68
+[D3-03][maxNodes=1] http=200 body={"status":"BUDGET_EXHAUSTED","visitedNodes":1,"prunedNodes":0,"bestPenalty":null}
+2026-12-30 13:59:54.687 DEBUG [req-b50ec81a-0129] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-12-30 13:59:54.687 DEBUG [req-b50ec81a-0129] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@1835812725 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:54.688 DEBUG [req-b50ec81a-0129] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@1835812725 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:54.688 DEBUG [req-b50ec81a-0129] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:59:54.689 DEBUG [req-b50ec81a-0129] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:59:54.689 DEBUG [req-b50ec81a-0129] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:59:54.689 DEBUG [req-b50ec81a-0129] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+2026-12-30 13:59:54.690 DEBUG [req-b50ec81a-0129] c.e.s.s.SectionMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:54.690 DEBUG [req-b50ec81a-0129] c.e.s.s.SectionMapper.selectList - <==      Total: 4
+2026-12-30 13:59:54.691 DEBUG [req-b50ec81a-0129] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+2026-12-30 13:59:54.691 DEBUG [req-b50ec81a-0129] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 1(Long), 2(Long), 3(Long)
+2026-12-30 13:59:54.691 DEBUG [req-b50ec81a-0129] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 3
+2026-12-30 13:59:54.692 DEBUG [req-b50ec81a-0129] c.e.s.c.CohortMapper.selectByIds - ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+2026-12-30 13:59:54.692 DEBUG [req-b50ec81a-0129] c.e.s.c.CohortMapper.selectByIds - ==> Parameters: 1(Long), 2(Long)
+2026-12-30 13:59:54.692 DEBUG [req-b50ec81a-0129] c.e.s.c.CohortMapper.selectByIds - <==      Total: 2
+2026-12-30 13:59:54.693 DEBUG [req-b50ec81a-0129] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+2026-12-30 13:59:54.693 DEBUG [req-b50ec81a-0129] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 1(Long), 2(Long), 3(Long), 4(Long)
+2026-12-30 13:59:54.693 DEBUG [req-b50ec81a-0129] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 8
+2026-12-30 13:59:54.693 DEBUG [req-b50ec81a-0129] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:59:54.693 DEBUG [req-b50ec81a-0129] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:54.694 DEBUG [req-b50ec81a-0129] c.e.s.slot.SlotMapper.selectList - <==      Total: 3
+2026-12-30 13:59:54.694 DEBUG [req-b50ec81a-0129] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+2026-12-30 13:59:54.694 DEBUG [req-b50ec81a-0129] c.e.s.room.RoomMapper.selectList - ==> Parameters: 
+2026-12-30 13:59:54.695 DEBUG [req-b50ec81a-0129] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:59:54.695 INFO  [req-b50ec81a-0129] c.e.scheduler.solve.SolveInputLoader - solve input loaded term=T26F termId=1 sections=4 candidateRows=8 validCandidates=8 placements=8 excluded=8 slots=3 rooms=2 perSectionCandidates={A=3, B=1, C=2, D=2} perSectionPlacements={A=3, B=1, C=2, D=2}
+2026-12-30 13:59:54.695 DEBUG [req-b50ec81a-0129] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:54.695 DEBUG [req-b50ec81a-0129] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@1835812725 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:54.696 DEBUG [req-b50ec81a-0129] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@1835812725 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:54.696 INFO  [req-b50ec81a-0129] c.e.scheduler.solve.SolveService - solve finished term=T26F maxNodes=100000 status=OPTIMAL bestPenalty=4 visitedNodes=7 prunedNodes=1
+2026-12-30 13:59:54.696 DEBUG [req-b50ec81a-0129] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+2026-12-30 13:59:54.697 DEBUG [req-b50ec81a-0129] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@954933568 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:54.697 DEBUG [req-b50ec81a-0129] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@954933568 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:54.697 DEBUG [req-b50ec81a-0129] c.e.s.t.T.selectByIdForUpdate - ==>  Preparing: SELECT * FROM term WHERE id = ? FOR UPDATE
+2026-12-30 13:59:54.697 DEBUG [req-b50ec81a-0129] c.e.s.t.T.selectByIdForUpdate - ==> Parameters: 1(Long)
+2026-12-30 13:59:54.698 DEBUG [req-b50ec81a-0129] c.e.s.t.T.selectByIdForUpdate - <==      Total: 1
+2026-12-30 13:59:54.698 DEBUG [req-b50ec81a-0129] c.e.scheduler.plan.PlanMapper.insert - ==>  Preparing: INSERT INTO plan ( term_id, status, total_penalty ) VALUES ( ?, ?, ? )
+2026-12-30 13:59:54.698 DEBUG [req-b50ec81a-0129] c.e.scheduler.plan.PlanMapper.insert - ==> Parameters: 1(Long), DRAFT(String), 4(Integer)
+2026-12-30 13:59:54.699 DEBUG [req-b50ec81a-0129] c.e.scheduler.plan.PlanMapper.insert - <==    Updates: 1
+2026-12-30 13:59:54.699 DEBUG [req-b50ec81a-0129] c.e.s.p.PlanItemMapper.insertBatch - ==>  Preparing: INSERT INTO plan_item (plan_id, section_id, slot_id, room_id) VALUES (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?)
+2026-12-30 13:59:54.699 DEBUG [req-b50ec81a-0129] c.e.s.p.PlanItemMapper.insertBatch - ==> Parameters: 1(Long), 1(Long), 3(Long), 1(Long), 1(Long), 2(Long), 1(Long), 2(Long), 1(Long), 3(Long), 2(Long), 2(Long), 1(Long), 4(Long), 2(Long), 1(Long)
+2026-12-30 13:59:54.699 DEBUG [req-b50ec81a-0129] c.e.s.p.PlanItemMapper.insertBatch - <==    Updates: 4
+2026-12-30 13:59:54.700 INFO  [req-b50ec81a-0129] c.example.scheduler.plan.DraftWriter - draft plan written term=T26F planId=1 status=DRAFT totalPenalty=4 itemCount=4
+2026-12-30 13:59:54.700 DEBUG [req-b50ec81a-0129] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:54.700 DEBUG [req-b50ec81a-0129] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@954933568 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:54.701 DEBUG [req-b50ec81a-0129] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@954933568 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:54.701 INFO  [req-b50ec81a-0129] c.e.scheduler.solve.SolveService - solve optimal draft created term=T26F planId=1 totalPenalty=4 items=4
+2026-12-30 13:59:54.703 INFO  [req-b50ec81a-0129] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=201 costMs=72
+[D3-03][restore-default] status=OPTIMAL bestPenalty=4 totalPenalty=4 planId=1 plans=1 items=4
+2026-12-30 13:59:55.524 DEBUG [req-b7f9814c-0130] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-12-30 13:59:55.524 DEBUG [req-b7f9814c-0130] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@358058151 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:55.524 DEBUG [req-b7f9814c-0130] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@358058151 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:55.525 DEBUG [req-b7f9814c-0130] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:59:55.525 DEBUG [req-b7f9814c-0130] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:59:55.526 DEBUG [req-b7f9814c-0130] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:59:55.526 DEBUG [req-b7f9814c-0130] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+2026-12-30 13:59:55.526 DEBUG [req-b7f9814c-0130] c.e.s.s.SectionMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:55.527 DEBUG [req-b7f9814c-0130] c.e.s.s.SectionMapper.selectList - <==      Total: 4
+2026-12-30 13:59:55.527 DEBUG [req-b7f9814c-0130] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+2026-12-30 13:59:55.527 DEBUG [req-b7f9814c-0130] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 1(Long), 2(Long), 3(Long)
+2026-12-30 13:59:55.527 DEBUG [req-b7f9814c-0130] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 3
+2026-12-30 13:59:55.528 DEBUG [req-b7f9814c-0130] c.e.s.c.CohortMapper.selectByIds - ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+2026-12-30 13:59:55.528 DEBUG [req-b7f9814c-0130] c.e.s.c.CohortMapper.selectByIds - ==> Parameters: 1(Long), 2(Long)
+2026-12-30 13:59:55.528 DEBUG [req-b7f9814c-0130] c.e.s.c.CohortMapper.selectByIds - <==      Total: 2
+2026-12-30 13:59:55.528 DEBUG [req-b7f9814c-0130] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+2026-12-30 13:59:55.528 DEBUG [req-b7f9814c-0130] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 1(Long), 2(Long), 3(Long), 4(Long)
+2026-12-30 13:59:55.529 DEBUG [req-b7f9814c-0130] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 8
+2026-12-30 13:59:55.529 DEBUG [req-b7f9814c-0130] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:59:55.529 DEBUG [req-b7f9814c-0130] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:55.529 DEBUG [req-b7f9814c-0130] c.e.s.slot.SlotMapper.selectList - <==      Total: 3
+2026-12-30 13:59:55.529 DEBUG [req-b7f9814c-0130] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+2026-12-30 13:59:55.529 DEBUG [req-b7f9814c-0130] c.e.s.room.RoomMapper.selectList - ==> Parameters: 
+2026-12-30 13:59:55.530 DEBUG [req-b7f9814c-0130] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:59:55.530 INFO  [req-b7f9814c-0130] c.e.scheduler.solve.SolveInputLoader - solve input loaded term=T26F termId=1 sections=4 candidateRows=8 validCandidates=8 placements=8 excluded=8 slots=3 rooms=2 perSectionCandidates={A=3, B=1, C=2, D=2} perSectionPlacements={A=3, B=1, C=2, D=2}
+2026-12-30 13:59:55.530 DEBUG [req-b7f9814c-0130] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:55.530 DEBUG [req-b7f9814c-0130] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@358058151 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:55.530 DEBUG [req-b7f9814c-0130] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@358058151 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:55.531 INFO  [req-b7f9814c-0130] c.e.scheduler.solve.SolveService - solve finished term=T26F maxNodes=100000 status=OPTIMAL bestPenalty=4 visitedNodes=7 prunedNodes=1
+2026-12-30 13:59:55.531 DEBUG [req-b7f9814c-0130] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+2026-12-30 13:59:55.531 DEBUG [req-b7f9814c-0130] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@1116768981 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:55.531 DEBUG [req-b7f9814c-0130] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@1116768981 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:55.531 DEBUG [req-b7f9814c-0130] c.e.s.t.T.selectByIdForUpdate - ==>  Preparing: SELECT * FROM term WHERE id = ? FOR UPDATE
+2026-12-30 13:59:55.531 DEBUG [req-b7f9814c-0130] c.e.s.t.T.selectByIdForUpdate - ==> Parameters: 1(Long)
+2026-12-30 13:59:55.532 DEBUG [req-b7f9814c-0130] c.e.s.t.T.selectByIdForUpdate - <==      Total: 1
+2026-12-30 13:59:55.532 DEBUG [req-b7f9814c-0130] c.e.scheduler.plan.PlanMapper.insert - ==>  Preparing: INSERT INTO plan ( term_id, status, total_penalty ) VALUES ( ?, ?, ? )
+2026-12-30 13:59:55.532 DEBUG [req-b7f9814c-0130] c.e.scheduler.plan.PlanMapper.insert - ==> Parameters: 1(Long), DRAFT(String), 4(Integer)
+2026-12-30 13:59:55.533 DEBUG [req-b7f9814c-0130] c.e.scheduler.plan.PlanMapper.insert - <==    Updates: 1
+2026-12-30 13:59:55.533 DEBUG [req-b7f9814c-0130] c.e.s.p.PlanItemMapper.insertBatch - ==>  Preparing: INSERT INTO plan_item (plan_id, section_id, slot_id, room_id) VALUES (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?) , (?, ?, ?, ?)
+2026-12-30 13:59:55.534 DEBUG [req-b7f9814c-0130] c.e.s.p.PlanItemMapper.insertBatch - ==> Parameters: 1(Long), 1(Long), 3(Long), 1(Long), 1(Long), 2(Long), 1(Long), 2(Long), 1(Long), 3(Long), 2(Long), 2(Long), 1(Long), 4(Long), 2(Long), 1(Long)
+2026-12-30 13:59:55.534 DEBUG [req-b7f9814c-0130] c.e.s.p.PlanItemMapper.insertBatch - <==    Updates: 4
+2026-12-30 13:59:55.535 INFO  [req-b7f9814c-0130] c.example.scheduler.plan.DraftWriter - draft plan written term=T26F planId=1 status=DRAFT totalPenalty=4 itemCount=4
+2026-12-30 13:59:55.535 DEBUG [req-b7f9814c-0130] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:55.535 DEBUG [req-b7f9814c-0130] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@1116768981 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:55.536 DEBUG [req-b7f9814c-0130] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@1116768981 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:55.536 INFO  [req-b7f9814c-0130] c.e.scheduler.solve.SolveService - solve optimal draft created term=T26F planId=1 totalPenalty=4 items=4
+2026-12-30 13:59:55.537 INFO  [req-b7f9814c-0130] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=201 costMs=70
+2026-12-30 13:59:55.594 DEBUG [req-58f602ac-0131] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveInputLoader.load]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-12-30 13:59:55.595 DEBUG [req-58f602ac-0131] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@779624764 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:55.595 DEBUG [req-58f602ac-0131] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@779624764 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:55.595 DEBUG [req-58f602ac-0131] c.e.s.t.TermMapper.selectWithCursor - ==>  Preparing: SELECT id,term_code,name,start_date,weeks,phase,frozen,created_at,updated_at FROM term WHERE (term_code = ?)
+2026-12-30 13:59:55.596 DEBUG [req-58f602ac-0131] c.e.s.t.TermMapper.selectWithCursor - ==> Parameters: T26F(String)
+2026-12-30 13:59:55.596 DEBUG [req-58f602ac-0131] c.e.s.t.TermMapper.selectWithCursor - <==      Total: 1
+2026-12-30 13:59:55.596 DEBUG [req-58f602ac-0131] c.e.s.s.SectionMapper.selectList - ==>  Preparing: SELECT id,term_id,code,course_id,teacher_id,category,cohort_id,capacity,taken_count,room_type,created_at,updated_at FROM section WHERE (term_id = ?) ORDER BY code ASC
+2026-12-30 13:59:55.596 DEBUG [req-58f602ac-0131] c.e.s.s.SectionMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:55.597 DEBUG [req-58f602ac-0131] c.e.s.s.SectionMapper.selectList - <==      Total: 4
+2026-12-30 13:59:55.597 DEBUG [req-58f602ac-0131] c.e.s.t.TeacherMapper.selectByIds - ==>  Preparing: SELECT id,teacher_no,name FROM teacher WHERE id IN ( ? , ? , ? )
+2026-12-30 13:59:55.597 DEBUG [req-58f602ac-0131] c.e.s.t.TeacherMapper.selectByIds - ==> Parameters: 1(Long), 2(Long), 3(Long)
+2026-12-30 13:59:55.597 DEBUG [req-58f602ac-0131] c.e.s.t.TeacherMapper.selectByIds - <==      Total: 3
+2026-12-30 13:59:55.597 DEBUG [req-58f602ac-0131] c.e.s.c.CohortMapper.selectByIds - ==>  Preparing: SELECT id,term_id,cohort_code,name FROM cohort WHERE id IN ( ? , ? )
+2026-12-30 13:59:55.598 DEBUG [req-58f602ac-0131] c.e.s.c.CohortMapper.selectByIds - ==> Parameters: 1(Long), 2(Long)
+2026-12-30 13:59:55.598 DEBUG [req-58f602ac-0131] c.e.s.c.CohortMapper.selectByIds - <==      Total: 2
+2026-12-30 13:59:55.598 DEBUG [req-58f602ac-0131] c.e.s.s.SectionSlotMapper.selectList - ==>  Preparing: SELECT id,section_id,slot_id,penalty FROM section_slot WHERE (section_id IN (?,?,?,?))
+2026-12-30 13:59:55.598 DEBUG [req-58f602ac-0131] c.e.s.s.SectionSlotMapper.selectList - ==> Parameters: 1(Long), 2(Long), 3(Long), 4(Long)
+2026-12-30 13:59:55.598 DEBUG [req-58f602ac-0131] c.e.s.s.SectionSlotMapper.selectList - <==      Total: 8
+2026-12-30 13:59:55.600 DEBUG [req-58f602ac-0131] c.e.s.slot.SlotMapper.selectList - ==>  Preparing: SELECT id,term_id,slot_code,day_of_week,period_code,start_time,end_time FROM slot WHERE (term_id = ?)
+2026-12-30 13:59:55.600 DEBUG [req-58f602ac-0131] c.e.s.slot.SlotMapper.selectList - ==> Parameters: 1(Long)
+2026-12-30 13:59:55.600 DEBUG [req-58f602ac-0131] c.e.s.slot.SlotMapper.selectList - <==      Total: 3
+2026-12-30 13:59:55.600 DEBUG [req-58f602ac-0131] c.e.s.room.RoomMapper.selectList - ==>  Preparing: SELECT id,campus,room_no,room_type,capacity FROM room ORDER BY room_no ASC,id ASC
+2026-12-30 13:59:55.600 DEBUG [req-58f602ac-0131] c.e.s.room.RoomMapper.selectList - ==> Parameters: 
+2026-12-30 13:59:55.601 DEBUG [req-58f602ac-0131] c.e.s.room.RoomMapper.selectList - <==      Total: 2
+2026-12-30 13:59:55.601 INFO  [req-58f602ac-0131] c.e.scheduler.solve.SolveInputLoader - solve input loaded term=T26F termId=1 sections=4 candidateRows=8 validCandidates=8 placements=8 excluded=8 slots=3 rooms=2 perSectionCandidates={A=3, B=1, C=2, D=2} perSectionPlacements={A=3, B=1, C=2, D=2}
+2026-12-30 13:59:55.601 DEBUG [req-58f602ac-0131] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:55.601 DEBUG [req-58f602ac-0131] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@779624764 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:55.602 DEBUG [req-58f602ac-0131] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@779624764 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:55.602 INFO  [req-58f602ac-0131] c.e.scheduler.solve.SolveService - solve finished term=T26F maxNodes=100000 status=OPTIMAL bestPenalty=4 visitedNodes=7 prunedNodes=1
+2026-12-30 13:59:55.602 DEBUG [req-58f602ac-0131] o.s.j.support.JdbcTransactionManager - Creating new transaction with name [com.example.scheduler.solve.SolveApiTest$FaultyDraftWriter.writeDraft]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+2026-12-30 13:59:55.602 DEBUG [req-58f602ac-0131] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@1463784882 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] for JDBC transaction
+2026-12-30 13:59:55.602 DEBUG [req-58f602ac-0131] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@1463784882 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] to manual commit
+2026-12-30 13:59:55.602 DEBUG [req-58f602ac-0131] o.s.j.support.JdbcTransactionManager - Suspending current transaction, creating new transaction with name [null]
+2026-12-30 13:59:55.603 DEBUG [req-58f602ac-0131] o.s.j.support.JdbcTransactionManager - Acquired Connection [HikariProxyConnection@1213169581 wrapping com.mysql.cj.jdbc.ConnectionImpl@105c253a] for JDBC transaction
+2026-12-30 13:59:55.603 DEBUG [req-58f602ac-0131] o.s.j.support.JdbcTransactionManager - Switching JDBC Connection [HikariProxyConnection@1213169581 wrapping com.mysql.cj.jdbc.ConnectionImpl@105c253a] to manual commit
+2026-12-30 13:59:55.603 DEBUG [req-58f602ac-0131] o.s.j.support.JdbcTransactionManager - Initiating transaction commit
+2026-12-30 13:59:55.603 DEBUG [req-58f602ac-0131] o.s.j.support.JdbcTransactionManager - Committing JDBC transaction on Connection [HikariProxyConnection@1213169581 wrapping com.mysql.cj.jdbc.ConnectionImpl@105c253a]
+2026-12-30 13:59:55.605 DEBUG [req-58f602ac-0131] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@1213169581 wrapping com.mysql.cj.jdbc.ConnectionImpl@105c253a] after transaction
+2026-12-30 13:59:55.605 DEBUG [req-58f602ac-0131] o.s.j.support.JdbcTransactionManager - Resuming suspended transaction after completion of inner transaction
+2026-12-30 13:59:55.605 INFO  [req-58f602ac-0131] c.e.s.s.SolveApiTest$FaultyDraftWriter - D3-04 fault injection: committed term frozen=0 in REQUIRES_NEW before write lock
+2026-12-30 13:59:55.605 DEBUG [req-58f602ac-0131] c.e.s.t.T.selectByIdForUpdate - ==>  Preparing: SELECT * FROM term WHERE id = ? FOR UPDATE
+2026-12-30 13:59:55.605 DEBUG [req-58f602ac-0131] c.e.s.t.T.selectByIdForUpdate - ==> Parameters: 1(Long)
+2026-12-30 13:59:55.605 DEBUG [req-58f602ac-0131] c.e.s.t.T.selectByIdForUpdate - <==      Total: 1
+2026-12-30 13:59:55.605 DEBUG [req-58f602ac-0131] o.s.j.support.JdbcTransactionManager - Initiating transaction rollback
+2026-12-30 13:59:55.605 DEBUG [req-58f602ac-0131] o.s.j.support.JdbcTransactionManager - Rolling back JDBC transaction on Connection [HikariProxyConnection@1463784882 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061]
+2026-12-30 13:59:55.605 DEBUG [req-58f602ac-0131] o.s.j.support.JdbcTransactionManager - Releasing JDBC Connection [HikariProxyConnection@1463784882 wrapping com.mysql.cj.jdbc.ConnectionImpl@7d3a9061] after transaction
+2026-12-30 13:59:55.606 WARN  [req-58f602ac-0131] c.e.s.common.GlobalExceptionHandler - business error requestId=req-58f602ac-0131 code=TERM_NOT_FROZEN status=409 message=学期 T26F 冻结状态已变化（当前 frozen=0），拒绝生成草稿 field=null
+2026-12-30 13:59:55.606 INFO  [req-58f602ac-0131] c.e.scheduler.common.RequestIdFilter - request completed method=POST uri=/api/terms/T26F/solve status=409 costMs=68
+[D3-04][fault-2b-unfrozen] requestId=req-58f602ac-0131 http=409 code=TERM_NOT_FROZEN plans=1 items=4 unchanged=true
