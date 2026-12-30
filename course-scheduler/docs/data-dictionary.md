@@ -1,4 +1,4 @@
-# 数据字典（V1 教务模型）
+# 数据字典（V1 教务模型 + V2 草稿方案）
 
 > 迁移脚本：`src/main/resources/db/migration/V1__init_schema.sql`  
 > 数据库：MySQL 8.0.46，InnoDB，默认字符集 `utf8mb4`。  
@@ -203,3 +203,31 @@
 - 主线夹具（测试专用）：`src/test/resources/fixtures/01_master.sql`（学期、教室、课程、先修、教师、时段）→ `02_main_t26f.sql`（行政班、学生、学籍、成绩、教学班、候选）。脚本使用递归 CTE、显式逐条 `INSERT` 与 `INSERT ... SELECT`，可在空库重复执行。
 - 重建入口：`scripts/db-rebuild.ps1 -Database <库名>`（drop/create → 核对库名版本 → V1 迁移 → 两份夹具 → 行数概览 → `verify_main.sql`）。
 - 辅助 SQL（`scripts/sql/`）：`verify_main.sql`（26 项只读核对）、`query_main_t26f.sql`（C201 三行与 S001→M01）、`duplicate_precheck.sql`（唯一键/CHECK 预检，需 `mysql --force`）、`remove_e01_candidates.sql` / `restore_e01_candidates.sql`（缺失候选副本）、`freeze_t26f.sql`（冻结后副本）。
+## 5. V2 草稿方案模型（Day3 `V2__solve_plan.sql`）
+
+在 V1 12 张表基础上新增 2 张表，共 14 张表；两张表仅在求解接口确认 `OPTIMAL` 且写前复核通过后，由 `DraftWriter.writeDraft` 在单个写事务中写入，状态只写 `DRAFT`（`OPTIMAL` 是求解结论，不是方案状态）。
+
+### 5.1 `plan` 排课草稿方案（主表）
+
+| 字段 | 类型 | 可空 | 默认 | 键/约束 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| `id` | BIGINT AI | 否 | — | PK | 方案主键（每次成功求解独立自增） |
+| `term_id` | BIGINT | 否 | — | FK→`term.id`；`idx_plan_term` | 所属学期 |
+| `status` | VARCHAR(16) | 否 | — | `chk_plan_status`：`status IN ('DRAFT')` | 方案状态：草稿 |
+| `total_penalty` | INT | 否 | — | `chk_plan_total_penalty (total_penalty>=0)` | 整张课表总罚分（按冻结候选重算） |
+| `created_at` | DATETIME | 否 | CURRENT_TIMESTAMP | — | 创建时间 |
+
+### 5.2 `plan_item` 方案明细（教学班-时段-教室）
+
+| 字段 | 类型 | 可空 | 默认 | 键/约束 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| `id` | BIGINT AI | 否 | — | PK | 明细主键（不同方案的明细主键独立） |
+| `plan_id` | BIGINT | 否 | — | FK→`plan.id`；`idx_plan_item_plan` | 所属方案 |
+| `section_id` | BIGINT | 否 | — | FK→`section.id`；`idx_plan_item_section` | 教学班 |
+| `slot_id` | BIGINT | 否 | — | FK→`slot.id`；`idx_plan_item_slot` | 时段 |
+| `room_id` | BIGINT | 否 | — | FK→`room.id`；`idx_plan_item_room` | 教室 |
+
+- 同一学期允许保留多份草稿（`plan.id` 不同），两个不同方案可包含同一教学班；本版不建“方案内教学班唯一”约束，留待第 4 天发布流程处理。
+- 写入特征：主表 1 条 `INSERT INTO plan (term_id, status, total_penalty)`；明细用 MyBatis `insertBatch` 一次性批量 `INSERT INTO plan_item (plan_id, section_id, slot_id, room_id) VALUES (...), (...), (...), (...)`；主表与明细同事务提交/回滚，异常时两表均不残留。
+- 行数基准：`SELECT (SELECT COUNT(*) FROM plan) AS plans, (SELECT COUNT(*) FROM plan_item) AS items`；每次请求的新增数须按前后差值计算（Day3 记录见 `evidence/day03/logs/day03-live-db-counts.txt`）。
+- Day3 测试造数：`src/test/resources/day03/01_four_sections.sql`（冻结前四班，非 V1 主线夹具）、`02_freeze.sql`（冻结脚本）；变体 SQL 位于 `src/test/resources/day03/variants/`。

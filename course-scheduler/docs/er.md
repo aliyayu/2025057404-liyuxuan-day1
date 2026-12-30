@@ -222,3 +222,20 @@ erDiagram
 | 教学班 `section`（T26F） | 12 个：必修 M01–M08（C101，容量 25，绑 G01–G08）+ 选修 E01–E04（容量 30） | 12 | 12 |
 | 候选 `section_slot` | 13 条：E01 两条（TUE-P2 罚 0、WED-P2 罚 1），其余 11 班各 1 条 | 13 | 13 |
 | 核对 SQL `verify_main.sql` | 26 项全部 `passed=1` | 26/26 | 26/26 |
+## 7. Day3 草稿方案关系（V2）
+
+Day3 在教务模型之上新增“求解草稿”关系，不改变 V1 的表结构：
+
+```mermaid
+erDiagram
+    term ||--o{ plan : "拥有草稿"
+    plan ||--|{ plan_item : "包含明细"
+    section ||--o{ plan_item : "被安排"
+    slot ||--o{ plan_item : "使用时段"
+    room ||--o{ plan_item : "使用教室"
+```
+
+- 一个 `term` 可有多份 `plan`（每次成功求解生成独立 `plan_id`，状态 `DRAFT`，`total_penalty` 为整张课表罚分）；
+- 一个 `plan` 含若干 `plan_item`，每条明细引用一个 `section`、一个 `slot`、一个 `room`；同一方案的明细必须覆盖本学期全部教学班且每班恰好一次（由 `SolveService` 写前复核，而非数据库唯一键）；
+- 求解输入 `SolveInputLoader` 只读 `term/section/teacher/cohort/section_slot/slot/room`（V1 表），搜索纯内存；`DraftWriter` 在 `SELECT ... FOR UPDATE` 锁定 `term` 并复核 `PREPARING && frozen=1` 后写 `plan`/`plan_item`；
+- V2 迁移文件：`src/main/resources/db/migration/V2__solve_plan.sql`；`db-rebuild.ps1` 与 `day03-rebuild.ps1` 均按版本号顺序执行 `V*.sql`。

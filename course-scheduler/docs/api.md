@@ -1,4 +1,4 @@
-# 接口说明（Day1 + Day2）
+# 接口说明（Day1 + Day2 + Day3）
 
 > 服务地址默认 `http://127.0.0.1:8080`（Day2 接口证据在 18081 运行）；所有接口返回 `application/json`（UTF-8）。  
 > 对应代码：`config/SecurityConfig.java`、`config/CsrfController.java`、`section/SectionController.java`、`schedule/ScheduleCheckController.java`、`term/TermController.java`、`common/GlobalExceptionHandler.java`。
@@ -350,3 +350,74 @@ Content-Type: application/json
 | 9 | 冻结后回查 E05 | 200，候选不变 | 200，`requestId=req-96554f51-0019` |
 
 完整断言结果见 `evidence/day01/postman/断言结果-测试库A.txt`（18 请求 / 18 断言 / 0 失败）；B 库 E01 联调见 `断言结果-测试库B-E01联调.txt`（1 请求 / 1 断言 / 0 失败）。
+## 6. Day3 求解接口与草稿（V2）
+
+### 6.1 POST `/api/terms/{termId}/solve`
+
+- 权限：仅 `ADMIN`（教务员）；保留会话 CSRF（先 `GET /api/csrf` 取令牌，再带 `X-CSRF-TOKEN`）；身份取自服务端认证上下文，请求体中的 `role` 字段被忽略。
+- 路径参数 `{termId}` 沿用既有约定传学期业务编码（如 `T26F`）。
+- 请求体：`{"maxNodes": 正整数}`；省略、`{}` 或 `maxNodes=null` 使用默认 `100000`。非 JSON 整数、`<=0`、小数（含 `1.0`）、字符串、布尔、超出 int → `400 INVALID_FIELD`，`field="maxNodes"`，在访问数据库前拒绝。
+- 处理流程：`SolveInputLoader.load`（只读事务，固定 7 条批量 SELECT）→ 纯内存回溯求解（搜索期间 SQL 增量为 0，不开启写事务）→ 仅 `OPTIMAL` 时 `SolveService` 复核（班集合/条数、三段主键、`checkAll` 无冲突、按冻结候选重算总罚分 = `bestPenalty`）→ 独立 Bean `DraftWriter.writeDraft` 开启写事务：`SELECT * FROM term WHERE id=? FOR UPDATE` 复核 `phase=PREPARING && frozen=1` → `INSERT plan(DRAFT,total_penalty)` → 一条批量 `INSERT INTO plan_item`（4 行明细同 `plan_id`）→ 提交。
+- 响应（`status` 决定 HTTP 状态码；`bestPenalty` 始终序列化，其余可空字段为 null 时省略）：
+
+| 求解结论 | HTTP | 响应字段（除标注外均存在） | 写库 |
+| --- | --- | --- | --- |
+| `OPTIMAL`（已证明最优） | **201** | `status, visitedNodes, prunedNodes, bestPenalty, totalPenalty, planId, items[{sectionId, sectionCode, slotId, slotCode, roomId, roomCode, penalty}]` | 新增 1 个 `plan` + 4 条 `plan_item`；每次成功生成独立 `planId`，旧草稿不变 |
+| `BUDGET_EXHAUSTED`（预算耗尽，尚未判定） | **200** | `status, visitedNodes, prunedNodes, bestPenalty`（可为 `null`；已有完整解时为该解罚分）；无 `planId/totalPenalty/items/conflicts` | 不写库 |
+| `INFEASIBLE`（已证明无解） | **422** | `status, visitedNodes, prunedNodes, bestPenalty(null), conflicts[{sectionCode, slotCode, roomCode, code, otherSections[], resource, actual?, required?}], code=SOLVE_INFEASIBLE, message, requestId` | 不写库 |
+
+示例（四班原始库 `scheduler_day03_four`，教务员 `{}`）：
+
+```json
+{
+  "status": "OPTIMAL",
+  "visitedNodes": 7,
+  "prunedNodes": 1,
+  "bestPenalty": 4,
+  "totalPenalty": 4,
+  "planId": 1,
+  "items": [
+    {"sectionId": 1, "sectionCode": "A", "slotId": 3, "slotCode": "MON-P3", "roomId": 1, "roomCode": "E101", "penalty": 4},
+    {"sectionId": 2, "sectionCode": "B", "slotId": 1, "slotCode": "MON-P1", "roomId": 2, "roomCode": "E201", "penalty": 0},
+    {"sectionId": 3, "sectionCode": "C", "slotId": 2, "slotCode": "MON-P2", "roomId": 2, "roomCode": "E201", "penalty": 0},
+    {"sectionId": 4, "sectionCode": "D", "slotId": 2, "slotCode": "MON-P2", "roomId": 1, "roomCode": "E101", "penalty": 0}
+  ]
+}
+```
+
+预算耗尽示例（`{"maxNodes":1}`，HTTP 200）：
+
+```json
+{"status":"BUDGET_EXHAUSTED","visitedNodes":1,"prunedNodes":0,"bestPenalty":null}
+```
+
+无解示例（C 仅 P2、D 仅 P3，HTTP 422）：
+
+```json
+{
+  "status": "INFEASIBLE",
+  "visitedNodes": 4,
+  "prunedNodes": 0,
+  "bestPenalty": null,
+  "conflicts": [
+    {"sectionCode": "A", "slotCode": "MON-P1", "roomCode": "E101", "code": "TEACHER_OVERLAP", "otherSections": ["B"], "resource": "T01"},
+    {"sectionCode": "A", "slotCode": "MON-P2", "roomCode": "E101", "code": "COHORT_OVERLAP", "otherSections": ["C"], "resource": "G01"},
+    {"sectionCode": "A", "slotCode": "MON-P3", "roomCode": "E101", "code": "ROOM_OVERLAP", "otherSections": ["D"], "resource": "E101"}
+  ],
+  "code": "SOLVE_INFEASIBLE",
+  "message": "学期 T26F 在冻结候选下无可行排课方案（已排除全部可能）",
+  "requestId": "req-10e82850-0003"
+}
+```
+
+### 6.2 Day3 新增错误码与语义
+
+| HTTP | `code` | 触发场景 | 附加字段 |
+| --- | --- | --- | --- |
+| 409 | `TERM_NOT_FROZEN` | 求解加载时学期 `frozen!=1`；或写事务锁定读发现搜索期间被改为未冻结 | — |
+| 409 | `TERM_NOT_EDITABLE` | 求解加载时或写事务锁定读发现 `phase!=PREPARING`（如 `CLOSED`） | — |
+| 400 | `INVALID_FIELD`（`field=maxNodes`） | 求解请求 `maxNodes` 非正整数或非 JSON 整数 | `field="maxNodes"` |
+| 422 | `SOLVE_INFEASIBLE` | 求解结论已证明无解（或输入阶段某班无可用位置） | `conflicts[]`、`message`、`requestId` |
+| 500 | `SOLVE_RESULT_INVALID` | 求解结果写前复核失败（理论异常防护） | `message`、`requestId` |
+
+> 详细验证记录：`evidence/day03/任务1.md`、`任务2.md`、`任务3.md`；断言结果 `evidence/day03/postman/断言结果-Day03.md`。
