@@ -19,6 +19,7 @@ public final class ErrorCodes {
 
     public static final String DUPLICATE_SECTION_CODE = "DUPLICATE_SECTION_CODE";
     public static final String TERM_FROZEN = "TERM_FROZEN";
+    public static final String TERM_NOT_FROZEN = "TERM_NOT_FROZEN";
     public static final String TERM_NOT_EDITABLE = "TERM_NOT_EDITABLE";
 
     public static final String REQUIRED_COHORT_MISSING = "REQUIRED_COHORT_MISSING";
@@ -30,5 +31,7 @@ public final class ErrorCodes {
 
     public static final String FREEZE_CHECK_FAILED = "FREEZE_CHECK_FAILED";
 
+    public static final String SOLVE_INFEASIBLE = "SOLVE_INFEASIBLE";
+    public static final String SOLVE_RESULT_INVALID = "SOLVE_RESULT_INVALID";
     public static final String INTERNAL_ERROR = "INTERNAL_ERROR";
 }

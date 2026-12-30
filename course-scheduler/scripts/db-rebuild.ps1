@@ -29,7 +29,9 @@ if (-not $env:MYSQL_PWD) {
 }
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
-$migrationFile = Join-Path $projectRoot 'src\main\resources\db\migration\V1__init_schema.sql'
+# 按版本号顺序执行 db/migration 下全部 V*.sql（Day1: V1__init_schema.sql；Day3: V2__solve_plan.sql）
+$migrationFiles = @(Get-ChildItem -LiteralPath (Join-Path $projectRoot 'src\main\resources\db\migration') -Filter 'V*.sql' |
+    Sort-Object Name | ForEach-Object { $_.FullName })
 $fixtureFiles = @(
     (Join-Path $projectRoot 'src\test\resources\fixtures\01_master.sql'),
     (Join-Path $projectRoot 'src\test\resources\fixtures\02_main_t26f.sql')
@@ -66,7 +68,9 @@ if ($Database -eq 'scheduler_dev') {
 }
 
 Write-Host '==== 3. 执行版本化迁移 ===='
-Invoke-SqlFile -DbName $Database -File $migrationFile
+foreach ($m in $migrationFiles) {
+    Invoke-SqlFile -DbName $Database -File $m
+}
 
 Write-Host '==== 4. 导入测试夹具（主线数据） ===='
 foreach ($f in $fixtureFiles) {
