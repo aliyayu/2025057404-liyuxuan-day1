@@ -91,6 +91,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/api/csrf").authenticated()
                         .requestMatchers(HttpMethod.POST, "/api/terms/*/schedule/check").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/terms/*/solve").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/terms/*/sections").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/terms/*/sections").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/terms/*/sections/*").hasRole("ADMIN")

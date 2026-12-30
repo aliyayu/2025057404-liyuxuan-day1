@@ -38,3 +38,6 @@ logging:
     com.example.scheduler.room.RoomMapper: DEBUG
     com.example.scheduler.teacher.TeacherMapper: DEBUG
     com.example.scheduler.cohort.CohortMapper: DEBUG
+    # Day3 方案表与明细表 Mapper：观察 BEGIN/INSERT/COMMIT 与批量写入 SQL
+    com.example.scheduler.plan.PlanMapper: DEBUG
+    com.example.scheduler.plan.PlanItemMapper: DEBUG

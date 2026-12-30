@@ -16,6 +16,10 @@ public interface TermMapper extends BaseMapper<Term> {
     @Select("SELECT * FROM term WHERE term_code = #{termCode} FOR UPDATE")
     Term selectByCodeForUpdate(@Param("termCode") String termCode);
 
+    /** Day3 草稿写入：按学期主键锁定读取，复核状态与冻结标志。 */
+    @Select("SELECT * FROM term WHERE id = #{id} FOR UPDATE")
+    Term selectByIdForUpdate(@Param("id") Long id);
+
     @Update("UPDATE term SET frozen = 1 WHERE id = #{id} AND frozen = 0")
     int markFrozen(@Param("id") Long id);
 }
